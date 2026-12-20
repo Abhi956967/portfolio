@@ -13,7 +13,7 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
-  // Studio lives at /studio (see docs/system-design.md). The folder
+  // Studio lives at /studio (see docs/tech.md). The folder
   // src/app/(payload)/studio must keep the same name.
   routes: {
     admin: '/studio',
@@ -42,6 +42,11 @@ export default buildConfig({
     pool: {
       connectionString: env.DATABASE_URL,
     },
+    // Schema changes ship as migration files in ./migrations (docs/tech.md, "Database changes").
+    // Only the local development database is synced straight from the config ("push"),
+    // so tests, CI and the online database always use the migration files.
+    migrationDir: path.resolve(dirname, 'migrations'),
+    push: env.NODE_ENV === 'development',
   }),
   sharp,
   plugins: [],

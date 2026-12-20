@@ -193,6 +193,7 @@ Newest first. Full history of each decision is in git.
 
 | Date        | Decision                                                                                                      | Why                                                                  |
 | ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |
 | 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |
 | 20 Dec 2026 | v1 demo player plays MP4 uploads; Bunny in v2                                                                 | v1 needs a working demo without a paid video service                 |
 | 20 Dec 2026 | Rate limits stored in Postgres in v1; Upstash only if traffic needs it                                        | No extra service, works locally and online                           |

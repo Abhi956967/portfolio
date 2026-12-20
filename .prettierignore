@@ -4,3 +4,4 @@ docs
 src/studio/payload-types.ts
 src/app/(payload)
 pnpm-lock.yaml
+src/studio/migrations/

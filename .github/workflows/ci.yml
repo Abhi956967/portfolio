@@ -40,5 +40,13 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm format:check
+      - name: Every schema change has a migration file
+        run: |
+          pnpm migrate:create schema-check --skip-empty
+          if [ -n "$(git status --porcelain src/studio/migrations)" ]; then
+            echo "A collection or global changed without a migration. Run: pnpm migrate:create <name>"
+            git status --porcelain src/studio/migrations
+            exit 1
+          fi
       - run: pnpm test:int
       - run: pnpm build

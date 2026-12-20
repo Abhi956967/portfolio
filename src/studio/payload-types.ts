@@ -93,8 +93,18 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    home: Home;
+    about: About;
+    resume: Resume;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    home: HomeSelect<false> | HomeSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    resume: ResumeSelect<false> | ResumeSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -151,6 +161,16 @@ export interface Project {
    * A short MP4. Without it the case study has no demo section.
    */
   demoVideo?: (number | null) | Media;
+  /**
+   * Marks on the player, shown on the case study and, for the Home demo, on Home.
+   */
+  demoChapters?:
+    | {
+        at: number;
+        title: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Show on Home under Selected work.
    */
@@ -524,6 +544,13 @@ export interface ProjectsSelect<T extends boolean = true> {
   cover?: T;
   tags?: T;
   demoVideo?: T;
+  demoChapters?:
+    | T
+    | {
+        at?: T;
+        title?: T;
+        id?: T;
+      };
   featured?: T;
   visual?: T;
   metrics?: T;
@@ -725,6 +752,410 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: number;
+  hero: {
+    eyebrow: string;
+    /**
+     * One entry per line; the last line gets the gold shine.
+     */
+    lines: string[];
+    lede: string;
+    agentLabel?: string | null;
+    /**
+     * Loops three lines at a time on the call screen.
+     */
+    call?:
+      | {
+          who: 'Agent' | 'Lead';
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    agentBadges?: string[] | null;
+    marquee?: string[] | null;
+  };
+  glance?: {
+    tagline?: string | null;
+    years?: string | null;
+    systemsLive?: string | null;
+    contributions?: string | null;
+    nowBuilding?: string | null;
+    company?: string | null;
+  };
+  demo?: {
+    /**
+     * Its demo video, chapters and tags play on Home.
+     */
+    project?: (number | null) | Project;
+  };
+  flow?: {
+    steps?:
+      | {
+          icon: 'form' | 'phone' | 'mic' | 'spark' | 'speaker' | 'database';
+          title: string;
+          tag: string;
+          id?: string | null;
+        }[]
+      | null;
+    badges?: string[] | null;
+  };
+  process?: {
+    steps?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  evals?: {
+    /**
+     * Example: 92%
+     */
+    score?: string | null;
+    questions?: number | null;
+    passRate?: number | null;
+    bars?:
+      | {
+          label: string;
+          value: number;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Counted from 1; shown as outlined squares.
+     */
+    failed?: number[] | null;
+  };
+  proof?: {
+    /**
+     * The row on top of All projects.
+     */
+    numbers?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  statement: string;
+  /**
+   * The gold words that end the statement.
+   */
+  highlight: string;
+  columns?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  path?:
+    | {
+        when: string;
+        what: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume".
+ */
+export interface Resume {
+  id: number;
+  summary: string;
+  experience?:
+    | {
+        role: string;
+        org: string;
+        /**
+         * Example: 2024 – Present
+         */
+        period: string;
+        points?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  education?:
+    | {
+        title: string;
+        org: string;
+        period: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  name: string;
+  /**
+   * Header and share images.
+   */
+  role: string;
+  /**
+   * One line in the footer.
+   */
+  summary: string;
+  /**
+   * Search and share text for Home and pages without their own.
+   */
+  description: string;
+  /**
+   * Home, At a glance.
+   */
+  photo?: (number | null) | Media;
+  openToWork?: boolean | null;
+  /**
+   * The green badge in the header.
+   */
+  statusText?: string | null;
+  /**
+   * Example: Within a day
+   */
+  replyTime?: string | null;
+  /**
+   * Example: Full-time roles, FDE projects
+   */
+  openTo?: string | null;
+  email?: string | null;
+  /**
+   * Full address.
+   */
+  linkedIn?: string | null;
+  /**
+   * Full address.
+   */
+  gitHub?: string | null;
+  /**
+   * Digits only, with country code. Empty: the button opens only the panel.
+   */
+  whatsAppNumber?: string | null;
+  whatsAppMessage?: string | null;
+  /**
+   * Empty: Download PDF says "coming soon".
+   */
+  resumePdf?: (number | null) | Media;
+  /**
+   * Home Skills section and the resume.
+   */
+  skillGroups?:
+    | {
+        title: string;
+        items: string[];
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        lines?: T;
+        lede?: T;
+        agentLabel?: T;
+        call?:
+          | T
+          | {
+              who?: T;
+              text?: T;
+              id?: T;
+            };
+        agentBadges?: T;
+        marquee?: T;
+      };
+  glance?:
+    | T
+    | {
+        tagline?: T;
+        years?: T;
+        systemsLive?: T;
+        contributions?: T;
+        nowBuilding?: T;
+        company?: T;
+      };
+  demo?:
+    | T
+    | {
+        project?: T;
+      };
+  flow?:
+    | T
+    | {
+        steps?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              tag?: T;
+              id?: T;
+            };
+        badges?: T;
+      };
+  process?:
+    | T
+    | {
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  evals?:
+    | T
+    | {
+        score?: T;
+        questions?: T;
+        passRate?: T;
+        bars?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        failed?: T;
+      };
+  proof?:
+    | T
+    | {
+        numbers?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  statement?: T;
+  highlight?: T;
+  columns?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  path?:
+    | T
+    | {
+        when?: T;
+        what?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "resume_select".
+ */
+export interface ResumeSelect<T extends boolean = true> {
+  summary?: T;
+  experience?:
+    | T
+    | {
+        role?: T;
+        org?: T;
+        period?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  education?:
+    | T
+    | {
+        title?: T;
+        org?: T;
+        period?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  summary?: T;
+  description?: T;
+  photo?: T;
+  openToWork?: T;
+  statusText?: T;
+  replyTime?: T;
+  openTo?: T;
+  email?: T;
+  linkedIn?: T;
+  gitHub?: T;
+  whatsAppNumber?: T;
+  whatsAppMessage?: T;
+  resumePdf?: T;
+  skillGroups?:
+    | T
+    | {
+        title?: T;
+        items?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

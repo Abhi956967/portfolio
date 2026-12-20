@@ -1,16 +1,11 @@
-import type { CollectionConfig, Field } from 'payload'
+import type { CollectionConfig } from 'payload'
 
 import { isOwner } from '../access/is-owner'
 import { publishedOnly } from '../access/published-only'
 import { coverOptions, draftVersions } from '../fields/options'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
-
-/** A big value with a small label under it, as in the case study's facts and results rows. */
-const statFields: Field[] = [
-  { name: 'value', type: 'text', required: true },
-  { name: 'label', type: 'text', required: true },
-]
+import { statFields } from '../fields/stat'
 
 /**
  * A project and its case study. The case study has one part per section of the page in the
@@ -54,6 +49,23 @@ export const Projects: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       admin: { description: 'A short MP4. Without it the case study has no demo section.' },
+    },
+    {
+      name: 'demoChapters',
+      type: 'array',
+      admin: {
+        condition: (data) => Boolean(data?.demoVideo),
+        description: 'Marks on the player, shown on the case study and, for the Home demo, on Home.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'at', label: 'Starts at (seconds)', type: 'number', required: true, min: 0 },
+            { name: 'title', type: 'text', required: true },
+          ],
+        },
+      ],
     },
     {
       name: 'featured',

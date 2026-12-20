@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { longDate } from '@/lib/dates'
-import { type ArticleBlock, sampleArticle as article, type Writing, writing } from '@/site/data/sample-data'
+import { sampleArticle as article, type Writing, writing } from '@/site/data/sample-data'
 import { cardClass } from '@/site/ui/Card'
 import { CopyButton } from '@/site/ui/CopyButton'
 import { Cover } from '@/site/ui/Cover'
@@ -9,9 +9,9 @@ import { Crumbs } from '@/site/ui/Crumbs'
 import { Highlight } from '@/site/ui/SectionHead'
 import { TechTags } from '@/site/ui/Tag'
 import { TextLink } from '@/site/ui/TextLink'
-import { PlayRing } from '@/site/video/PlayRing'
 
 import { timeLabel } from './filter'
+import { ArticleBlockView } from './ArticleBlockView'
 import { TableOfContents } from './TableOfContents'
 
 /** An article: head with byline, cover, contents beside the text, then previous and next. */
@@ -27,7 +27,7 @@ export function ArticlePage({ item }: { item: Writing }) {
         <TableOfContents headings={headings} />
         <div className="flex flex-col gap-3.5 text-[17px] leading-[1.75]">
           {article.blocks.map((block, i) => (
-            <Block key={i} block={block} />
+            <ArticleBlockView key={i} block={block} />
           ))}
           <div className="flex flex-wrap justify-between gap-3.5 border-t border-line pt-[22px]">
             <TechTags>{article.tags}</TechTags>
@@ -69,56 +69,6 @@ function Head({ item }: { item: Writing }) {
       </div>
     </header>
   )
-}
-
-/** One piece of the article body. */
-function Block({ block }: { block: ArticleBlock }) {
-  switch (block.type) {
-    case 'p':
-      return <p>{block.text}</p>
-    case 'h2':
-      return (
-        <h2 id={block.id} className="mt-4 scroll-mt-[100px] font-serif text-[21.84px] leading-[1.2]">
-          {block.text}
-        </h2>
-      )
-    case 'callout':
-      return (
-        <div className="rounded-r-xl border-l-[3px] border-accent bg-accent/8 px-[22px] py-[18px] text-body leading-[1.75]">
-          <strong>{block.title}</strong> {block.text}
-        </div>
-      )
-    case 'code':
-      return (
-        <pre className="relative my-3.5 overflow-x-auto rounded-[14px] bg-code-bg p-[22px] font-mono text-[14px] leading-[1.7] text-code-ink">
-          <CopyButton
-            text={block.code}
-            label="Copy"
-            className="caps absolute top-2.5 right-2.5 min-h-[34px] rounded-full border border-code-line px-3"
-          />
-          <code>{block.code}</code>
-        </pre>
-      )
-    case 'video':
-      return (
-        <figure className="my-1 flex flex-col gap-2.5">
-          <div className="relative aspect-video rounded-[14px] border border-line bg-surface bg-[radial-gradient(90%_80%_at_50%_0%,rgb(var(--glow)/0.18),transparent_70%)]">
-            <span aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[54px] -ml-[54px] size-[108px]">
-              <PlayRing label="Soon" />
-            </span>
-          </div>
-          <figcaption className="text-note text-muted">{block.caption} Video coming soon.</figcaption>
-        </figure>
-      )
-    case 'list':
-      return (
-        <ul className="my-[17px] flex list-disc flex-col gap-2 pl-[22px]">
-          {block.items.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-      )
-  }
 }
 
 /** Older piece on the left, newer on the right; a missing side leaves its place empty. */

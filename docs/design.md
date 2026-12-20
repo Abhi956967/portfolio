@@ -111,10 +111,14 @@ at full width. No sideways scroll at any size; a code block may scroll inside it
 - **Footer:** brand on the left, two link columns on the right; bottom row with copyright and domain
   on the left and "Back to top ↑" on the right. Below 901 px the brand takes its own row and shows the
   monogram only. **No Studio link anywhere on the site.**
-- **Quick menu (Ctrl K):** jump to any section or page, open the resume, open WhatsApp, switch theme.
-- **WhatsApp button:** 56 px, bottom right, real WhatsApp logo; opens a panel with a QR code and "Open
-  WhatsApp Web instead". It moves up so it never covers the footer's last line.
-- **Resume preview:** a sheet with a Download PDF button.
+- **Quick menu (Ctrl K):** jump to any Home section, page, project or piece of writing, open the
+  resume, open WhatsApp, switch theme. Type to filter (best match first), arrows to move, Enter to go.
+  No header button (owner decision); the phone menu has a "Quick menu" button.
+- **WhatsApp button:** 56 px, bottom right, real WhatsApp logo, a typed tip on hover; opens a panel
+  with a QR code and "Open WhatsApp Web instead". On a phone it opens WhatsApp directly once the
+  number is set. It moves up (64 px, 96 px on phone) so it never covers the footer's last line.
+- **Resume preview:** the header's Resume button opens a sheet with the resume page, Download PDF and
+  Close (Ctrl, Cmd or Shift click still goes to `/resume`). The resume page is white in both themes.
 - **Ask AI (v3):** one slide-in chat window (full screen on phone) with suggested questions and source
   chips under every answer. Opened by the hero "✦ Ask my AI" button, "Ask about this project" on case
   studies and the quick menu. Hidden on the live site until v3.
@@ -163,6 +167,10 @@ to reach the middle of the screen.
 - **Article (`article.html`):** contents (sticky beside the text from 1024 px, pills above it below),
   code blocks with copy, video slot ("coming soon" until a clip exists), previous (older) and next
   (newer). Code blocks stay dark in both themes (`code-bg`, `code-ink`, `code-line`).
+- **Resume, Privacy and 404 (no mock-up):** built from the page hero and the article text style.
+  `/resume` shows the same white resume page as the preview, with Download PDF. `/privacy` is a short
+  plain-words note. The 404 page says the link may be old, with Go home, View projects and Search the
+  site (opens the quick menu).
 
 ## 9. Studio look
 

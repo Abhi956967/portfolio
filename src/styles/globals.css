@@ -63,8 +63,15 @@
   /* Recording red (live call dot, call button) and WhatsApp's own chat bubble colours. */
   --color-rec: #e5484d;
   --color-fail: #c2410c;
+  --color-wa: #25d366;
   --color-wa-bubble: #d9fdd3;
   --color-wa-ink: #10241a;
+  /* Resume paper and the QR box stay white in both themes, like a printed page. */
+  --color-paper: #ffffff;
+  --color-paper-ink: #101b33;
+  --color-paper-accent: #8c6a2a;
+  /* Dimmed page behind the quick menu and the resume preview. */
+  --color-scrim: rgb(8 12 24 / 0.5);
   /* Code blocks stay dark in both themes. */
   --color-code-bg: #101b33;
   --color-code-ink: #e8ecf5;
@@ -109,6 +116,9 @@
   --shadow-mini: 0 20px 40px -24px rgb(var(--shade) / calc(var(--shade-a) * 1.6));
   --shadow-glow: 0 24px 40px -24px rgb(var(--glow) / 0.7);
   --shadow-sheet: 0 30px 60px -30px rgb(var(--shade) / var(--shade-a));
+  --shadow-dialog: 0 40px 90px -30px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 18px 40px -12px rgb(var(--shade) / var(--shade-a));
+  --shadow-paper: 0 10px 30px -14px rgb(0 0 0 / 0.35);
   --shadow-marker:
     0 1px 0 color-mix(in srgb, var(--accent) 35%, transparent), 0 6px 16px -10px rgb(16 27 51 / 0.35);
 
@@ -123,6 +133,7 @@
   --animate-wave: wave 1.1s ease-in-out infinite alternate;
   --animate-marquee: marquee 40s linear infinite;
   --animate-ring: ring 2.4s ease-out infinite;
+  --animate-ring-slow: ring 2.6s ease-out infinite;
   --animate-progress: progress 4s var(--ease-calm) infinite alternate;
   --animate-wire: wire 1.2s linear infinite;
 

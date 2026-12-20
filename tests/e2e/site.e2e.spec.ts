@@ -183,4 +183,75 @@ test.describe('Public site', () => {
     const response = await page.goto('/dev/kit')
     expect(response?.status()).toBe(404)
   })
+
+  test('an unknown address shows the site 404 page, with header and a way on', async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    const response = await page.goto('/no/such/page')
+    expect(response?.status()).toBe(404)
+    await expect(page.locator('h1')).toHaveText('This page is not here')
+    await expect(page).toHaveTitle('Page not found · Abhishek Maurya')
+    await expect(page.getByRole('navigation', { name: 'Main' })).toBeAttached()
+    await page.getByRole('button', { name: /Search the site/ }).click()
+    await expect(page.getByRole('dialog', { name: 'Quick menu' })).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('a 404 page keeps the saved dark theme', async ({ page }) => {
+    await page.goto('/')
+    await page.evaluate(() => localStorage.setItem('theme', 'sapphire'))
+    await page.goto('/no-such-page')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sapphire')
+  })
+
+  test('Ctrl K opens the quick menu, which searches and goes', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('Control+k')
+    const search = page.getByRole('combobox', { name: 'Search the site' })
+    await expect(search).toBeFocused()
+    await search.fill('writ')
+    await expect(page.getByRole('option').first()).toContainText('Writing')
+    await search.press('Enter')
+    await expect(page).toHaveURL(/\/writing$/)
+    await expect(page.getByRole('dialog', { name: 'Quick menu' })).toBeHidden()
+  })
+
+  test('the quick menu opens the resume preview, and it stays open', async ({ page }) => {
+    await page.goto('/')
+    await page.keyboard.press('Control+k')
+    await page.getByRole('combobox', { name: 'Search the site' }).fill('open resume')
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('dialog', { name: 'Resume preview' })).toBeVisible()
+  })
+
+  test('the header Resume button opens the preview; Escape closes it', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('banner').getByRole('link', { name: 'Resume' }).click()
+    const preview = page.getByRole('dialog', { name: 'Resume preview' })
+    await expect(preview).toBeVisible()
+    await expect(preview.getByRole('button', { name: 'PDF coming soon' })).toBeDisabled()
+    await expect(page).toHaveURL(/\/$/)
+    await page.keyboard.press('Escape')
+    await expect(preview).toBeHidden()
+  })
+
+  test('the resume and privacy pages load', async ({ page }) => {
+    await page.goto('/resume')
+    await expect(page.locator('h1')).toHaveText('Resume')
+    await expect(page.getByRole('heading', { name: 'Experience' })).toBeVisible()
+    await page.goto('/privacy')
+    await expect(page.locator('h1')).toHaveText('Privacy')
+    await expect(page.getByRole('heading', { name: 'Messages you send' })).toBeVisible()
+  })
+
+  test('the WhatsApp button opens its panel with the message; Escape closes it', async ({ page }) => {
+    await page.goto('/')
+    const button = page.getByRole('button', { name: 'Chat on WhatsApp' })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    const panel = page.getByRole('dialog', { name: 'Chat on WhatsApp' })
+    await expect(panel).toContainText('I saw your portfolio')
+    await page.keyboard.press('Escape')
+    await expect(panel).toBeHidden()
+  })
 })

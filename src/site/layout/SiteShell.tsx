@@ -1,13 +1,15 @@
 import type { ReactNode } from 'react'
 
+import { Extras } from '@/site/extras/Extras'
+
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { RevealOnScroll } from './RevealOnScroll'
 
-/** Every public page: skip link, paper grain, header, the page itself, footer. */
+/** Every public page: skip link, paper grain, header, the page itself, footer, and the extras (quick menu, resume preview, WhatsApp). */
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
-    <>
+    <Extras>
       <a
         href="#top"
         className="fixed -top-[60px] left-4 z-100 rounded-full bg-accent-2 px-4 py-2.5 text-[13px] text-on-accent transition-[top] duration-200 focus:top-3"
@@ -19,7 +21,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="top">{children}</main>
       <Footer />
       <RevealOnScroll />
-    </>
+    </Extras>
   )
 }
 

@@ -1,11 +1,14 @@
 'use client'
 
-import { toggleTheme } from '@/site/theme'
+import { useEffect } from 'react'
+
+import { applySavedTheme, toggleTheme } from '@/site/theme'
 
 import { MoonIcon, SunIcon } from './icons'
 
 /** Moon in the light theme, sun in the dark theme. CSS picks the icon, so it is right on first paint. */
 export function ThemeToggle() {
+  useEffect(applySavedTheme, [])
   return (
     <button
       type="button"

@@ -100,11 +100,25 @@ Each phase ends with a gate. The next phase starts only when the gate passes and
 | Local database: Postgres 17 + pgvector in Docker on port 5434 (`pnpm db:up`); port 5433 is used by another project | Done |
 | `src/config/env.ts` checks every variable at startup; `.env.example` lists them; `.env` is git-ignored | Done |
 | ESLint + Prettier, type check, unit and integration tests (4 passing), production build | Done, all pass |
-| CI file `.github/workflows/ci.yml` (type check, lint, format, tests with Postgres, build) | Written; runs once the repo is on GitHub |
-| Git repository started on branch `main` | Done, nothing committed yet |
+| CI (type check, lint, format, tests with Postgres, build) and CodeQL on every push and pull request | Done, green |
+| Public repo [Abhi956967/portfolio](https://github.com/Abhi956967/portfolio), commits use the GitHub noreply email | Done |
 | Owner account in Studio | Owner creates it at `localhost:3000/studio` |
-| GitHub repo, Vercel preview URL | Waiting for the owner (public or private repo) |
+| GitHub security (section below) | Done |
+| Vercel preview URL | Next: owner signs up for Vercel with the GitHub account |
 | Fonts copied to `public/fonts` | Moved to phase 1, with the design tokens |
+
+**GitHub setup (20 Dec 2026):**
+
+| Setting | Value |
+| --- | --- |
+| `main` branch ruleset "Protect main" | No direct push, no force push, no delete; pull request required; CI `check` and CodeQL must pass and be up to date; squash merge only; linear history |
+| Secret scanning and push protection | On: a commit with a key or token is refused |
+| Dependabot | Alerts and security fix PRs on; weekly version updates (`.github/dependabot.yml`) |
+| CodeQL | JavaScript/TypeScript and Actions, on every push, pull request and weekly |
+| Private vulnerability reporting | On; `SECURITY.md` explains how to report |
+| Actions token | Read-only by default; workflows ask only for what they need |
+| Other | Wiki and projects off, branches deleted after merge, `CODEOWNERS`, pull request template |
+| Git on this laptop | The repo pushes as `Abhi956967` through a repo-only credential helper; the other GitHub accounts on the laptop are untouched |
 
 ### Phase 1: Design system in code
 

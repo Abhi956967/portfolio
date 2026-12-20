@@ -1,4 +1,4 @@
-import { projects } from '@/site/data/sample-data'
+import { featuredProjects } from '@/site/data/sample-data'
 import { ProjectCard } from '@/site/projects/ProjectCard'
 import { SeeAll } from '@/site/ui/SeeAll'
 import { Highlight, Section } from '@/site/ui/SectionHead'
@@ -18,7 +18,7 @@ export function Work() {
       action={<SeeAll href="/projects">See all projects</SeeAll>}
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
+        {featuredProjects.map((project, i) => (
           <ProjectCard
             key={project.slug}
             project={project}

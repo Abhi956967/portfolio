@@ -1,8 +1,6 @@
-import Link from 'next/link'
-
 import { demo } from '@/site/data/sample-data'
-import { NudgeArrow } from '@/site/ui/icons'
 import { Highlight, Section } from '@/site/ui/SectionHead'
+import { TextLink } from '@/site/ui/TextLink'
 import { TechTags } from '@/site/ui/Tag'
 import { VideoPlayer } from '@/site/video/VideoPlayer'
 
@@ -34,13 +32,7 @@ export function Demo() {
         <div className="flex flex-col items-start gap-2 [grid-area:meta]">
           <span className="font-serif text-h3">{demo.project}</span>
           <TechTags>{demo.tags}</TechTags>
-          <Link
-            href={demo.caseStudyHref}
-            className="group caps inline-flex items-center gap-2.5 bg-[linear-gradient(var(--accent),var(--accent))] bg-[length:100%_1px] bg-position-[0_80%] bg-no-repeat py-3.5 transition-colors hover:text-accent-2"
-          >
-            Read the case study
-            <NudgeArrow />
-          </Link>
+          <TextLink href={demo.caseStudyHref}>Read the case study</TextLink>
         </div>
       </div>
     </Section>

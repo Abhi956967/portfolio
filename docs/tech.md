@@ -41,13 +41,25 @@ Rules that hold everywhere:
 
 | Part            | Choice                                                                 |
 | --------------- | ---------------------------------------------------------------------- |
-| Framework       | Next.js 16 (Turbopack), React 19, TypeScript 5 strict                  |
+| Language        | TypeScript 6 strict everywhere, including config files. JavaScript only where a tool generates it |
+| Framework       | Next.js 16.4 (Turbopack), React 19.3                                   |
+| Styling         | Tailwind CSS v4 on the public site; design colours as a Tailwind theme in `src/styles/globals.css` |
 | CMS             | Payload 3 in the same app, Studio at `/studio`, Lexical editor, GraphQL off |
 | Database        | Postgres 17 + pgvector (Docker locally, Neon online)                   |
 | Settings        | Checked with zod at startup in `src/lib/env.ts`                        |
-| Lint and format | ESLint 9 (Next.js rules) and Prettier                                  |
-| Tests           | Vitest (unit, integration), Playwright (end to end, screenshots)       |
+| Lint and format | ESLint 9 (Next.js rules, config in TypeScript) and Prettier            |
+| Tests           | Vitest 5 on Vite 8 (unit, integration), Playwright on the installed Chrome (end to end, screenshots) |
 | Tooling         | Node 24 (`.nvmrc`), pnpm 10                                            |
+
+### Version notes (20 Dec 2026)
+
+- **TypeScript 6.0**, the same as the PSM dialer and Sunroof CRM. TypeScript 7 (the new native
+  compiler) waits until `typescript-eslint` and Next.js support it; today `typescript-eslint` accepts
+  TypeScript below 6.1 only.
+- **Next.js 16.4.6**, not 16.5: Windows Application Control on the owner's laptop blocks the 16.5
+  native compiler file. Move to 16.5 when that file is allowed; CI on Linux is not affected.
+- **ESLint 9**: the Next.js lint plugins do not support ESLint 10 yet.
+- Tailwind lives only in the public site's layout, so it never changes Payload's Studio styles.
 
 ## 3. Folder map
 
@@ -90,7 +102,7 @@ src/
 ├─ server/              Server-only code: email.ts, storage.ts, spam-check.ts, rate-limit.ts, http.ts,
 │                       logger.ts (v1); video.ts (v2); ai/ (v3)
 ├─ lib/                 Small helpers usable anywhere: env.ts, slug.ts, dates.ts
-└─ styles/              tokens.css (both themes), globals.css, fonts.ts
+└─ styles/              globals.css (Tailwind and the design theme, both colour modes), fonts.ts
 ```
 
 Outside `src/`: `design/mockups/` (reference, not shipped), `docs/`, `public/` (fonts, favicon, share

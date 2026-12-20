@@ -2,3 +2,10 @@
 *.png binary
 *.jpg binary
 *.woff2 binary
+
+# GitHub language stats: the HTML/CSS/JS mock-ups are design reference, not shipped code,
+# and Payload's generated files are not hand-written.
+design/** linguist-documentation
+src/studio/payload-types.ts linguist-generated
+src/studio/migrations/** linguist-generated
+src/app/(payload)/** linguist-generated

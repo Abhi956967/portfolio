@@ -1,6 +1,4 @@
 import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
-import tsconfigPaths from 'vite-tsconfig-paths'
 
 import { selectTestDatabase } from './tests/helpers/test-database'
 
@@ -8,9 +6,10 @@ import { selectTestDatabase } from './tests/helpers/test-database'
 selectTestDatabase()
 
 export default defineConfig({
-  plugins: [tsconfigPaths(), react()],
+  // Reads the "@/..." and "@payload-config" aliases from tsconfig.json.
+  resolve: { tsconfigPaths: true },
   test: {
-    environment: 'jsdom',
+    environment: 'node',
     globalSetup: ['./tests/helpers/migrate-test-database.ts'],
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/unit/**/*.test.ts', 'tests/int/**/*.int.spec.ts'],

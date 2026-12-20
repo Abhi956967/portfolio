@@ -1,6 +1,7 @@
 # abhishekmaurya.dev
 
-Personal portfolio: a public site and Studio, the owner-only panel at `/studio`. Next.js 16, Payload 3, Postgres.
+Personal portfolio: a public site and Studio, the owner-only panel at `/studio`. Next.js 16, React 19, TypeScript 6,
+Tailwind CSS v4, Payload 3, Postgres.
 
 ## Run it locally
 
@@ -31,4 +32,4 @@ pnpm test:e2e               # Playwright (starts the dev server)
 - `docs/tech.md` – stack, folder map, data, API, security, testing.
 - `design/mockups/` – the approved mock-ups. Every public page is built to match them.
 - `src/app` routes · `src/site` public site · `src/studio` Studio (Payload) · `src/server` outside
-  services · `src/lib` helpers · `src/styles` design tokens.
+  services · `src/lib` helpers · `src/styles` Tailwind and the design theme.

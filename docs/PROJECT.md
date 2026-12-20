@@ -66,7 +66,8 @@ and the About text.
 **Phase 1: design system in code**
 
 1. Move every colour, font size, spacing step, radius and shadow from the mock-up's `styles.css` into
-   `src/styles/tokens.css` for both themes. Self-host the fonts in `public/fonts`.
+   the Tailwind theme in `src/styles/globals.css` for both themes (colours are already there).
+   Self-host the fonts.
 2. Theme switch with no flash on load, saved in `localStorage`.
 3. Shared pieces: header, footer, buttons, pills, chips, cards, skip link, focus ring, phone menu.
 4. Reveal on scroll, with reduced-motion support.
@@ -193,6 +194,7 @@ Newest first. Full history of each decision is in git.
 
 | Date        | Decision                                                                                                      | Why                                                                  |
 | ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |
 | 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |
 | 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |
 | 20 Dec 2026 | v1 demo player plays MP4 uploads; Bunny in v2                                                                 | v1 needs a working demo without a paid video service                 |

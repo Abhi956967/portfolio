@@ -57,6 +57,8 @@ Three colours only: ivory, navy and gold. Gold is used in few places.
 | `--accent-2`  | `#101B33`                   | `#F0DFB6`                |
 | `--on-accent` | `#FFFFFF`                   | `#0A0F1C`                |
 
+- In code these are a Tailwind theme in `src/styles/globals.css`: classes such as `bg-bg`,
+  `bg-surface`, `text-muted`, `text-accent`, `border-line`. `data-theme` on `<html>` switches the set.
 - A moon/sun button in the header switches theme; the visitor's choice is saved, with no flash on load.
 - Depth: soft long shadows under cards and a light paper grain.
 - Motion: slow and calm (`cubic-bezier(.2, .7, .1, 1)`). Content is never hidden if an animation

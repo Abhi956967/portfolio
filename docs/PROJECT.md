@@ -9,9 +9,11 @@ Read with:
 - [tech.md](tech.md): how it is built (stack, folders, data, API, security, testing).
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
-**Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
-part 1, part 2, demo player, projects, writing and extras (done), SEO. The content track runs in
-parallel.
+**Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) done in seven PRs: Home part 1,
+part 2, demo player, projects, writing, extras, and SEO with accessibility. One gate item is open:
+Lighthouse mobile performance is 90–94 on inner pages but 61–85 on Home, held back by the hero's
+endless motion (voice bars and gold shine). Accessibility, Best Practices and SEO score 100 on every
+page. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -218,6 +220,10 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Local Postgres on port 5434                                                                                   | Port 5433 belongs to another project                                 |
 | 20 Dec 2026 | Studio is not linked from the public site; opened from a bookmark                                             | Visitors don't need it; a link shows attackers the login page        |
 | 20 Dec 2026 | Design final: public mock-up and `studio.html` approved                                                       | Owner sign-off                                                       |
+| 20 Dec 2026 | Share images drawn in code with `next/og`: one site card, and the same card with title for case studies and writing | No design tool or new package; titles stay in step with the content |
+| 20 Dec 2026 | Favicon and Apple touch icon: the AM monogram                                                                 | Same mark as the header                                              |
+| 20 Dec 2026 | axe test on every public page in both themes; fails on serious or critical WCAG 2.2 AA issues                | Catches regressions in CI, not by hand                               |
+| 20 Dec 2026 | Endless animations and looping timers pause while their section is off screen                                | Less work for motion nobody sees; the look stays as in the mock-up   |
 | 19 Dec 2026 | Contact is direct contact only; the assistant opens from its own buttons                                      | Contact is for reaching the owner                                    |
 | 19 Dec 2026 | English-only site copy                                                                                        | Professional audience                                                |
 | 18 Dec 2026 | WhatsApp at launch is a button that opens WhatsApp with a prefilled message; no bot                           | The bot is a separate n8n project                                    |

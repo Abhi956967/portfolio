@@ -27,7 +27,7 @@ test.describe('Studio', () => {
 
   test('can navigate to list view', async () => {
     await page.goto('/studio/collections/users')
-    await expect(page).toHaveURL(/\/studio\/collections\/users$/)
+    await expect(page).toHaveURL(/\/studio\/collections\/users(\?.*)?$/) // Payload may add ?depth=1&limit=10
     const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
     await expect(listViewArtifact).toBeVisible()
   })

@@ -23,7 +23,8 @@ export function ResumeOverlay({ open, onClose }: { open: boolean; onClose: () =>
             </button>
           </span>
         </div>
-        <div className="min-h-0 overflow-y-auto">
+        {/* Focusable, so keyboard users can scroll the resume with the arrow keys. */}
+        <div tabIndex={0} role="region" aria-label="Resume" className="min-h-0 overflow-y-auto">
           <ResumeDoc className="m-[22px]" />
         </div>
       </div>

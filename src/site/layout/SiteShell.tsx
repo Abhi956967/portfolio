@@ -4,6 +4,7 @@ import { Extras } from '@/site/extras/Extras'
 
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { PauseOffscreenMotion } from './PauseOffscreenMotion'
 import { RevealOnScroll } from './RevealOnScroll'
 
 /** Every public page: skip link, paper grain, header, the page itself, footer, and the extras (quick menu, resume preview, WhatsApp). */
@@ -21,6 +22,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <main id="top">{children}</main>
       <Footer />
       <RevealOnScroll />
+      <PauseOffscreenMotion />
     </Extras>
   )
 }

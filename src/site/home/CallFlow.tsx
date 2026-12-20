@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
 import { callFlow } from '@/site/data/sample-data'
 import { FlowIcon } from '@/site/ui/icons'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { Badge, TechTags } from '@/site/ui/Tag'
+import { useMotionTicker } from '@/site/ui/useMotionTicker'
 
 const STEP_MS = 1100 // time each step stays lit
 
@@ -16,14 +17,11 @@ export function CallFlow() {
   const [active, setActive] = useState(0)
   const hovering = useRef(false)
 
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => {
-      if (document.visibilityState === 'visible' && !hovering.current)
-        setActive((i) => (i + 1) % steps.length)
-    }, STEP_MS)
-    return () => clearInterval(id)
-  }, [steps.length])
+  const list = useMotionTicker<HTMLOListElement>(
+    STEP_MS,
+    () => setActive((i) => (i + 1) % steps.length),
+    () => hovering.current,
+  )
 
   return (
     <Section
@@ -38,6 +36,7 @@ export function CallFlow() {
     >
       <>
         <ol
+          ref={list}
           onPointerEnter={() => (hovering.current = true)}
           onPointerLeave={() => (hovering.current = false)}
           className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6"

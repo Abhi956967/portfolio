@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { projectBySlug, projects } from '@/site/data/sample-data'
 import { CaseStudyPage } from '@/site/projects/CaseStudyPage'
+import { pageMetadata } from '@/site/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -15,7 +16,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const project = projectBySlug.get((await params).slug)
   return project
-    ? { title: `${project.title} · Case study · Abhishek Maurya`, description: project.summary }
+    ? pageMetadata({
+        title: `${project.title} · Case study`,
+        description: project.summary,
+        path: `/projects/${project.slug}`,
+        image: `/projects/${project.slug}/og.png`,
+      })
     : {}
 }
 

@@ -244,6 +244,18 @@ test.describe('Public site', () => {
     await expect(page.getByRole('heading', { name: 'Messages you send' })).toBeVisible()
   })
 
+  test('the WhatsApp panel takes keyboard focus on open and gives it back on close', async ({ page }) => {
+    await page.goto('/')
+    const button = page.getByRole('button', { name: 'Chat on WhatsApp' })
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(
+      page.getByRole('dialog', { name: 'Chat on WhatsApp' }).getByRole('button', { name: 'Close' }),
+    ).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(button).toBeFocused()
+  })
+
   test('the WhatsApp button opens its panel with the message; Escape closes it', async ({ page }) => {
     await page.goto('/')
     const button = page.getByRole('button', { name: 'Chat on WhatsApp' })
@@ -253,5 +265,13 @@ test.describe('Public site', () => {
     await expect(panel).toContainText('I saw your portfolio')
     await page.keyboard.press('Escape')
     await expect(panel).toBeHidden()
+  })
+
+  test('motion pauses in sections that are off screen', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('#hero')).not.toHaveAttribute('data-offscreen')
+    await expect(page.locator('#flow')).toHaveAttribute('data-offscreen')
+    await page.locator('#flow').scrollIntoViewIfNeeded()
+    await expect(page.locator('#flow')).not.toHaveAttribute('data-offscreen')
   })
 })

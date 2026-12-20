@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { cn } from '@/lib/cn'
 import type { CallLine } from '@/site/data/sample-data'
 import { Badge } from '@/site/ui/Tag'
+import { useMotionTicker } from '@/site/ui/useMotionTicker'
 import { VoiceWave } from '@/site/ui/VoiceWave'
 
 const VISIBLE = 3 // lines on screen at once
@@ -14,12 +15,16 @@ type Props = { label: string; call: CallLine[]; badges: string[] }
 
 /** The hero's live call screen: a moving voice wave and a sample call that loops line by line. */
 export function AgentScreen({ label, call, badges }: Props) {
-  const shown = useLoopingCount(VISIBLE, EVERY_MS)
+  const [shown, setShown] = useState(VISIBLE)
+  const screen = useMotionTicker<HTMLDivElement>(EVERY_MS, () => setShown((c) => c + 1))
   // The last three lines said so far; `n` keys each line so only the new one animates in.
   const lines = Array.from({ length: VISIBLE }, (_, i) => shown - VISIBLE + i)
 
   return (
-    <div className="w-full max-w-[440px] overflow-hidden rounded-card border border-line bg-surface shadow-card">
+    <div
+      ref={screen}
+      className="w-full max-w-[440px] overflow-hidden rounded-card border border-line bg-surface shadow-card"
+    >
       <div className="flex items-center gap-3 border-b border-line px-4 py-3">
         <span className="flex gap-1.5">
           {[0, 1, 2].map((dot) => (
@@ -64,20 +69,4 @@ export function AgentScreen({ label, call, badges }: Props) {
       </div>
     </div>
   )
-}
-
-/**
- * A counter that starts at `start` and goes up by one every `ms` while the tab is visible.
- * It stays still for visitors who ask for reduced motion.
- */
-function useLoopingCount(start: number, ms: number): number {
-  const [count, setCount] = useState(start)
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => {
-      if (document.visibilityState === 'visible') setCount((c) => c + 1)
-    }, ms)
-    return () => clearInterval(id)
-  }, [ms])
-  return count
 }

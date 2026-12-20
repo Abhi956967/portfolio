@@ -11,6 +11,7 @@ const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const load = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function apply(kind, value) {
   root.dataset[kind] = value;
@@ -338,7 +339,7 @@ const footRow = document.querySelector('.foot-row');
 // ---------- Menu for phone and tablet ----------
 const menuBtn = $('menu-btn');
 if (menuBtn) {
-  const links = [...document.querySelectorAll('.links a')].map((a) => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+  const links = [...document.querySelectorAll('.links a')].map((a) => `<a href="${esc(a.getAttribute('href'))}">${esc(a.textContent)}</a>`).join('');
   const sheet = document.createElement('div');
   sheet.className = 'msheet'; sheet.id = 'msheet'; sheet.hidden = true;
   sheet.innerHTML = `<nav aria-label="Menu">${links}<a href="#resume" data-res>Resume</a></nav><div class="msheet-foot"><button type="button" data-pal>Quick menu</button><button type="button" data-mode>Light / dark</button></div>`;
@@ -358,7 +359,6 @@ if (menuBtn) {
 (() => {
   let S; try { S = JSON.parse(localStorage.getItem('studio-v1')); } catch (e) { return; }
   if (!S || S.v !== 1) return;
-  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (t) => String(t || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const st = S.settings || {};
   // Header: status badge, role line, name.
@@ -519,7 +519,7 @@ if (waBox && lastRow && 'IntersectionObserver' in window) {
   function open(q, about) {
     last = document.activeElement; d.hidden = false; document.body.classList.add('aid-on');
     requestAnimationFrame(() => d.classList.add('on'));
-    ctx.hidden = !about; if (about) ctx.innerHTML = `${SP}<span>Asking about: <b>${about}</b></span>`;
+    ctx.hidden = !about; if (about) ctx.innerHTML = `${SP}<span>Asking about: <b>${esc(about)}</b></span>`;
     greet(); if (q) ask(q); setTimeout(() => inp.focus({ preventScroll: true }), 60);
   }
   function close() { d.classList.remove('on'); document.body.classList.remove('aid-on'); setTimeout(() => { d.hidden = true; }, fast() ? 0 : 300); if (last) last.focus(); }

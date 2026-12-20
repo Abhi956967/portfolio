@@ -1,4 +1,2 @@
-// Any setup scripts you might need go here
-
-// Load .env files
+// Loads .env (PAYLOAD_SECRET and other settings) before each test file.
 import 'dotenv/config'

@@ -279,7 +279,12 @@ addEventListener('resize', closeMenu);
 addEventListener('scroll', closeMenu, true);
 
 // ---------- Routing ----------
-const route = () => { const h = location.hash.replace(/^#\/?/, '') || 'dashboard'; const [sec, id] = h.split('/'); return { sec, id: id || null }; };
+// Only known sections and plain ids are accepted from the address bar.
+const SECTIONS = ['signin', 'dashboard', 'projects', 'writing', 'videos', 'messages', 'assistant', 'settings', 'security'];
+const route = () => {
+  const [sec, id] = (location.hash.replace(/^#\/?/, '') || 'dashboard').split('/');
+  return { sec: SECTIONS.includes(sec) ? sec : 'dashboard', id: /^[\w-]+$/.test(id || '') ? id : null };
+};
 const go = (h) => { if (location.hash === '#/' + h) render(); else location.hash = '#/' + h; };
 const authed = () => { try { return sessionStorage.getItem(AUTH) === '1'; } catch (e) { return true; } };
 function setAuth(on) { try { on ? sessionStorage.setItem(AUTH, '1') : sessionStorage.removeItem(AUTH); } catch (e) { /* ignore */ } }
@@ -486,7 +491,7 @@ function rowHTML(coll, x) {
   </tr>`;
 }
 function fillList(coll) {
-  const tb = $('#tb'); if (!tb) return;
+  const tb = $('#tb'); if (!tb || !['projects', 'writing'].includes(coll)) return;
   const a = filtered(coll);
   tb.innerHTML = a.length ? a.map((x) => rowHTML(coll, x)).join('')
     : `<tr><td colspan="7"><div class="none-s">${ic('search')}${S[coll].length ? 'Nothing matches this search or filter.' : `No ${COLL[coll].plural.toLowerCase()} yet.`}<div style="margin-top:10px"><button type="button" class="b sm" data-act="clearq" data-coll="${coll}">Clear filters</button></div></div></td></tr>`;

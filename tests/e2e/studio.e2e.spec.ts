@@ -5,10 +5,10 @@ import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
 test.describe('Studio', () => {
   let page: Page
 
-  test.beforeAll(async ({ browser }) => {
+  test.beforeAll(async ({ browser }, testInfo) => {
     await seedTestUser()
 
-    const context = await browser.newContext()
+    const context = await browser.newContext({ baseURL: testInfo.project.use.baseURL })
     page = await context.newPage()
 
     await login({ page, user: testUser })
@@ -19,21 +19,21 @@ test.describe('Studio', () => {
   })
 
   test('can navigate to dashboard', async () => {
-    await page.goto('http://localhost:3000/studio')
-    await expect(page).toHaveURL('http://localhost:3000/studio')
+    await page.goto('/studio')
+    await expect(page).toHaveURL(/\/studio$/)
     const dashboardArtifact = page.locator('span[title="Dashboard"]').first()
     await expect(dashboardArtifact).toBeVisible()
   })
 
   test('can navigate to list view', async () => {
-    await page.goto('http://localhost:3000/studio/collections/users')
-    await expect(page).toHaveURL('http://localhost:3000/studio/collections/users')
+    await page.goto('/studio/collections/users')
+    await expect(page).toHaveURL(/\/studio\/collections\/users$/)
     const listViewArtifact = page.locator('h1', { hasText: 'Users' }).first()
     await expect(listViewArtifact).toBeVisible()
   })
 
   test('can navigate to edit view', async () => {
-    await page.goto('http://localhost:3000/studio/collections/users/create')
+    await page.goto('/studio/collections/users/create')
     await expect(page).toHaveURL(/\/studio\/collections\/users\/[a-zA-Z0-9-_]+/)
     const editViewArtifact = page.locator('input[name="email"]')
     await expect(editViewArtifact).toBeVisible()

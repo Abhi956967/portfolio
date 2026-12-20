@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="ivory" data-font="marcellus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outbound voice agent · case study (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Manrope:wght@400;500;600&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=32">
+</head>
+<body>
+<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="mono">AM</span><span class="brand-t"><span class="brand-n">Abhishek Maurya</span><span class="brand-r caps">AI/ML · Forward Deployed Engineer</span></span></a>
+    <nav class="links" aria-label="Main"><span class="links-ind" aria-hidden="true"></span>
+      <a href="index.html#work">Work</a><a href="projects.html">All projects</a><a href="writing.html">Writing</a><a href="index.html#about">About</a><a href="index.html#talk">Contact</a>
+    </nav>
+    <span class="status" title="Sample status"><i></i>Open to work</span>
+    <button type="button" class="mode" id="mode" aria-label="Switch between light and dark"><svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    <a class="pill nav-cta caps" href="#resume"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>Resume</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero case-hero" id="hero">
+    <div class="wrap">
+      <p class="crumbs caps"><a href="projects.html">Projects</a><span>/</span><span>Outbound voice agent</span></p>
+      <p class="eyebrow caps"><span class="rule"></span>Case study · Company project · Sample content</p>
+      <h1 class="display"><span class="line"><span>Outbound <em class="sheen">voice agent</em></span></span></h1>
+      <p class="lede">An AI caller that phones new leads within minutes, asks three questions in the lead’s language and passes the good ones to the sales team.</p>
+      <button type="button" class="ask-btn caps" data-ask data-ask-ctx="Outbound voice agent"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1.5l1.6 4.2 4.4 1.6-4.4 1.6L8 13.1 6.4 8.9 2 7.3l4.4-1.6z"/></svg>Ask about this project</button>
+      <dl class="stats">
+        <div><dt>My role</dt><dd>Design, build and deployment</dd></div>
+        <div><dt>[N] months</dt><dd>from first call to production</dd></div>
+        <div><dt>[N] people</dt><dd>on the team</dd></div>
+        <div><dt>[YEAR]</dt><dd>live since</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec wrap reveal" id="demo">
+    <div class="sec-h"><span class="num">01</span><h2 class="title">The <em>demo</em></h2><p class="note">A 2-minute walkthrough. Click a chapter to jump to it.</p></div>
+    <div class="sec-b">
+      <div class="stage" id="stage">
+        <div class="reel" id="player">
+          <div class="screen">
+            <div class="scene on"><div class="q-list"><div><b></b><i></i><em>3 h wait</em></div><div><b></b><i></i><em>5 h wait</em></div><div><b></b><i></i><em>No call</em></div></div></div>
+            <div class="scene"><div class="s-call"><div class="wave"><i style="--i:0;height:75%"></i><i style="--i:1;height:89%"></i><i style="--i:2;height:77%"></i><i style="--i:3;height:75%"></i><i style="--i:4;height:83%"></i><i style="--i:5;height:93%"></i><i style="--i:6;height:42%"></i><i style="--i:7;height:41%"></i><i style="--i:8;height:83%"></i><i style="--i:9;height:78%"></i><i style="--i:10;height:98%"></i><i style="--i:11;height:96%"></i><i style="--i:12;height:41%"></i><i style="--i:13;height:30%"></i><i style="--i:14;height:75%"></i><i style="--i:15;height:56%"></i><i style="--i:16;height:36%"></i><i style="--i:17;height:29%"></i><i style="--i:18;height:86%"></i><i style="--i:19;height:99%"></i><i style="--i:20;height:23%"></i><i style="--i:21;height:94%"></i><i style="--i:22;height:68%"></i><i style="--i:23;height:75%"></i><i style="--i:24;height:96%"></i><i style="--i:25;height:38%"></i><i style="--i:26;height:97%"></i><i style="--i:27;height:19%"></i><i style="--i:28;height:85%"></i><i style="--i:29;height:26%"></i><i style="--i:30;height:25%"></i><i style="--i:31;height:22%"></i><i style="--i:32;height:42%"></i><i style="--i:33;height:48%"></i><i style="--i:34;height:94%"></i><i style="--i:35;height:21%"></i></div><span class="bub">Hello! Is this a good time?</span><span class="bub r">Yes, go ahead.</span></div></div>
+            <div class="scene"><div class="s-crm"><div class="s-ring"><strong>8</strong><span>/ 10</span></div><div class="s-lines"><i></i><i></i><i></i><span class="hot">Hot lead · sent to sales</span></div></div></div>
+            <div class="scene"><div class="s-chart"><i style="height:22%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:71%"></i><i style="height:94%"></i></div></div>
+            <p class="cap" id="pl-cap">Leads waited hours for a call back.</p>
+          </div>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <button type="button" class="play" id="pl-big" aria-label="Play the demo video"><span class="ring"></span><span class="play-in caps">Play</span></button>
+        </div>
+      </div>
+      <div class="pbar">
+        <button type="button" class="pl-btn" id="pl-btn" aria-label="Play or pause the demo"><svg class="i-play" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.500v11l9-5.500z"/></svg><svg class="i-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.500 2.500h3v11h-3zM9.500 2.500h3v11h-3z"/></svg></button>
+        <span class="tags" id="pl-time">0:00 / 2:00</span>
+        <div class="ptrack" id="pl-track"><i id="pl-fill"></i><b style="left:29.2%"></b><b style="left:54.2%"></b><b style="left:83.3%"></b></div>
+        <span class="badge">Sample player · 8x speed</span>
+      </div>
+      <div class="chaps" id="pl-chaps">
+        <button type="button" data-t="0"><span class="tags">0:00</span>The problem</button>
+        <button type="button" data-t="35"><span class="tags">0:35</span>A live call</button>
+        <button type="button" data-t="65"><span class="tags">1:05</span>Lead in the CRM</button>
+        <button type="button" data-t="100"><span class="tags">1:40</span>The result</button>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="sec wrap reveal" id="problem">
+    <div class="sec-h"><span class="num">02</span><h2 class="title">The <em>problem</em></h2></div>
+    <div class="sec-b about">
+      <p class="statement">The sales team called every new lead by hand. Most leads were not ready to buy, so good leads waited hours for a call.</p>
+      <div class="cols">
+        <div><h3 class="caps">Before</h3><p>[X] hours a day went on calls that led nowhere.</p></div>
+        <div><h3 class="caps">The goal</h3><p>Call every lead in minutes and send only ready buyers to sales.</p></div>
+        <div><h3 class="caps">The limit</h3><p>It had to work on normal phone lines, in two languages.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap reveal" id="how">
+    <div class="sec-h"><span class="num">03</span><h2 class="title">How it <em>works</em></h2><p class="note">One call, from the new lead to the sales team.</p></div>
+    <div class="sec-b flow">
+      <div><span class="step-n">1</span><h3>Lead arrives</h3><p>The CRM sends a new lead and a call job starts.</p><span class="tags">Webhook · Queue</span></div>
+      <div><span class="step-n">2</span><h3>Agent calls</h3><p>Speech becomes text while the person talks.</p><span class="tags">SIP · STT</span></div>
+      <div><span class="step-n">3</span><h3>Model decides</h3><p>The LLM picks the next question and replies by voice.</p><span class="tags">LLM · TTS</span></div>
+      <div><span class="step-n">4</span><h3>Lead is scored</h3><p>The answers become a score and a short summary.</p><span class="tags">Rules · LLM</span></div>
+      <div><span class="step-n">5</span><h3>Sales takes over</h3><p>Good leads go to sales with the summary attached.</p><span class="tags">CRM API</span></div>
+    </div>
+  </section>
+
+  <section class="sec wrap reveal" id="broke">
+    <div class="sec-h"><span class="num">04</span><h2 class="title">What <em>broke</em></h2><p class="note">Three real problems, and how I fixed each one.</p></div>
+    <div class="sec-b broke">
+      <div class="broke-h caps"><span>Problem</span><span>How I found it</span><span>The fix</span></div>
+      <div><p><strong>The agent talked over people.</strong> It replied before they finished.</p><p>I listened to [N] recorded calls and timed the gaps.</p><p>Added end-of-speech detection. Interruptions dropped from [X]% to [X]%.</p></div>
+      <div><p><strong>Replies were too slow.</strong> A [X] second pause felt broken.</p><p>Tracing showed most of the wait was in the LLM step.</p><p>Streamed the reply and cached common lines. Now [X] ms.</p></div>
+      <div><p><strong>Mixed-language speech confused it.</strong></p><p>A test set of [N] real sentences showed where it failed.</p><p>Changed the speech model and prompt. Accuracy went to [X]%.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap reveal" id="result">
+    <div class="sec-h"><span class="num">05</span><h2 class="title">The <em>result</em></h2><p class="note">Measured after [N] weeks in production.</p></div>
+    <div class="sec-b">
+      <dl class="stats results">
+        <div><dt>[X]%</dt><dd>of calls handled with no human</dd></div>
+        <div><dt>[X] min</dt><dd>from new lead to first call</dd></div>
+        <div><dt>[X] ms</dt><dd>average reply time</dd></div>
+        <div><dt>[₹X]</dt><dd>cost per call</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap reveal next-wrap">
+    <a class="next card" href="case-study.html"><span><span class="eyebrow caps">Next project · 02 of 03</span><span class="title">Document Q&amp;A assistant</span></span><span class="btn-ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="text-link caps" href="index.html#work">Back to all projects</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html"><span class="mono">AM</span><span class="caps">Abhishek Maurya</span></a>
+      <p class="note">AI/ML Engineer and Forward Deployed Engineer, based in India.</p>
+    </div>
+    <nav class="foot-col" aria-label="Site"><h3 class="caps">Site</h3><a href="index.html#work">Projects</a><a href="index.html#stack">Skills</a><a href="index.html#about">About</a><a href="#resume">Resume</a></nav>
+    <nav class="foot-col" aria-label="Connect"><h3 class="caps">Connect</h3><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a><a href="#" data-wa-open>WhatsApp</a></nav>
+  </div>
+  <div class="wrap foot-row"><span class="fr-l"><span>© 2026 Abhishek Maurya</span><span>abhishekmaurya.dev</span></span><span class="fr-r"><a href="#top">Back to top ↑</a></span></div>
+</footer>
+
+<div class="wa" id="wa">
+  <div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-title" hidden>
+    <div class="wa-head">
+      <span class="wa-logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+      <span class="wa-who"><strong id="wa-title">Chat on WhatsApp</strong><span>Message me directly</span></span>
+      <button type="button" class="wa-close" id="wa-close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="wa-body">
+      <p class="wa-q">Continue on your phone</p>
+      <p class="wa-fine">Scan with your phone camera. WhatsApp opens with this message ready, and you press send.</p>
+      <div class="wa-qr" role="img" aria-label="QR code placeholder">QR code</div>
+      <p class="wa-preview">Hi Abhishek! I saw your portfolio and would like to talk. (via abhishekmaurya.dev)</p>
+      <a class="wa-go" href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#wa-glyph"/></svg>Open WhatsApp Web instead</a>
+      <p class="wa-fine">I read every message myself and usually reply within a day.</p>
+    </div>
+  </div>
+  <div class="wa-tip" id="wa-tip" aria-hidden="true"><span id="wa-tip-text"></span><span class="wa-caret"></span></div>
+  <button type="button" class="wa-fab" id="wa-fab" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat on WhatsApp">
+    <span class="wa-pulse"></span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path id="wa-glyph" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </button>
+</div>
+
+<aside class="switch" aria-label="Mock-up controls">
+  
+  <div class="sw-group"><span class="sw-label">Font</span><div class="sw-row" id="fonts"></div></div>
+</aside>
+
+<script src="app.js?v=16"></script>
+</body>
+</html>

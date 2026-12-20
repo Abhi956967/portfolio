@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="ivory" data-font="marcellus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What breaks when a voice agent meets a real phone line (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Manrope:wght@400;500;600&family=Marcellus&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=32">
+</head>
+<body>
+<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html#top"><span class="mono">AM</span><span class="brand-t"><span class="brand-n">Abhishek Maurya</span><span class="brand-r caps">AI/ML · Forward Deployed Engineer</span></span></a>
+    <nav class="links" aria-label="Main"><span class="links-ind" aria-hidden="true"></span>
+      <a href="index.html#work">Work</a><a href="projects.html">All projects</a><a href="writing.html">Writing</a><a href="index.html#about">About</a><a href="index.html#talk">Contact</a>
+    </nav>
+    <span class="status" title="Sample status"><i></i>Open to work</span>
+    <button type="button" class="mode" id="mode" aria-label="Switch between light and dark"><svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+    <a class="pill nav-cta caps" href="#resume"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg>Resume</a>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <article class="art">
+    <header class="art-head wrap">
+      <p class="crumbs caps"><a href="index.html">Home</a><span>/</span><a href="writing.html">Writing</a><span>/</span><span>Voice</span></p>
+      <h1 class="display">What breaks when a voice agent meets a real <em>phone line</em></h1>
+      <p class="lede">Echo, silence and people who talk over the bot. The four problems I hit first, and how I fixed each one. (Sample article.)</p>
+      <div class="art-meta"><span class="mono">AM</span><span><strong>Abhishek Maurya</strong><span class="note">12 Dec 2026 · 6 min read · Voice</span></span><button type="button" class="share caps" id="share">Copy link</button></div>
+    </header>
+    <div class="wrap art-cover"><div class="ncov a" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="wrap art-grid">
+      <aside class="toc" aria-label="On this page"><p class="caps lab">On this page</p><nav id="toc"></nav></aside>
+      <div class="prose" id="prose">
+        <p>The demo worked perfectly on my laptop. The first real call failed in eleven seconds. This note is about the gap between a demo and a phone line, and the order in which I closed it.</p>
+        <h2 id="echo">1. The agent heard itself</h2>
+        <p>On speakerphone the caller's microphone picks up the agent's own voice. The speech-to-text then sends that back as if the caller said it, and the agent answers itself.</p>
+        <div class="callout"><strong>Fix.</strong> Turn on echo cancellation at the telephony layer, and ignore any transcript that arrives while the agent is still speaking.</div>
+        <h2 id="silence">2. Silence is not the end of a sentence</h2>
+        <p>People pause to think. A fixed 500 ms silence rule cut them off mid-thought. I moved to a rule that waits longer after words like "and" or "so".</p>
+        <pre class="code"><button type="button" class="copy caps">Copy</button><code>def end_of_turn(text, silence_ms):
+    trailing = text.rstrip().split()[-1:] or [""]
+    if trailing[0].lower() in {"and", "so", "but", "like"}:
+        return silence_ms &gt; 1200
+    return silence_ms &gt; 600</code></pre>
+        <h2 id="barge">3. Callers talk over the agent</h2>
+        <p>If the caller starts speaking, the agent must stop at once. Otherwise both talk and the call feels broken.</p>
+        <div class="vid"><div class="vid-in"><button type="button" class="play" aria-label="Play the clip"><span class="ring"></span><span class="play-in caps">Play</span></button></div><p class="note">Clip: the agent stops when the caller speaks. (Video placeholder.)</p></div>
+        <h2 id="numbers">4. What changed</h2>
+        <ul><li>Calls dropped in the first 15 seconds: [X]% to [X]%</li><li>Average reply time: [X] ms to [X] ms</li><li>Calls passed to sales: [X] a day to [X] a day</li></ul>
+        <p>The lesson: test on a real phone line from day one. A laptop microphone hides most of these problems.</p>
+        <div class="art-end"><span class="tags">Voice · Telephony · Evals</span><a class="text-link caps" href="case-study.html">Read the full case study <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+    </div>
+    <nav class="wrap prevnext" aria-label="More writing">
+      <a class="card" href="article.html"><span class="caps lab">Previous</span><strong class="h3">Chunking documents that have tables</strong></a>
+      <a class="card nx" href="article.html"><span class="caps lab">Next</span><strong class="h3">How I test an LLM agent before launch</strong></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="index.html#top"><span class="mono">AM</span><span class="caps">Abhishek Maurya</span></a>
+      <p class="note">AI/ML Engineer and Forward Deployed Engineer, based in India.</p>
+    </div>
+    <nav class="foot-col" aria-label="Site"><h3 class="caps">Site</h3><a href="projects.html">All projects</a><a href="writing.html">Writing</a><a href="index.html#about">About</a><a href="#resume">Resume</a></nav>
+    <nav class="foot-col" aria-label="Connect"><h3 class="caps">Connect</h3><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Email</a><a href="#" data-wa-open>WhatsApp</a></nav>
+  </div>
+  <div class="wrap foot-row"><span class="fr-l"><span>© 2026 Abhishek Maurya</span><span>abhishekmaurya.dev</span></span><span class="fr-r"><a href="#top">Back to top ↑</a></span></div>
+</footer>
+
+<div class="wa" id="wa">
+  <div class="wa-panel" id="wa-panel" role="dialog" aria-labelledby="wa-title" hidden>
+    <div class="wa-head">
+      <span class="wa-logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+      <span class="wa-who"><strong id="wa-title">Chat on WhatsApp</strong><span>Message me directly</span></span>
+      <button type="button" class="wa-close" id="wa-close" aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="wa-body">
+      <p class="wa-q">Continue on your phone</p>
+      <p class="wa-fine">Scan with your phone camera. WhatsApp opens with this message ready, and you press send.</p>
+      <div class="wa-qr" role="img" aria-label="QR code placeholder">QR code</div>
+      <p class="wa-preview">Hi Abhishek! I saw your portfolio and would like to talk. (via abhishekmaurya.dev)</p>
+      <a class="wa-go" href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#wa-glyph"/></svg>Open WhatsApp Web instead</a>
+      <p class="wa-fine">I read every message myself and usually reply within a day.</p>
+    </div>
+  </div>
+  <div class="wa-tip" id="wa-tip" aria-hidden="true"><span id="wa-tip-text"></span><span class="wa-caret"></span></div>
+  <button type="button" class="wa-fab" id="wa-fab" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat on WhatsApp">
+    <span class="wa-pulse"></span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path id="wa-glyph" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </button>
+</div>
+
+<aside class="switch" aria-label="Mock-up controls">
+  
+  <div class="sw-group"><span class="sw-label">Font</span><div class="sw-row" id="fonts"></div></div>
+</aside>
+
+<script src="app.js?v=16"></script>
+</body>
+</html>

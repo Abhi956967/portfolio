@@ -1,0 +1,26 @@
+import { z } from 'zod'
+
+/**
+ * Every environment variable is read here and checked at startup.
+ * A missing or wrong value stops the app with a clear message.
+ * Names are listed in .env.example (no values).
+ */
+export const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  DATABASE_URL: z.string().url().startsWith('postgres'),
+  PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+})
+
+export type Env = z.infer<typeof envSchema>
+
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const parsed = envSchema.safeParse(source)
+  if (!parsed.success) {
+    const problems = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n')
+    throw new Error(`Environment variables are missing or invalid:\n${problems}\nSee .env.example.`)
+  }
+  return parsed.data
+}
+
+export const env = parseEnv(process.env)

@@ -109,6 +109,7 @@ export const Writing: CollectionConfig = {
     {
       name: 'featured',
       type: 'checkbox',
+      defaultValue: false,
       admin: { position: 'sidebar', description: 'Show on Home under Engineering notes.' },
     },
     slugField,

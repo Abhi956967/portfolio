@@ -119,7 +119,8 @@ src/
 │  ├─ theme/            studio.scss, Logo.tsx, Icon.tsx
 │  ├─ views/            Custom screens, only when agreed: Dashboard, Inbox, VideoManager, Security (v2);
 │  │                    Assistant (v3)
-│  └─ seed/seed.ts      Sample content (`pnpm seed`)
+│  └─ seed/             `pnpm seed`: content.ts (sample content in Studio's shape), lexical.ts
+│                       (rich text builders), seed.ts (fills only what is missing), run.ts
 ├─ server/              Server-only code: email.ts, storage.ts, spam-check.ts, rate-limit.ts, http.ts,
 │                       logger.ts (v1); video.ts (v2); ai/ (v3)
 ├─ lib/                 Small helpers usable anywhere: env.ts, cn.ts (class names), paging.ts, count.ts,
@@ -188,6 +189,14 @@ last 20 saves are kept so one can be restored:
 - Never run `pnpm migrate` against the development database: it was pushed, so Payload would ask to
   drop data. To rebuild it, drop the local database and start the app again.
 - Extensions such as `vector` (v3) and any custom SQL go into migration files too.
+
+### Sample content
+
+`pnpm seed` puts the mock-up's sample projects, writing and page texts into the development
+database. It only fills what is missing: a project or piece of writing whose slug exists is left
+alone, and a global that was ever saved is left alone, so it never overwrites real content and is
+safe to run again. It refuses to run with `NODE_ENV=production`. Tests run the same seed on the test
+database. Real content replaces the samples item by item.
 
 ## 5. API
 

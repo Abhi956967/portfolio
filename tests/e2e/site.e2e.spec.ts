@@ -12,6 +12,11 @@ test.describe('Public site', () => {
     await expect(page.locator('a[href^="/studio"]')).toHaveCount(0)
   })
 
+  test('page has exactly one main landmark', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('main')).toHaveCount(1)
+  })
+
   test('theme switch is saved and applied before the page paints', async ({ page }) => {
     await page.goto('/')
     const html = page.locator('html')

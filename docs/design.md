@@ -74,6 +74,10 @@ Three colours only: ivory, navy and gold. Gold is used in few places.
 
 Sizes at 1440 px: hero heading 56 px, section heading 32 px, card heading 21 px. Small caps use
 `.10em` letter spacing. Text is never smaller than 10.5 px. Fonts are self-hosted in the real site.
+In code the sizes are Tailwind classes: `text-display`, `text-title`, `text-h3`, `text-lede`,
+`text-body`, `text-note`, `text-tag`, and `caps` for small capitals. Radius, shadows and motion are
+tokens too (`rounded-card`, `shadow-card`, `ease-calm`). `/dev/kit` shows all of them in both themes
+while developing.
 
 ## 5. Spacing and layout
 
@@ -88,7 +92,7 @@ One 8 px spacing scale.
 | Header height                        | 68 px, shrinks to 58 px on scroll |
 | Main button height                   | 48 px                           |
 | Filter chips                         | 32 px                           |
-| Skill pills                          | 38 px                           |
+| Skill pills                          | 30 px (phone 28 px)             |
 
 Screen sizes: phone under 640 px, tablet 640–1023 px, laptop 1024 px and up. Below 1024 px the header
 menu becomes a button that opens a full-width sheet.
@@ -102,10 +106,11 @@ at full width. No sideways scroll at any size; a code block may scroll inside it
   scroll and hides when scrolling down past 480 px. AM monogram with a gold ring, the name in
   Marcellus, the role "AI/ML · Forward Deployed Engineer" in small caps. Links (Work, All projects,
   Writing, About, Contact) in a rounded glass capsule with a sliding pill under the current one. Right
-  side: green "Open to work" badge (1280 px and wider), light/dark, Resume button. Phone: role line
-  hidden, Resume becomes an icon.
+  side: green "Open to work" badge (1280 px and wider), light/dark, Resume button. Below 901 px the
+  role line is hidden; on phone the name is smaller and Resume becomes an icon.
 - **Footer:** brand on the left, two link columns on the right; bottom row with copyright and domain
-  on the left and "Back to top ↑" on the right. **No Studio link anywhere on the site.**
+  on the left and "Back to top ↑" on the right. Below 901 px the brand takes its own row and shows the
+  monogram only. **No Studio link anywhere on the site.**
 - **Quick menu (Ctrl K):** jump to any section or page, open the resume, open WhatsApp, switch theme.
 - **WhatsApp button:** 56 px, bottom right, real WhatsApp logo; opens a panel with a QR code and "Open
   WhatsApp Web instead". It moves up so it never covers the footer's last line.

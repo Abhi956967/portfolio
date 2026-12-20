@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { cn } from '@/lib/cn'
-import type { Cover as CoverKind } from '@/site/data/sample-data'
+import type { Cover as CoverKind } from '@/site/data/content'
 
 /** Six shapes; --k (0–5) sets each one's size or strength. */
 const shapes = Array.from({ length: 6 }, (_, k) => k)

@@ -1,24 +1,22 @@
 import { notFound } from 'next/navigation'
 
-import { writing, writingBySlug } from '@/site/data/sample-data'
+import { getWriting, getWritingItem } from '@/site/data/get-writing'
 import { pageMetadata } from '@/site/seo'
 import { ArticlePage } from '@/site/writing/ArticlePage'
 
 type Props = { params: Promise<{ slug: string }> }
 
-// Every article is built ahead of time; any other slug is a 404.
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return writing.map(({ slug }) => ({ slug }))
+// Published pieces are built ahead of time; one published later is built on its first visit.
+export async function generateStaticParams() {
+  return (await getWriting()).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props) {
-  const item = writingBySlug.get((await params).slug)
+  const item = await getWritingItem((await params).slug)
   return item
     ? pageMetadata({
-        title: item.title,
-        description: item.summary,
+        title: item.seo.title ?? item.title,
+        description: item.seo.description ?? item.summary,
         path: `/writing/${item.slug}`,
         image: `/writing/${item.slug}/og.png`,
       })
@@ -26,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function Page({ params }: Props) {
-  const item = writingBySlug.get((await params).slug)
+  const [item, writing] = await Promise.all([getWritingItem((await params).slug), getWriting()])
   if (!item) notFound()
-  return <ArticlePage item={item} />
+  return <ArticlePage item={item} writing={writing} />
 }

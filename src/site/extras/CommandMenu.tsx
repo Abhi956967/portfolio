@@ -3,10 +3,11 @@
 import { useRouter } from 'next/navigation'
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 
+import { useSite } from '@/site/layout/SiteContext'
 import { toggleTheme } from '@/site/theme'
 
 import type { Extra } from './Extras'
-import { type MenuEntry, menuEntries, searchMenu } from './menu-index'
+import { type MenuEntry, searchMenu } from './menu-index'
 import { Modal } from './Modal'
 
 /**
@@ -35,7 +36,7 @@ function MenuBody({ onClose, onOpen }: { onClose: () => void; onOpen: (extra: Ex
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(0)
   const listRef = useRef<HTMLUListElement>(null)
-  const shown = searchMenu(menuEntries, query)
+  const shown = searchMenu(useSite().menu, query)
   const current = Math.min(selected, shown.length - 1)
 
   useEffect(() => {

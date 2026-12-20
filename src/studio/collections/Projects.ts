@@ -5,6 +5,7 @@ import { publishedOnly } from '../access/published-only'
 import { coverOptions, draftVersions } from '../fields/options'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
+import { refreshOnChange, refreshOnDelete } from '../hooks/refresh-site'
 import { statFields } from '../fields/stat'
 
 /**
@@ -21,6 +22,7 @@ export const Projects: CollectionConfig = {
   defaultSort: '-year',
   access: { read: publishedOnly, create: isOwner, update: isOwner, delete: isOwner, readVersions: isOwner },
   versions: draftVersions,
+  hooks: { afterChange: [refreshOnChange], afterDelete: [refreshOnDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {
@@ -48,14 +50,23 @@ export const Projects: CollectionConfig = {
       name: 'demoVideo',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'A short MP4. Without it the case study has no demo section.' },
+      admin: {
+        description: 'A short MP4. Until it is uploaded, planned chapters show a "coming soon" player.',
+      },
+    },
+    {
+      name: 'demoLength',
+      label: 'Planned demo length (seconds)',
+      type: 'number',
+      min: 10,
+      admin: { description: 'Places the chapter marks until the video exists; then its own length is used.' },
     },
     {
       name: 'demoChapters',
       type: 'array',
       admin: {
-        condition: (data) => Boolean(data?.demoVideo),
-        description: 'Marks on the player, shown on the case study and, for the Home demo, on Home.',
+        description:
+          'Marks on the player. With chapters or a video the case study gets a demo section; the Home demo uses them too.',
       },
       fields: [
         {

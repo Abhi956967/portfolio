@@ -1,7 +1,6 @@
 import { longDate } from '@/lib/dates'
-import type { ArticleBlock } from '@/site/data/sample-data'
 import { PageHero } from '@/site/ui/PageHero'
-import { ArticleBlockView } from '@/site/writing/ArticleBlockView'
+import { type ArticleBlock, ArticleBlockView } from '@/site/writing/ArticleBlockView'
 
 const UPDATED = '2026-12-20'
 

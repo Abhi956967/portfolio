@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     environment: 'node',
-    globalSetup: ['./tests/helpers/migrate-test-database.ts'],
+    globalSetup: ['./tests/helpers/prepare-test-database.ts'],
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/unit/**/*.test.ts', 'tests/int/**/*.int.spec.ts'],
   },

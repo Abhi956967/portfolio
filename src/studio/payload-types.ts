@@ -158,11 +158,15 @@ export interface Project {
    */
   tags: string;
   /**
-   * A short MP4. Without it the case study has no demo section.
+   * A short MP4. Until it is uploaded, planned chapters show a "coming soon" player.
    */
   demoVideo?: (number | null) | Media;
   /**
-   * Marks on the player, shown on the case study and, for the Home demo, on Home.
+   * Places the chapter marks until the video exists; then its own length is used.
+   */
+  demoLength?: number | null;
+  /**
+   * Marks on the player. With chapters or a video the case study gets a demo section; the Home demo uses them too.
    */
   demoChapters?:
     | {
@@ -544,6 +548,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   cover?: T;
   tags?: T;
   demoVideo?: T;
+  demoLength?: T;
   demoChapters?:
     | T
     | {

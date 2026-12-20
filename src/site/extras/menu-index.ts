@@ -1,4 +1,4 @@
-import { projects, writing } from '@/site/data/sample-data'
+import type { Project, Writing } from '@/site/data/content'
 import { site } from '@/site/site-config'
 
 /** What a quick menu entry does: go to a link, open the resume or WhatsApp, or switch the theme. */
@@ -12,8 +12,11 @@ const section = (label: string, id: string): MenuEntry => ({
 })
 const page = (label: string, href: string): MenuEntry => ({ label, kind: 'Page', do: { href } })
 
-/** Every place the quick menu can reach, built once: Home sections, pages, actions, projects, writing. */
-export const menuEntries: MenuEntry[] = [
+/** Every place the quick menu can reach: Home sections, pages, actions, then projects and writing. */
+export const buildMenu = (
+  projects: Pick<Project, 'slug' | 'title'>[],
+  writing: Pick<Writing, 'slug' | 'title' | 'kind'>[],
+): MenuEntry[] => [
   section('Overview', 'glance'),
   section('Featured demo', 'demo'),
   section('Projects', 'work'),

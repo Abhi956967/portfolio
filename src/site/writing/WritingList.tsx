@@ -1,11 +1,11 @@
 'use client'
 
-import { Fragment, useRef, useState } from 'react'
+import { Fragment, useMemo, useRef, useState } from 'react'
 
 import { countBy } from '@/lib/count'
 import { yearOf } from '@/lib/dates'
 import { pageOf } from '@/lib/paging'
-import { type WritingKind, type WritingTopic, writing, writingTopics } from '@/site/data/sample-data'
+import { type Writing, type WritingKind, type WritingTopic, writingTopics } from '@/site/data/content'
 import { SearchIcon } from '@/site/ui/icons'
 import { Pager } from '@/site/ui/Pager'
 import { Chip } from '@/site/ui/Tag'
@@ -22,14 +22,13 @@ const kinds: { value: WritingKind | 'all'; label: string }[] = [
   { value: 'Video', label: 'Videos' },
 ]
 
-/** How many pieces each topic has, counted once. */
-const topicCounts = countBy(writing, (item) => item.topic)
-
 // Chip rows scroll sideways on phones instead of wrapping.
 const CHIP_ROW = 'flex gap-1.5 max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none]'
 
 /** Search, type and topic filters, then the list grouped by year, eight per page. */
-export function WritingList() {
+export function WritingList({ writing }: { writing: Writing[] }) {
+  // How many pieces each topic has, counted once per list.
+  const topicCounts = useMemo(() => countBy(writing, (item) => item.topic), [writing])
   const [filter, setFilter] = useState<WritingFilter>({ query: '', kind: 'all', topic: 'all' })
   const [page, setPage] = useState(1)
   const listRef = useRef<HTMLElement>(null)

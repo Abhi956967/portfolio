@@ -1,15 +1,15 @@
+import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
-import { glance } from '@/site/data/sample-data'
-import { site } from '@/site/site-config'
+import type { HomeData } from '@/site/data/get-home'
 import { Card } from '@/site/ui/Card'
 import { IstClock } from '@/site/ui/IstClock'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { TechTags } from '@/site/ui/Tag'
 
 /** 01 At a glance: photo, proof numbers, where I am, what I'm building, activity. */
-export function Glance() {
+export function Glance({ glance }: { glance: HomeData['glance'] }) {
   return (
     <Section
       id="glance"
@@ -22,8 +22,20 @@ export function Glance() {
     >
       <div className="grid auto-rows-[minmax(140px,auto)] grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <Tile className="row-span-2">
-          <div className="grid flex-1 place-items-center bg-stripes text-[13px] text-muted">Your photo</div>
-          <Caption title={site.name} className="border-t border-line px-5 py-3.5">
+          {glance.photo ? (
+            <div className="relative flex-1">
+              <Image
+                src={glance.photo}
+                alt={glance.name}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <div className="grid flex-1 place-items-center bg-stripes text-[13px] text-muted">Your photo</div>
+          )}
+          <Caption title={glance.name} className="border-t border-line px-5 py-3.5">
             {glance.tagline}
           </Caption>
         </Tile>
@@ -62,7 +74,7 @@ export function Glance() {
             aria-hidden="true"
             className="my-1 grid flex-1 auto-cols-fr grid-flow-col grid-rows-7 gap-[3px]"
           >
-            {glance.activity.map((level, i) => (
+            {ACTIVITY.map((level, i) => (
               <i key={i} className="heat-cell" style={{ '--level': level } as CSSProperties} />
             ))}
           </div>
@@ -72,6 +84,18 @@ export function Glance() {
     </Section>
   )
 }
+
+/** A fixed, natural-looking pattern of 0–4 levels (same on every build, so no layout shift). */
+function sampleActivity(count: number): number[] {
+  let seed = 7
+  return Array.from({ length: count }, () => {
+    seed = (seed * 9301 + 49297) % 233280
+    return Math.floor((seed / 233280) * 5)
+  })
+}
+
+/** 30 weeks × 7 days of activity levels; a sample pattern until GitHub data is wired. */
+const ACTIVITY = sampleActivity(30 * 7)
 
 /** A bento tile. `tight` drops the gap between lines (the numbers tile). */
 function Tile({

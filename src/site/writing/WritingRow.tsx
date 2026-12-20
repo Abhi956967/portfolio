@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { cn } from '@/lib/cn'
 import { listDate } from '@/lib/dates'
-import type { Writing, WritingKind } from '@/site/data/sample-data'
+import type { Writing, WritingKind } from '@/site/data/content'
 import { TechTags } from '@/site/ui/Tag'
 
 import { timeLabel } from './filter'

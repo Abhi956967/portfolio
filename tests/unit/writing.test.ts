@@ -2,10 +2,24 @@ import { describe, expect, it } from 'vitest'
 
 import { countBy } from '@/lib/count'
 import { listDate, longDate, yearOf } from '@/lib/dates'
-import { writing } from '@/site/data/sample-data'
+import { toWriting } from '@/site/data/get-writing'
+import { sampleWriting } from '@/studio/seed/content'
+import type { Writing as WritingDoc } from '@/studio/payload-types'
 import { filterWriting, timeLabel } from '@/site/writing/filter'
 
 const everything = { query: '', kind: 'all', topic: 'all' } as const
+
+// The seed's sample writing, shaped the way the site reads it from Studio.
+const writing = sampleWriting.map((item, i) =>
+  toWriting({ ...item, id: i, createdAt: '', updatedAt: '' } as WritingDoc),
+)
+
+describe('toWriting', () => {
+  it('keeps the day of a full publish date and fills empty fields', () => {
+    const item = toWriting({ ...sampleWriting[0], publishedAt: '2026-12-12T00:00:00.000Z' } as WritingDoc)
+    expect(item).toMatchObject({ date: '2026-12-12', tags: null, project: null, body: null, featured: true })
+  })
+})
 
 describe('filterWriting', () => {
   it('keeps everything with no filter', () => {

@@ -1,10 +1,10 @@
-import { featuredProjects } from '@/site/data/sample-data'
+import type { FeaturedProject } from '@/site/data/content'
 import { ProjectCard } from '@/site/projects/ProjectCard'
 import { SeeAll } from '@/site/ui/SeeAll'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 
 /** 03 Selected projects: three cards, each opening its case study. */
-export function Work() {
+export function Work({ projects }: { projects: FeaturedProject[] }) {
   return (
     <Section
       id="work"
@@ -18,7 +18,7 @@ export function Work() {
       action={<SeeAll href="/projects">See all projects</SeeAll>}
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {featuredProjects.map((project, i) => (
+        {projects.map((project, i) => (
           <ProjectCard
             key={project.slug}
             project={project}

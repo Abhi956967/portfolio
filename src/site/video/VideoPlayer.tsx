@@ -3,7 +3,7 @@
 import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
-import type { Chapter } from '@/site/data/sample-data'
+import type { Chapter } from '@/site/data/content'
 import { PauseIcon, PlayIcon } from '@/site/ui/icons'
 
 import { PlayRing } from './PlayRing'

@@ -1,10 +1,10 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 
 import { countBy } from '@/lib/count'
 import { pageOf } from '@/lib/paging'
-import { type ProjectKind, projectKinds, projects } from '@/site/data/sample-data'
+import { type Project, type ProjectKind, projectKinds } from '@/site/data/content'
 import { Pager } from '@/site/ui/Pager'
 import { Chip } from '@/site/ui/Tag'
 
@@ -14,11 +14,10 @@ const PER_PAGE = 6
 
 type Filter = ProjectKind | 'all'
 
-/** How many projects each kind has, counted once. */
-const kindCounts = countBy(projects, (project) => project.kind)
-
 /** The project grid with a kind filter and pages of six. */
-export function ProjectList() {
+export function ProjectList({ projects }: { projects: Project[] }) {
+  // How many projects each kind has, counted once per list.
+  const kindCounts = useMemo(() => countBy(projects, (project) => project.kind), [projects])
   const [filter, setFilter] = useState<Filter>('all')
   const [page, setPage] = useState(1)
   const listRef = useRef<HTMLElement>(null)

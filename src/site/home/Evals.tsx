@@ -1,12 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
-import { evals } from '@/site/data/sample-data'
+import type { HomeData } from '@/site/data/get-home'
 import { Card } from '@/site/ui/Card'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 
 /** 06 Tested, not guessed: the AI assistant's test results as a ring, four bars and a grid of questions. */
-export function Evals() {
+export function Evals({ evals }: { evals: HomeData['evals'] }) {
   return (
     <Section
       id="evals"

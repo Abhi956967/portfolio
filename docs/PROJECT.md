@@ -9,13 +9,14 @@ Read with:
 - [tech.md](tech.md): how it is built (stack, folders, data, API, security, testing).
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
-**Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) done in seven PRs: Home part 1,
+**Status (21 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) done in seven PRs: Home part 1,
 part 2, demo player, projects, writing, extras, and SEO with accessibility. One gate item is open:
 Lighthouse mobile performance is 90–94 on inner pages but 61–85 on Home, held back by the hero's
 endless motion (voice bars and gold shine). Accessibility, Best Practices and SEO score 100 on every
 page. Phase 3 (content model and Studio v1) is under way: PR 1 added the `projects` and `writing`
-collections, PR 2 the `site-settings`, `home`, `about` and `resume` globals, and PR 3 `pnpm seed`
-with the sample content. The content track runs in parallel.
+collections, PR 2 the `site-settings`, `home`, `about` and `resume` globals, PR 3 `pnpm seed`
+with the sample content, and PR 4a moved every public page onto Studio data, refreshed on publish.
+PR 4b (draft and live preview) is next. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -234,6 +235,10 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Globals save straight to the live site, with the last 20 saves kept; no drafts                              | Settings changes should show at once; history allows an undo         |
 | 20 Dec 2026 | Demo chapters belong to the project; Home picks which project's demo it plays                                | Home and the case study show the same player and chapters            |
 | 20 Dec 2026 | `pnpm seed` fills only empty spots and never runs in production                                            | Safe to rerun; real content is never overwritten by samples          |
+| 21 Dec 2026 | Phase 3 PR 4 split: 4a pages read Studio and refresh on publish; 4b draft and live preview (`@payloadcms/live-preview-react`) | Smaller PRs to review; owner choice |
+| 21 Dec 2026 | A publish, unpublish, delete or settings save refreshes the whole public site, not single tags | Every page carries the quick menu (all titles) and settings, so almost any change touches every page; the site is small |
+| 21 Dec 2026 | Case study sections left empty in Studio are hidden; the demo shows when a project has a video or planned chapters (new field: planned demo length) | Real write-ups can start small; no empty headings |
+| 21 Dec 2026 | The sample "Sample content" and "(Sample article.)" labels are gone; the "How it works" note on case studies is dropped (it was one project's text) | Pages now show each item's own Studio content |
 | 19 Dec 2026 | Contact is direct contact only; the assistant opens from its own buttons                                      | Contact is for reaching the owner                                    |
 | 19 Dec 2026 | English-only site copy                                                                                        | Professional audience                                                |
 | 18 Dec 2026 | WhatsApp at launch is a button that opens WhatsApp with a prefilled message; no bot                           | The bot is a separate n8n project                                    |

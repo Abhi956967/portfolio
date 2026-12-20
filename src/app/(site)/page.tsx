@@ -1,8 +1,9 @@
+import { getHomeData } from '@/site/data/get-home'
 import { HomePage } from '@/site/home/HomePage'
 import { pageMetadata } from '@/site/seo'
 
-export const metadata = pageMetadata({ path: '/' })
+export const generateMetadata = () => pageMetadata({ path: '/' })
 
-export default function Page() {
-  return <HomePage />
+export default async function Page() {
+  return <HomePage data={await getHomeData()} />
 }

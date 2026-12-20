@@ -1,29 +1,37 @@
 import type { ReactNode } from 'react'
 
+import { getProjects } from '@/site/data/get-projects'
+import { getSiteInfo } from '@/site/data/get-site-info'
+import { getWriting } from '@/site/data/get-writing'
 import { Extras } from '@/site/extras/Extras'
+import { buildMenu } from '@/site/extras/menu-index'
 
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { PauseOffscreenMotion } from './PauseOffscreenMotion'
 import { RevealOnScroll } from './RevealOnScroll'
+import { SiteProvider } from './SiteContext'
 
 /** Every public page: skip link, paper grain, header, the page itself, footer, and the extras (quick menu, resume preview, WhatsApp). */
-export function SiteShell({ children }: { children: ReactNode }) {
+export async function SiteShell({ children }: { children: ReactNode }) {
+  const [info, projects, writing] = await Promise.all([getSiteInfo(), getProjects(), getWriting()])
   return (
-    <Extras>
-      <a
-        href="#top"
-        className="fixed -top-[60px] left-4 z-100 rounded-full bg-accent-2 px-4 py-2.5 text-[13px] text-on-accent transition-[top] duration-200 focus:top-3"
-      >
-        Skip to content
-      </a>
-      <PaperGrain />
-      <Header />
-      <main id="top">{children}</main>
-      <Footer />
-      <RevealOnScroll />
-      <PauseOffscreenMotion />
-    </Extras>
+    <SiteProvider value={{ ...info, menu: buildMenu(projects, writing) }}>
+      <Extras>
+        <a
+          href="#top"
+          className="fixed -top-[60px] left-4 z-100 rounded-full bg-accent-2 px-4 py-2.5 text-[13px] text-on-accent transition-[top] duration-200 focus:top-3"
+        >
+          Skip to content
+        </a>
+        <PaperGrain />
+        <Header />
+        <main id="top">{children}</main>
+        <Footer info={info} />
+        <RevealOnScroll />
+        <PauseOffscreenMotion />
+      </Extras>
+    </SiteProvider>
   )
 }
 

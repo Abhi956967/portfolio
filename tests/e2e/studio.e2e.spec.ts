@@ -39,7 +39,10 @@ test.describe('Studio', () => {
     await expect(editViewArtifact).toBeVisible()
   })
 
-  test('a new project can be published, with its slug made from the title', async () => {
+  test('a new project goes live only when published, and leaves the site when deleted', async () => {
+    const caseStudy = '/projects/e2e-sample-project'
+    const listed = async () =>
+      (await (await page.request.get('/projects')).text()).includes('E2E sample project')
     await page.goto('/studio/collections/projects/create')
     await page.locator('#field-title').fill('E2E sample project')
     await page.locator('#field-summary').fill('Made by the Studio test.')
@@ -48,10 +51,19 @@ test.describe('Studio', () => {
     await page.locator('#field-year').fill('2026')
     await page.locator('#field-tags').fill('Test · Studio')
     await expect(page.getByText('How it works')).toBeVisible()
+    // Autosave has stored a draft by now; drafts never reach the public site.
+    await expect.poll(async () => (await page.request.get(caseStudy)).status()).toBe(404)
+
     await page.getByRole('button', { name: 'Publish changes' }).click()
     await expect(page.locator('#field-slug')).toHaveValue('e2e-sample-project')
-    // Clean up through the API so the test database stays as it was.
+    // Publishing refreshes the site: the case study opens and All projects lists it.
+    await expect.poll(async () => (await page.request.get(caseStudy)).status()).toBe(200)
+    await expect.poll(listed).toBe(true)
+
+    // Delete through the API, which also keeps the test database as it was.
     const id = page.url().split('/').pop()
     expect((await page.request.delete(`/api/projects/${id}`)).ok()).toBe(true)
+    await expect.poll(async () => (await page.request.get(caseStudy)).status()).toBe(404)
+    await expect.poll(listed).toBe(false)
   })
 })

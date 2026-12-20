@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { globalDefaults } from '../fields/global-access'
+import { globalDefaults } from '../fields/global-defaults'
 
 /** The About section on Home: statement, three columns and the career path. */
 export const About: GlobalConfig = {

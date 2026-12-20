@@ -111,7 +111,9 @@ test.describe('Public site', () => {
     await expect(page.locator('h1')).toHaveText('How I test an LLM agent before launch')
     const contents = page.getByRole('complementary', { name: 'On this page' }).getByRole('link')
     await expect(contents).toHaveCount(4)
-    await expect(contents.first()).toHaveAttribute('href', '#echo')
+    // Contents come from the article's H2 headings in Studio; each id is made from the heading text.
+    await expect(contents.first()).toHaveAttribute('href', '#1-the-agent-heard-itself')
+    await expect(page.locator('h2[id="1-the-agent-heard-itself"]')).toBeVisible()
     const more = page.getByRole('navigation', { name: 'More writing' })
     await expect(more.getByRole('link', { name: /Previous/ })).toHaveAttribute(
       'href',

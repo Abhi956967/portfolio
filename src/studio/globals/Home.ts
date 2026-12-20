@@ -1,6 +1,6 @@
 import type { Field, GlobalConfig } from 'payload'
 
-import { globalDefaults } from '../fields/global-access'
+import { globalDefaults } from '../fields/global-defaults'
 import { statFields } from '../fields/stat'
 
 /** A tab of the Home form with one group named after a Home section. */

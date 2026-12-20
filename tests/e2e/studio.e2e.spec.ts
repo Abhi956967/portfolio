@@ -38,4 +38,20 @@ test.describe('Studio', () => {
     const editViewArtifact = page.locator('input[name="email"]')
     await expect(editViewArtifact).toBeVisible()
   })
+
+  test('a new project can be published, with its slug made from the title', async () => {
+    await page.goto('/studio/collections/projects/create')
+    await page.locator('#field-title').fill('E2E sample project')
+    await page.locator('#field-summary').fill('Made by the Studio test.')
+    await page.locator('#field-kind').click()
+    await page.getByRole('option', { name: 'Voice', exact: true }).click()
+    await page.locator('#field-year').fill('2026')
+    await page.locator('#field-tags').fill('Test · Studio')
+    await expect(page.getByText('How it works')).toBeVisible()
+    await page.getByRole('button', { name: 'Publish changes' }).click()
+    await expect(page.locator('#field-slug')).toHaveValue('e2e-sample-project')
+    // Clean up through the API so the test database stays as it was.
+    const id = page.url().split('/').pop()
+    expect((await page.request.delete(`/api/projects/${id}`)).ok()).toBe(true)
+  })
 })

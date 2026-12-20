@@ -10,6 +10,8 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().url().startsWith('postgres'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  /** Set by Next.js itself; 'phase-production-build' while `next build` runs. */
+  NEXT_PHASE: z.string().optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

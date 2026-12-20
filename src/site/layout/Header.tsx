@@ -2,9 +2,18 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  type MouseEvent,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 
 import { cn } from '@/lib/cn'
+import { useOpenExtra } from '@/site/extras/Extras'
 import { mainLinks, site } from '@/site/site-config'
 import { toggleTheme } from '@/site/theme'
 import { ButtonLink } from '@/site/ui/Button'
@@ -28,6 +37,7 @@ export function Header() {
   const { scrolled, hidden, show } = useHeaderScroll(progressRef, menuOpen)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useCloseMenuOnEscapeAndLaptop(menuOpen, closeMenu)
+  const openResume = useOpenResume()
 
   return (
     <header
@@ -54,6 +64,7 @@ export function Header() {
         <ButtonLink
           variant="small"
           href={site.resumeHref}
+          onClick={openResume}
           className="max-sm:w-9 max-sm:justify-center max-sm:gap-0 max-sm:px-0 max-sm:text-[0px]"
         >
           <DownloadIcon />
@@ -152,6 +163,8 @@ function placeMarker(marker: HTMLElement | null, link: HTMLElement | undefined) 
 }
 
 function PhoneMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const openExtra = useOpenExtra()
+  const openResume = useOpenResume()
   const links = [...mainLinks, { label: 'Resume', href: site.resumeHref }]
   return (
     <div
@@ -164,7 +177,10 @@ function PhoneMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link
             key={href}
             href={href}
-            onClick={onClose}
+            onClick={(e) => {
+              onClose()
+              if (href === site.resumeHref) openResume(e)
+            }}
             className="flex min-h-14 items-center border-b border-line font-serif text-2xl"
           >
             {label}
@@ -172,6 +188,16 @@ function PhoneMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         ))}
       </nav>
       <div className="flex gap-2.5 pt-4">
+        <button
+          type="button"
+          onClick={() => {
+            onClose()
+            openExtra('menu')
+          }}
+          className="min-h-[46px] flex-1 cursor-pointer rounded-full border border-line bg-surface text-sm"
+        >
+          Quick menu
+        </button>
         <button
           type="button"
           onClick={toggleTheme}
@@ -182,6 +208,19 @@ function PhoneMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       </div>
     </div>
   )
+}
+
+/**
+ * A plain click on a Resume link opens the preview; a click with Ctrl, Cmd or Shift (new tab or window)
+ * still goes to /resume, and so does the link before the page's scripts load.
+ */
+function useOpenResume() {
+  const openExtra = useOpenExtra()
+  return (e: MouseEvent) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+    e.preventDefault()
+    openExtra('resume')
+  }
 }
 
 /** Solid-on-scroll, hide-on-scroll-down and the reading progress line. */

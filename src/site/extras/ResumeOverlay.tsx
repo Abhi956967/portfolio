@@ -1,0 +1,32 @@
+'use client'
+
+import { DownloadPdf } from '@/site/resume/DownloadPdf'
+import { ResumeDoc } from '@/site/resume/ResumeDoc'
+
+import { Modal } from './Modal'
+
+/** Resume preview from the header's Resume button: the page itself, Download PDF and Close. */
+export function ResumeOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Modal open={open} onClose={onClose} label="Resume preview" className="w-[min(640px,calc(100%-32px))]">
+      <div className="flex max-h-[inherit] flex-col">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-[22px] py-4">
+          <strong>Resume preview</strong>
+          <span className="flex flex-wrap justify-end gap-1">
+            <DownloadPdf />
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-10 cursor-pointer rounded-full border border-line px-4 whitespace-nowrap"
+            >
+              Close
+            </button>
+          </span>
+        </div>
+        <div className="min-h-0 overflow-y-auto">
+          <ResumeDoc className="m-[22px]" />
+        </div>
+      </div>
+    </Modal>
+  )
+}

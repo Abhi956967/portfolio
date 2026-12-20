@@ -643,3 +643,30 @@ export const demo = {
     { at: 100, title: 'The result' },
   ] satisfies Chapter[],
 }
+
+/** Sample resume for the preview and /resume until the real one comes from Studio. Skills come from skillGroups. */
+export const sampleResume = {
+  summary:
+    'I build AI systems for real businesses and run them in production: voice agents, chat assistants and automation. (Sample resume.)',
+  experience: [
+    {
+      role: 'Forward Deployed Engineer',
+      org: '[COMPANY]',
+      period: '[YEAR] – Present',
+      points: [
+        'Built and run an outbound voice agent that calls [N] leads a day.',
+        'Set up tests that check every release before it reaches customers.',
+      ],
+    },
+    {
+      role: 'AI/ML Engineer',
+      org: '[COMPANY]',
+      period: '[YEAR] – [YEAR]',
+      points: [
+        'Built document search (RAG) over [N] internal files.',
+        'Cut reply time from [X] s to [Y] s with streaming and caching.',
+      ],
+    },
+  ],
+  education: [{ title: '[DEGREE], [SUBJECT]', org: '[UNIVERSITY]', period: '[YEAR]' }],
+}

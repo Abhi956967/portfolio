@@ -11,6 +11,19 @@ export const site = {
   domain: 'abhishekmaurya.dev',
   status: 'Open to work',
   resumeHref: '/resume',
+  /** The resume PDF from Studio; until it is uploaded, Download PDF says "coming soon". */
+  resumePdf: null as string | null,
+}
+
+/** WhatsApp button. The number comes from Studio in phase 3; until then the button opens only the panel. */
+export const whatsApp = {
+  number: null as string | null,
+  message: `Hi Abhishek! I saw your portfolio and would like to talk. (via ${site.domain})`,
+}
+
+/** A wa.me link that opens WhatsApp with the message ready, or null while there is no number. */
+export function whatsAppLink(): string | null {
+  return whatsApp.number && `https://wa.me/${whatsApp.number}?text=${encodeURIComponent(whatsApp.message)}`
 }
 
 /** Contact addresses, shared by the footer and the Contact section. Real ones come from Studio in phase 3. */

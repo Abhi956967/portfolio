@@ -32,7 +32,10 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-3.5 font-mono text-[12px] text-muted">
+      <div
+        data-footer-end
+        className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-3.5 font-mono text-[12px] text-muted"
+      >
         <span className="flex flex-wrap items-center gap-x-6 gap-y-1">
           <span>
             © {new Date().getFullYear()} {site.name}

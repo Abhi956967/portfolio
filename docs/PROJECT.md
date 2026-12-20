@@ -10,7 +10,7 @@ Read with:
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
 **Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
-part 1, part 2, demo player, projects and writing (done), extras, SEO. The content track runs in
+part 1, part 2, demo player, projects, writing and extras (done), SEO. The content track runs in
 parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
@@ -195,6 +195,8 @@ Newest first. Full history of each decision is in git.
 
 | Date        | Decision                                                                                                      | Why                                                                  |
 | ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | `/resume`, `/privacy` and the 404 page have no mock-up, so they are built from existing parts (page hero, article text). Until the number and the PDF exist, the WhatsApp QR box and link wait, and Download PDF says "PDF coming soon"; the resume shows sample placeholders | Agreed before PR 6; no QR package until there is a number |
+| 20 Dec 2026 | Unknown addresses go to a catch-all route that calls `notFound()`, so the 404 page has the site's header and footer | Two root layouts (site and Studio) rule out an app-wide not-found file; avoids Next's experimental `global-not-found` |
 | 20 Dec 2026 | Design system in code: tokens in `globals.css`, fonts self-hosted with `next/font`, `/dev/kit` only in development | One source for every value; no calls to Google; the kit is a working page, not part of the site |
 | 20 Dec 2026 | Code rule: clean, readable, optimised, no repeated logic; performance and data-structure plan in tech.md | The owner reads and edits the code himself |
 | 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |

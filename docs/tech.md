@@ -86,14 +86,15 @@ src/
 │  │                    (ContactList holds the email form)
 │  ├─ projects/         ProjectCard (Home), ProjectsPage, ProjectList (filter and pages), ProjectTile,
 │  │                    CaseStudyPage
-│  ├─ writing/          NoteCard, WritingRow, WritingList, ArticlePage, TableOfContents, CodeBlock,
-│  │                    ShareButtons
+│  ├─ writing/          NoteCard, WritingPage, WritingList (search, filters, pages), WritingRow,
+│  │                    ArticlePage, TableOfContents, filter.ts (filter and time labels)
 │  ├─ contact/          ContactForm, IstClock, contact-schema.ts
 │  ├─ extras/           CommandMenu, WhatsAppButton, ResumeOverlay, AskAiPanel (v3)
-│  ├─ video/            VideoPlayer (chapters; MP4 in v1, Bunny in v2), time.ts (clock, chapter)
+│  ├─ video/            VideoPlayer (chapters; MP4 in v1, Bunny in v2), PlayRing, time.ts (clock, chapter)
 │  ├─ ui/               Button, Tag (skill pills, chips, badges, tech tags), Card, SectionHead
-│  │                    (and Section), SeeAll, TextLink, Crumbs, Pager, Stats, StepList,
-│  │                    PointColumns, Cover, Monogram, ThemeToggle, VoiceWave, IstClock, icons
+│  │                    (and Section), SeeAll, TextLink, Crumbs, PageHero, Pager, CopyButton,
+│  │                    Stats, StepList, PointColumns, Cover, Monogram, ThemeToggle, VoiceWave,
+│  │                    IstClock, icons
 │  └─ data/             get-settings.ts, get-projects.ts, get-writing.ts, sample-data.ts
 ├─ studio/              Studio (Payload)
 │  ├─ payload.config.ts Main config; payload-types.ts is generated next to it
@@ -111,8 +112,8 @@ src/
 │  └─ seed/seed.ts      Sample content (`pnpm seed`)
 ├─ server/              Server-only code: email.ts, storage.ts, spam-check.ts, rate-limit.ts, http.ts,
 │                       logger.ts (v1); video.ts (v2); ai/ (v3)
-├─ lib/                 Small helpers usable anywhere: env.ts, cn.ts (class names), paging.ts, slug.ts,
-│                       dates.ts
+├─ lib/                 Small helpers usable anywhere: env.ts, cn.ts (class names), paging.ts, count.ts,
+│                       dates.ts, slug.ts
 └─ styles/              globals.css (Tailwind and the design theme, both colour modes), fonts.ts
 ```
 

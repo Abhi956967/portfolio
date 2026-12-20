@@ -10,7 +10,7 @@ Read with:
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
 **Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
-part 1, part 2, demo player and projects (done), writing, extras, SEO. The content track runs in
+part 1, part 2, demo player, projects and writing (done), extras, SEO. The content track runs in
 parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
@@ -200,6 +200,7 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |
 | 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |
 | 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |
+| 20 Dec 2026 | Until Studio has the real articles, every article shows one sample body marked "(Sample article.)"; its video slot says "coming soon" | Same approach as case studies: layout tested now, no fake video |
 | 20 Dec 2026 | Until Studio has the real write-ups, every case study shows one sample body marked "Sample content"; the "Ask about this project" button waits for v3 | Pages and layout are tested now; no button for a feature that does not exist yet |
 | 20 Dec 2026 | Until a recording exists, the demo player shows a "coming soon" frame (no fake animation); audio strip hidden | No throwaway work; visitors are not shown an animation as if it were a video |
 | 20 Dec 2026 | v1 demo player plays MP4 uploads; Bunny in v2                                                                 | v1 needs a working demo without a paid video service                 |

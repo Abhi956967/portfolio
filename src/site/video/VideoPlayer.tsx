@@ -6,6 +6,7 @@ import { cn } from '@/lib/cn'
 import type { Chapter } from '@/site/data/sample-data'
 import { PauseIcon, PlayIcon } from '@/site/ui/icons'
 
+import { PlayRing } from './PlayRing'
 import { clock, currentChapter } from './time'
 
 type Props = {
@@ -78,10 +79,7 @@ export function VideoPlayer({ src, poster, duration: plannedDuration, chapters, 
             aria-label={`Play ${label}`}
             className="group/play absolute top-1/2 left-1/2 -mt-[54px] -ml-[54px] size-[108px] cursor-pointer disabled:cursor-default"
           >
-            <span className="absolute inset-0 animate-ring rounded-full border border-accent opacity-25" />
-            <span className="caps absolute inset-0 grid place-items-center rounded-full border border-accent bg-bg text-accent-2 transition-colors duration-400 group-enabled/play:group-hover/stage:bg-accent-2 group-enabled/play:group-hover/stage:text-on-accent">
-              {ready ? 'Play' : 'Soon'}
-            </span>
+            <PlayRing label={ready ? 'Play' : 'Soon'} />
           </button>
         )}
       </Stage>

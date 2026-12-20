@@ -49,6 +49,13 @@ export const MenuIcon = (p: IconProps) => (
   </Icon>
 )
 
+export const SearchIcon = (p: IconProps) => (
+  <Icon size={18} viewBox="0 0 24 24" strokeWidth={1.5} {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4" />
+  </Icon>
+)
+
 /** Icons for the call flow steps (24 px grid). */
 const flowPaths = {
   form: (

@@ -1,5 +1,5 @@
 import { projects, projectStats } from '@/site/data/sample-data'
-import { Crumbs } from '@/site/ui/Crumbs'
+import { PageHero } from '@/site/ui/PageHero'
 import { Highlight } from '@/site/ui/SectionHead'
 
 import { ProjectList } from './ProjectList'
@@ -8,17 +8,16 @@ import { ProjectList } from './ProjectList'
 export function ProjectsPage() {
   return (
     <>
-      <section className="wrap flex flex-col items-start gap-2.5 pt-8">
-        <Crumbs items={[{ label: 'Home', href: '/' }, { label: 'All projects' }]} />
-        <h1 className="mt-3 mb-3.5 font-serif text-[clamp(28.08px,3.744vw,53.04px)] leading-none tracking-[-0.012em]">
-          All <Highlight>projects</Highlight>{' '}
-          <sup className="static top-0 align-super font-mono text-[16px] leading-4 tracking-normal text-accent">
-            {projects.length}
-          </sup>
-        </h1>
-        <p className="max-w-[640px] text-lede text-muted">
-          Company and personal work. Each project has a case study; most also have a demo video.
-        </p>
+      <PageHero
+        crumb="All projects"
+        title={
+          <>
+            All <Highlight>projects</Highlight>
+          </>
+        }
+        count={projects.length}
+        lede="Company and personal work. Each project has a case study; most also have a demo video."
+      >
         <dl className="mt-2 grid w-full grid-cols-3 border-y border-line">
           {projectStats.map((stat) => (
             <div
@@ -30,7 +29,7 @@ export function ProjectsPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </PageHero>
       <ProjectList />
     </>
   )

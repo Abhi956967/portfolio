@@ -245,8 +245,18 @@ function useSectionInView(active: boolean): string | undefined {
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    for (const section of document.querySelectorAll('main section[id]')) spy.observe(section)
-    return () => spy.disconnect()
+    const sections = [...document.querySelectorAll('main section[id]')]
+    for (const section of sections) spy.observe(section)
+
+    // The last section is too close to the footer to reach the middle band, so pick it at the page end.
+    const atEnd = () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setId(sections.at(-1)?.id)
+    }
+    window.addEventListener('scroll', atEnd, { passive: true })
+    return () => {
+      spy.disconnect()
+      window.removeEventListener('scroll', atEnd)
+    }
   }, [active])
   return id
 }

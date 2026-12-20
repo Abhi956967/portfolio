@@ -24,6 +24,12 @@ export function cardClass({ kind = 'tile', lift = false }: CardStyle = {}, class
   )
 }
 
+/** A card that is itself a link: lifts 8 px and turns its border gold on hover. */
+export const linkCardClass = cardClass(
+  {},
+  'group flex flex-col transition duration-600 ease-calm hover:-translate-y-2 hover:border-accent',
+)
+
 export function Card({ kind, lift, className, ...props }: CardStyle & ComponentProps<'div'>) {
   return <div className={cardClass({ kind, lift }, className)} {...props} />
 }

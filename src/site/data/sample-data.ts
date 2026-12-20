@@ -112,3 +112,140 @@ function sampleActivity(count: number): number[] {
     return Math.floor((seed / 233280) * 5)
   })
 }
+
+/** 06 Tested: results of the site's AI assistant test set. Sample numbers until real evals run. */
+export const evals = {
+  score: '[X]%',
+  questions: 40,
+  /** Share of answers that passed, as a percent; drives the gauge ring. */
+  passRate: 92,
+  bars: [
+    { label: 'Correct answers', value: 92 },
+    { label: 'Says "I don\'t know" when unsure', value: 88 },
+    { label: 'Stays on topic', value: 97 },
+    { label: 'Replies in under 2 seconds', value: 81 },
+  ],
+  /** Question numbers (0-based) that failed, shown as outlined squares. */
+  failed: new Set([7, 22, 33]),
+}
+
+export const skillGroups = [
+  { title: 'Languages and data', items: ['Python', 'SQL', 'Pandas', 'NumPy', 'Polars', 'TypeScript'] },
+  {
+    title: 'Machine learning',
+    items: [
+      'scikit-learn',
+      'PyTorch',
+      'TensorFlow',
+      'XGBoost',
+      'Hugging Face',
+      'Feature engineering',
+      'Time-series forecasting',
+    ],
+  },
+  {
+    title: 'Deep learning and NLP',
+    items: [
+      'Transformers',
+      'Fine-tuning (LoRA)',
+      'Embeddings',
+      'Text classification',
+      'NER',
+      'Computer vision',
+    ],
+  },
+  {
+    title: 'LLMs and agents',
+    items: [
+      'OpenAI API',
+      'Claude API',
+      'LangChain',
+      'LangGraph',
+      'LlamaIndex',
+      'Tool calling',
+      'Structured outputs',
+    ],
+  },
+  {
+    title: 'RAG and search',
+    items: ['pgvector', 'Qdrant', 'Pinecone', 'Hybrid search', 'Re-ranking', 'Chunking strategies'],
+  },
+  {
+    title: 'Voice AI',
+    items: ['Speech to text', 'Text to speech', 'Whisper', 'SIP and telephony', 'WebRTC', 'Turn detection'],
+  },
+  {
+    title: 'Evals and MLOps',
+    items: ['LLM evals', 'Ragas', 'LangSmith', 'MLflow', 'Weights & Biases', 'A/B testing', 'Monitoring'],
+  },
+  {
+    title: 'Backend and cloud',
+    items: [
+      'FastAPI',
+      'Node.js',
+      'PostgreSQL',
+      'Redis',
+      'Docker',
+      'AWS',
+      'GCP',
+      'GitHub Actions',
+      'n8n',
+      'WhatsApp Cloud API',
+    ],
+  },
+]
+
+/** Cover drawing for a note card. */
+export type NoteCover = 'rings' | 'grid' | 'bars'
+
+export const notes: { slug: string; title: string; topic: string; minutes: number; cover: NoteCover }[] = [
+  {
+    slug: 'voice-agent-real-phone-line',
+    title: 'What breaks when a voice agent meets a real phone line',
+    topic: 'Voice',
+    minutes: 5,
+    cover: 'rings',
+  },
+  {
+    slug: 'testing-llm-agent-before-launch',
+    title: 'How I test an LLM agent before launch',
+    topic: 'Evals',
+    minutes: 4,
+    cover: 'grid',
+  },
+  {
+    slug: 'cutting-reply-time',
+    title: 'Cutting reply time from [X] ms to [X] ms',
+    topic: 'Speed',
+    minutes: 6,
+    cover: 'bars',
+  },
+]
+
+export const about = {
+  statement:
+    'I work as a forward deployed engineer. I sit with the customer, find the real problem, then build the AI system and',
+  highlight: 'keep it running in production',
+  columns: [
+    { title: 'What I do', text: 'Voice agents, chat assistants, document search and business automation.' },
+    {
+      title: 'How I work',
+      text: 'I own the whole project: scoping, code, deployment and support after launch.',
+    },
+    {
+      title: 'What I care about',
+      text: 'Systems that are tested, monitored and still working six months later.',
+    },
+  ],
+  path: [
+    { when: '[YEAR]', what: 'Started in ML' },
+    { when: '[YEAR]', what: 'First model in production' },
+    { when: '[YEAR]', what: 'Joined [COMPANY]' },
+    { when: 'Now', what: 'Forward deployed engineer' },
+  ],
+}
+
+export const talk = {
+  replyTime: 'Within a day',
+  openTo: '[Full-time roles, FDE projects]',
+}

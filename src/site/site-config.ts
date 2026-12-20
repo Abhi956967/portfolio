@@ -13,6 +13,14 @@ export const site = {
   resumeHref: '/resume',
 }
 
+/** Contact addresses, shared by the footer and the Contact section. Real ones come from Studio in phase 3. */
+export const contact = {
+  whatsApp: '#',
+  email: '#',
+  linkedIn: '#',
+  gitHub: '#',
+}
+
 /** Header capsule and phone menu. Home sections are linked by their id. */
 export const mainLinks: NavLink[] = [
   { label: 'Work', href: '/#work' },
@@ -36,10 +44,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     // Real addresses come from Studio settings in phase 3.
     title: 'Connect',
     links: [
-      { label: 'GitHub', href: '#' },
-      { label: 'LinkedIn', href: '#' },
-      { label: 'Email', href: '#' },
-      { label: 'WhatsApp', href: '#' },
+      { label: 'GitHub', href: contact.gitHub },
+      { label: 'LinkedIn', href: contact.linkedIn },
+      { label: 'Email', href: contact.email },
+      { label: 'WhatsApp', href: contact.whatsApp },
     ],
   },
 ]

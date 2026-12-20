@@ -219,7 +219,29 @@ Baseline:
 - No message bodies, tokens or emails in logs.
 - The v3 assistant treats retrieved text as untrusted and has read-only tools.
 
-## 8. Local stand-ins and hosting
+## 8. Performance and data structures
+
+The site is small, so most speed comes from doing work once (at build or publish time) and from the
+database indexes. Where a choice of algorithm matters, this is the plan:
+
+| Where                          | Approach                                                                       | Cost per use       |
+| ------------------------------ | ------------------------------------------------------------------------------ | ------------------ |
+| Public pages                   | Built static, refreshed by tag on publish; no database call per visit          | O(1) from the CDN  |
+| Project filters with counts    | One pass over the list builds a `Map` of category → count                      | O(n)               |
+| Project and writing search     | Lower-cased search text prepared once per item, then a substring check         | O(n) per search    |
+| Writing list by year           | One pass groups items into a `Map` of year → items (already sorted by date)    | O(n)               |
+| Ctrl K quick menu              | Index of pages and sections built once at build time; ranked prefix match      | O(n), n is small   |
+| Pagination                     | Offset pages in Studio lists; cursor pages for message threads                 | O(page size)       |
+| Rate limiter                   | Sliding-window counter: one row per key and window in Postgres, read and bump in one query | O(1) per request |
+| Duplicate contact messages     | Unique index on the idempotency key                                            | O(log n)           |
+| Slugs, status, dates           | Unique and btree indexes in Postgres                                           | O(log n)           |
+| Assistant retrieval (v3)       | pgvector HNSW index, top-k nearest chunks                                      | about O(log n)     |
+
+Rules: measure before optimising anything beyond this table; keep JavaScript sent to the browser
+small (server components by default, client components only for interaction); images through
+Next.js `Image` with fixed sizes.
+
+## 9. Local stand-ins and hosting
 
 | Online service        | Local stand-in                                    | Goes online |
 | --------------------- | ------------------------------------------------- | ----------- |
@@ -235,7 +257,7 @@ Baseline:
 portfolio; freelance or consulting work needs a plan that allows commercial use. Cloudflare provides
 the registrar, DNS, R2, Turnstile and email routing. Budget: about ₹170–200 a month plus the domain.
 
-## 9. Testing
+## 10. Testing
 
 | Layer        | Tool                  | Covers                                                            |
 | ------------ | --------------------- | ----------------------------------------------------------------- |
@@ -254,7 +276,7 @@ failing test.
 Targets for v1: Lighthouse mobile 90+, LCP under 2.0 s, CLS under 0.1, WCAG 2.2 AA, public pages stay
 up if the database is down.
 
-## 10. Repo, CI and workflow
+## 11. Repo, CI and workflow
 
 - Repo: [Abhi956967/portfolio](https://github.com/Abhi956967/portfolio), public. Commits use the
   GitHub noreply email.
@@ -273,7 +295,7 @@ up if the database is down.
 | Actions token                      | Read-only by default                                                                    |
 | Other                              | Wiki and projects off, branches deleted after merge, `CODEOWNERS`, PR and issue templates |
 
-## 11. Not verified yet
+## 12. Not verified yet
 
 Assumptions to confirm when the phase that needs them starts:
 

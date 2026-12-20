@@ -194,6 +194,7 @@ Newest first. Full history of each decision is in git.
 
 | Date        | Decision                                                                                                      | Why                                                                  |
 | ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | Code rule: clean, readable, optimised, no repeated logic; performance and data-structure plan in tech.md | The owner reads and edits the code himself |
 | 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |
 | 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |
 | 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |

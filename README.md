@@ -21,7 +21,7 @@ The first visit to `/studio` asks you to create the owner account.
 ```bash
 pnpm check:quick            # while working: types, lint, unit tests
 pnpm check                  # before every commit: adds format, integration tests (needs the database), build
-pnpm test:e2e               # Playwright (starts the dev server)
+pnpm test:e2e               # browser tests: production build on port 3001, test database, installed Chrome
 ```
 
 ## Where things are

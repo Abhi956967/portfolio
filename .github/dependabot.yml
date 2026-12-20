@@ -6,6 +6,16 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # Held back on purpose (docs/tech.md, "Version notes"). Security updates still arrive.
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major'] # typescript-eslint supports TypeScript < 6.1
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major'] # Next.js lint plugins need ESLint 9
+      - dependency-name: 'next'
+        update-types: ['version-update:semver-minor'] # 16.5 native compiler is blocked on the laptop
+      - dependency-name: 'eslint-config-next'
+        update-types: ['version-update:semver-minor'] # stays with next
     groups:
       payload:
         patterns: ['payload', '@payloadcms/*']

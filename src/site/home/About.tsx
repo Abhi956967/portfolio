@@ -1,11 +1,11 @@
-import { about } from '@/site/data/sample-data'
+import type { HomeData } from '@/site/data/get-home'
 import { Card } from '@/site/ui/Card'
 import { PointColumns } from '@/site/ui/PointColumns'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { TechTags } from '@/site/ui/Tag'
 
 /** 09 About me: a short statement, three columns, and a timeline card. */
-export function About() {
+export function About({ about }: { about: HomeData['about'] }) {
   return (
     <Section
       id="about"

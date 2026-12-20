@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { globalDefaults } from '../fields/global-access'
+import { globalDefaults } from '../fields/global-defaults'
 
 /** The resume page and preview. Skills come from Site settings, the PDF too. */
 export const Resume: GlobalConfig = {

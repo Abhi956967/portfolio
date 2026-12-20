@@ -219,6 +219,7 @@ export const sampleProjects: Sample<Project>[] = [
 /** The Home demo plays this project's video; its chapters are planned before the recording exists. */
 export const sampleDemo = {
   project: 'outbound-voice-agent',
+  length: 120,
   chapters: [
     {
       at: 0,

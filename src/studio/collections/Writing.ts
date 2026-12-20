@@ -6,6 +6,7 @@ import { publishedOnly } from '../access/published-only'
 import { coverOptions, draftVersions } from '../fields/options'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
+import { refreshOnChange, refreshOnDelete } from '../hooks/refresh-site'
 
 /** The three extra pieces an article page shows besides normal text. */
 const bodyBlocks: Block[] = [
@@ -51,6 +52,7 @@ export const Writing: CollectionConfig = {
   defaultSort: '-publishedAt',
   access: { read: publishedOnly, create: isOwner, update: isOwner, delete: isOwner, readVersions: isOwner },
   versions: draftVersions,
+  hooks: { afterChange: [refreshOnChange], afterDelete: [refreshOnDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {

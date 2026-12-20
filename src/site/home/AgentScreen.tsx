@@ -3,7 +3,6 @@
 import { useState } from 'react'
 
 import { cn } from '@/lib/cn'
-import type { CallLine } from '@/site/data/sample-data'
 import { Badge } from '@/site/ui/Tag'
 import { useMotionTicker } from '@/site/ui/useMotionTicker'
 import { VoiceWave } from '@/site/ui/VoiceWave'
@@ -11,6 +10,7 @@ import { VoiceWave } from '@/site/ui/VoiceWave'
 const VISIBLE = 3 // lines on screen at once
 const EVERY_MS = 2200 // a new line every 2.2 s
 
+type CallLine = { who: 'Agent' | 'Lead'; text: string }
 type Props = { label: string; call: CallLine[]; badges: string[] }
 
 /** The hero's live call screen: a moving voice wave and a sample call that loops line by line. */

@@ -1,4 +1,4 @@
-import type { Chapter } from '@/site/data/sample-data'
+import type { Chapter } from '@/site/data/content'
 
 /** The chapter playing at `time`: the last one that starts at or before it. */
 export function currentChapter(chapters: Chapter[], time: number): Chapter | undefined {

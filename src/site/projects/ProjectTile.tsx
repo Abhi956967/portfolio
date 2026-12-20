@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { cn } from '@/lib/cn'
-import { canPlayVideo, type Project } from '@/site/data/sample-data'
+import { canPlayVideo, type Project } from '@/site/data/content'
 import { linkCardClass } from '@/site/ui/Card'
 import { Cover } from '@/site/ui/Cover'
 import { NudgeArrow, PlayIcon } from '@/site/ui/icons'

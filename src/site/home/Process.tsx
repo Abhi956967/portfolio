@@ -1,9 +1,9 @@
-import { workSteps } from '@/site/data/sample-data'
+import type { HomeData } from '@/site/data/get-home'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { StepList } from '@/site/ui/StepList'
 
 /** 05 How I work: the same four steps on every project, joined by small gold arrows. */
-export function Process() {
+export function Process({ steps }: { steps: HomeData['process'] }) {
   return (
     <Section
       id="process"
@@ -16,7 +16,7 @@ export function Process() {
       }
       note="The same four steps on every project."
     >
-      <StepList steps={workSteps} className="lg:grid-cols-4" titleClassName="font-serif text-h3" />
+      <StepList steps={steps} className="lg:grid-cols-4" titleClassName="font-serif text-h3" />
     </Section>
   )
 }

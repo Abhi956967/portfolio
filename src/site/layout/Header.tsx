@@ -21,6 +21,8 @@ import { DownloadIcon, MenuIcon } from '@/site/ui/icons'
 import { Monogram } from '@/site/ui/Monogram'
 import { ThemeToggle } from '@/site/ui/ThemeToggle'
 
+import { useSite } from './SiteContext'
+
 const SHRINK_AFTER = 12 // px scrolled before the bar turns solid and shrinks
 const HIDE_AFTER = 480 // px scrolled before scrolling down hides the bar
 const JITTER = 4 // px of scroll ignored when deciding the direction
@@ -38,6 +40,7 @@ export function Header() {
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useCloseMenuOnEscapeAndLaptop(menuOpen, closeMenu)
   const openResume = useOpenResume()
+  const { status } = useSite()
 
   return (
     <header
@@ -56,10 +59,12 @@ export function Header() {
       >
         <Brand />
         <LinkCapsule pathname={pathname} />
-        <span className="hidden h-[30px] items-center gap-2 rounded-full border border-line px-3 text-[12px] whitespace-nowrap text-muted xl:inline-flex">
-          <i className="size-[7px] animate-live rounded-full bg-live" />
-          {site.status}
-        </span>
+        {status && (
+          <span className="hidden h-[30px] items-center gap-2 rounded-full border border-line px-3 text-[12px] whitespace-nowrap text-muted xl:inline-flex">
+            <i className="size-[7px] animate-live rounded-full bg-live" />
+            {status}
+          </span>
+        )}
         <ThemeToggle />
         <ButtonLink
           variant="small"
@@ -93,13 +98,14 @@ export function Header() {
 }
 
 function Brand() {
+  const { name, role } = useSite()
   return (
     <Link href="/" className="group mr-auto flex items-center gap-3 whitespace-nowrap">
       <Monogram />
       <span className="flex flex-col leading-[1.15]">
-        <span className="font-serif text-[16px] tracking-[-0.005em] sm:text-[19px]">{site.name}</span>
+        <span className="font-serif text-[16px] tracking-[-0.005em] sm:text-[19px]">{name}</span>
         <span className="caps mt-0.5 hidden text-[10.5px] tracking-[0.12em] text-muted min-[901px]:block">
-          {site.role}
+          {role}
         </span>
       </span>
     </Link>

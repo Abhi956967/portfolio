@@ -55,7 +55,7 @@ async function seedProjects(payload: Payload) {
       data: {
         ...project,
         caseStudy: sampleCaseStudy,
-        ...(isDemo && { demoChapters: sampleDemo.chapters }),
+        ...(isDemo && { demoChapters: sampleDemo.chapters, demoLength: sampleDemo.length }),
         _status: 'published',
       },
     })

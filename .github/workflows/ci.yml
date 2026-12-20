@@ -49,4 +49,7 @@ jobs:
             exit 1
           fi
       - run: pnpm test:int
+      # Pages read Studio content while building; test:int has migrated and filled the test database.
       - run: pnpm build
+        env:
+          DATABASE_URL: postgresql://portfolio:portfolio@127.0.0.1:5434/portfolio_test

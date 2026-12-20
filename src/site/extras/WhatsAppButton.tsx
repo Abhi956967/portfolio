@@ -3,7 +3,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
-import { whatsApp, whatsAppLink } from '@/site/site-config'
+import { useSite } from '@/site/layout/SiteContext'
 import { CloseIcon, WhatsAppLogo } from '@/site/ui/icons'
 
 const TIPS = ['Chat with me on WhatsApp.', 'Hiring, or have a project in mind?', 'Click to open WhatsApp.']
@@ -21,7 +21,7 @@ export function WhatsAppButton({ open, onToggle }: { open: boolean; onToggle: ()
   const fab = useRef<HTMLButtonElement>(null)
   useFocusBackOnClose(open, fab)
   const tip = useTypedTips(hovered && !open)
-  const link = whatsAppLink()
+  const { whatsAppLink: link } = useSite()
 
   const onClick = () => {
     if (link && matchMedia('(pointer: coarse)').matches) window.open(link, '_blank', 'noopener')
@@ -109,7 +109,7 @@ function Panel({ link, onClose }: { link: string | null; onClose: () => void }) 
         >
           QR code
         </div>
-        <p className="rounded-xl bg-text/8 px-3.5 py-3 text-[13px]">{whatsApp.message}</p>
+        <p className="rounded-xl bg-text/8 px-3.5 py-3 text-[13px]">{useSite().whatsAppMessage}</p>
         <GoButton link={link} />
         <p className="text-[12px] text-muted">I read every message myself and usually reply within a day.</p>
       </div>

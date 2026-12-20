@@ -12,6 +12,8 @@ export const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
   /** Set by Next.js itself; 'phase-production-build' while `next build` runs. */
   NEXT_PHASE: z.string().optional(),
+  /** Set by Next.js inside its server ('nodejs' or 'edge'); empty in scripts and tests. */
+  NEXT_RUNTIME: z.string().optional(),
 })
 
 export type Env = z.infer<typeof envSchema>

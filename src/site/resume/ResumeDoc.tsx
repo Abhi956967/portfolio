@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
-import { sampleResume as resume, skillGroups } from '@/site/data/sample-data'
-import { site } from '@/site/site-config'
+import type { ResumeData } from '@/site/data/get-site-info'
 
 /** The resume as a white page, the same in both themes. Used by the resume preview and /resume. */
-export function ResumeDoc({ className }: { className?: string }) {
+export function ResumeDoc({
+  name,
+  resume,
+  className,
+}: {
+  name: string
+  resume: ResumeData
+  className?: string
+}) {
   return (
     <article
       className={cn(
@@ -14,7 +21,7 @@ export function ResumeDoc({ className }: { className?: string }) {
       )}
     >
       <header className="flex flex-col gap-1.5">
-        <h2 className="font-serif text-[26px] leading-[1.15]">{site.name}</h2>
+        <h2 className="font-serif text-[26px] leading-[1.15]">{name}</h2>
         <small className="font-mono text-[12px] text-paper-accent">
           AI/ML Engineer · Forward Deployed Engineer
         </small>
@@ -33,7 +40,7 @@ export function ResumeDoc({ className }: { className?: string }) {
         ))}
       </Part>
       <Part title="Skills">
-        {skillGroups.map((group) => (
+        {resume.skillGroups.map((group) => (
           <p key={group.title} className="text-paper-ink/75">
             <strong className="font-semibold text-paper-ink">{group.title}:</strong> {group.items.join(', ')}
           </p>

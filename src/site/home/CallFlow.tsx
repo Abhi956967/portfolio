@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
-import { callFlow } from '@/site/data/sample-data'
+import type { HomeData } from '@/site/data/get-home'
 import { FlowIcon } from '@/site/ui/icons'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { Badge, TechTags } from '@/site/ui/Tag'
@@ -12,8 +12,8 @@ import { useMotionTicker } from '@/site/ui/useMotionTicker'
 const STEP_MS = 1100 // time each step stays lit
 
 /** 04 How a call flows: six steps that light up in turn; hovering a step lights it. */
-export function CallFlow() {
-  const { steps, badges } = callFlow
+export function CallFlow({ flow }: { flow: HomeData['flow'] }) {
+  const { steps, badges } = flow
   const [active, setActive] = useState(0)
   const hovering = useRef(false)
 

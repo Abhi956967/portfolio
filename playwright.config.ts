@@ -10,7 +10,6 @@ const baseURL = 'http://localhost:3001'
 
 export default defineConfig({
   testDir: './tests/e2e',
-  globalSetup: './tests/helpers/migrate-test-database.ts',
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
@@ -27,7 +26,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm build && pnpm start --port 3001',
+    // The web server starts before any global setup, so it prepares the test database itself:
+    // the build reads Studio content from it.
+    command: 'tsx tests/helpers/prepare-test-database.run.ts && pnpm build && pnpm start --port 3001',
     url: baseURL,
     reuseExistingServer: false,
     timeout: 240_000,

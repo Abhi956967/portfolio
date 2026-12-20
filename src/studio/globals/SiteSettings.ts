@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { globalDefaults } from '../fields/global-access'
+import { globalDefaults } from '../fields/global-defaults'
 
 /** Details shown across the whole site: who, status, how to reach me, the resume file and skills. */
 export const SiteSettings: GlobalConfig = {

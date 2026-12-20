@@ -1,4 +1,4 @@
-import { hero } from '@/site/data/sample-data'
+import type { HomeData } from '@/site/data/get-home'
 import { ButtonLink } from '@/site/ui/Button'
 
 import { AgentScreen } from './AgentScreen'
@@ -8,7 +8,7 @@ import { PointerLight } from './PointerLight'
 // the heading readable as one sentence for screen readers and search engines.
 const LINE_DELAYS = ['0s', '0.12s', '0.24s']
 
-export function Hero() {
+export function Hero({ hero }: { hero: HomeData['hero'] }) {
   const last = hero.lines.length - 1
   return (
     <PointerLight id="hero" className="relative scroll-mt-[76px] bg-hero-glow pt-6 pb-6 sm:pt-8 lg:pt-10">

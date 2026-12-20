@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+import { getSettings } from '@/site/data/get-settings'
 import { site } from '@/site/site-config'
 
 import { brandFonts, loadBrandFont } from './brand-font'
@@ -19,8 +20,9 @@ export const brand = { paper: '#faf7f0', ink: '#101b33', gold: '#8c6a2a', muted:
  * loaded with only those letters; the rest uses the image tool's sans font, like the site's labels.
  */
 export async function shareImage(page?: { label: string; title: string; summary: string }) {
-  const heading = page?.title ?? site.name
-  const font = await loadBrandFont(`AM${heading}${site.name}`)
+  const { name, role, description } = await getSettings()
+  const heading = page?.title ?? name
+  const font = await loadBrandFont(`AM${heading}${name}`)
   return new ImageResponse(
     <div
       style={{
@@ -37,7 +39,7 @@ export async function shareImage(page?: { label: string; title: string; summary:
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
         <span style={{ fontSize: 26, letterSpacing: 4, color: brand.gold, textTransform: 'uppercase' }}>
-          {page?.label ?? site.role}
+          {page?.label ?? role}
         </span>
         <span
           style={{
@@ -51,7 +53,7 @@ export async function shareImage(page?: { label: string; title: string; summary:
           {heading}
         </span>
         <span style={{ fontSize: 34, lineHeight: 1.35, color: brand.muted, maxWidth: 1000, lineClamp: 2 }}>
-          {page?.summary ?? site.description}
+          {page?.summary ?? description}
         </span>
       </div>
       <div
@@ -65,7 +67,7 @@ export async function shareImage(page?: { label: string; title: string; summary:
         }}
       >
         <Monogram size={64} />
-        <span style={{ fontFamily: 'Marcellus' }}>{site.name}</span>
+        <span style={{ fontFamily: 'Marcellus' }}>{name}</span>
         <span style={{ marginLeft: 'auto', color: brand.muted }}>{site.domain}</span>
       </div>
     </div>,

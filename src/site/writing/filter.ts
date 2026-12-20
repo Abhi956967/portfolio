@@ -1,4 +1,4 @@
-import type { Writing, WritingKind, WritingTopic } from '@/site/data/sample-data'
+import type { Writing, WritingKind, WritingTopic } from '@/site/data/content'
 
 export type WritingFilter = { query: string; kind: WritingKind | 'all'; topic: WritingTopic | 'all' }
 

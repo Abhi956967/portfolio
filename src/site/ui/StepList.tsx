@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn'
 
 import { TechTags } from './Tag'
 
-type Step = { title: string; text: string; tags?: string }
+type Step = { title: string; text: string; tags?: string | null }
 
 const STEP = cn(
   'relative flex flex-col gap-2 pt-5 pr-5 pb-6',

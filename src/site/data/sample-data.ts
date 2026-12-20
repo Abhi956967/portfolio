@@ -48,42 +48,215 @@ export const glance = {
 }
 
 export type ProjectVisual = 'voice' | 'doc' | 'chat'
+export type ProjectKind = 'Voice' | 'Chat' | 'RAG' | 'Automation'
+export const projectKinds: ProjectKind[] = ['Voice', 'Chat', 'RAG', 'Automation']
 
 export type Project = {
   slug: string
   title: string
   summary: string
+  kind: ProjectKind
+  year: number
   tags: string
-  metrics: string
-  visual: ProjectVisual
+  /** True when the project has a demo video; the card then says "Watch video". */
+  hasVideo: boolean
+  cover: Cover
+  /** Only the three Home projects have these: the small live visual and the metrics line. */
+  visual?: ProjectVisual
+  metrics?: string
 }
 
+export type FeaturedProject = Project & Required<Pick<Project, 'visual' | 'metrics'>>
+
+const sampleMetrics = '[X] ms latency · [X]% accuracy · [₹X] per run'
+
+/** All projects, newest first. Sample list until phase 3 reads them from Studio. */
 export const projects: Project[] = [
   {
     slug: 'outbound-voice-agent',
     title: 'Outbound voice agent',
     summary: 'Calls new leads, asks a few questions and passes the good ones to the sales team.',
+    kind: 'Voice',
+    year: 2026,
     tags: 'Python · STT / TTS · LLM · SIP',
-    metrics: '[X] ms latency · [X]% accuracy · [₹X] per run',
+    hasVideo: true,
+    cover: 'rings',
     visual: 'voice',
+    metrics: sampleMetrics,
   },
   {
     slug: 'document-qa-assistant',
     title: 'Document Q&A assistant',
     summary: 'Answers staff questions from company documents and shows the source.',
+    kind: 'RAG',
+    year: 2026,
     tags: 'RAG · pgvector · FastAPI · Evals',
-    metrics: '[X] ms latency · [X]% accuracy · [₹X] per run',
+    hasVideo: true,
+    cover: 'tiles',
     visual: 'doc',
+    metrics: sampleMetrics,
   },
   {
     slug: 'whatsapp-lead-wizard',
     title: 'WhatsApp lead wizard',
     summary: 'A guided WhatsApp chat that collects enquiries and hands them to the sales team.',
+    kind: 'Chat',
+    year: 2025,
     tags: 'Meta Cloud API · Webhooks · Node',
-    metrics: '[X] ms latency · [X]% accuracy · [₹X] per run',
+    hasVideo: false,
+    cover: 'dots',
     visual: 'chat',
+    metrics: sampleMetrics,
+  },
+  {
+    slug: 'inbound-support-voice-bot',
+    title: 'Inbound support voice bot',
+    summary: 'Answers common support calls and hands hard ones to a person.',
+    kind: 'Voice',
+    year: 2025,
+    tags: 'Python · Telephony · LLM',
+    hasVideo: true,
+    cover: 'rings',
+  },
+  {
+    slug: 'invoice-data-extractor',
+    title: 'Invoice data extractor',
+    summary: 'Reads PDF invoices and fills the accounting sheet.',
+    kind: 'Automation',
+    year: 2025,
+    tags: 'Vision LLM · Python · n8n',
+    hasVideo: false,
+    cover: 'bars',
+  },
+  {
+    slug: 'sales-call-summariser',
+    title: 'Sales call summariser',
+    summary: 'Turns recorded sales calls into notes and next steps in the CRM.',
+    kind: 'Automation',
+    year: 2025,
+    tags: 'Whisper · LLM · CRM API',
+    hasVideo: true,
+    cover: 'grid',
+  },
+  {
+    slug: 'policy-search-for-hr',
+    title: 'Policy search for HR',
+    summary: 'Lets employees ask HR policy questions in plain language.',
+    kind: 'RAG',
+    year: 2024,
+    tags: 'RAG · Evals · Next.js',
+    hasVideo: false,
+    cover: 'tiles',
+  },
+  {
+    slug: 'website-chat-assistant',
+    title: 'Website chat assistant',
+    summary: 'Answers visitor questions and books meetings.',
+    kind: 'Chat',
+    year: 2024,
+    tags: 'LLM · Tools · Calendar API',
+    hasVideo: true,
+    cover: 'dots',
+  },
+  {
+    slug: 'lead-scoring-model',
+    title: 'Lead scoring model',
+    summary: 'Scores new leads so the team calls the best ones first.',
+    kind: 'Automation',
+    year: 2024,
+    tags: 'Python · XGBoost · FastAPI',
+    hasVideo: false,
+    cover: 'bars',
+  },
+  {
+    slug: 'accent-speech-test-set',
+    title: 'Accent speech test set',
+    summary: 'A test set to measure speech-to-text across regional accents.',
+    kind: 'Voice',
+    year: 2024,
+    tags: 'Python · WER · Datasets',
+    hasVideo: false,
+    cover: 'grid',
   },
 ]
+
+export const projectBySlug = new Map(projects.map((project) => [project.slug, project]))
+
+export const featuredProjects = projects.filter(
+  (project): project is FeaturedProject => project.visual !== undefined,
+)
+
+/** Proof numbers on top of /projects. */
+export const projectStats = [
+  { value: '[N]', label: 'systems in production' },
+  { value: '[N]k', label: 'calls handled by my agents' },
+  { value: '[X]%', label: 'average eval score' },
+]
+
+/**
+ * One sample case study body, shown for every project until phase 3 brings each project's own
+ * write-up from Studio. The page marks it as sample content.
+ */
+export const sampleCaseStudy = {
+  lede: 'An AI caller that phones new leads within minutes, asks three questions in the lead’s language and passes the good ones to the sales team.',
+  facts: [
+    { value: 'My role', label: 'Design, build and deployment' },
+    { value: '[N] months', label: 'from first call to production' },
+    { value: '[N] people', label: 'on the team' },
+    { value: '[YEAR]', label: 'live since' },
+  ],
+  problem: {
+    statement:
+      'The sales team called every new lead by hand. Most leads were not ready to buy, so good leads waited hours for a call.',
+    points: [
+      { title: 'Before', text: '[X] hours a day went on calls that led nowhere.' },
+      { title: 'The goal', text: 'Call every lead in minutes and send only ready buyers to sales.' },
+      { title: 'The limit', text: 'It had to work on normal phone lines, in two languages.' },
+    ],
+  },
+  steps: [
+    {
+      title: 'Lead arrives',
+      text: 'The CRM sends a new lead and a call job starts.',
+      tags: 'Webhook · Queue',
+    },
+    { title: 'Agent calls', text: 'Speech becomes text while the person talks.', tags: 'SIP · STT' },
+    {
+      title: 'Model decides',
+      text: 'The LLM picks the next question and replies by voice.',
+      tags: 'LLM · TTS',
+    },
+    { title: 'Lead is scored', text: 'The answers become a score and a short summary.', tags: 'Rules · LLM' },
+    { title: 'Sales takes over', text: 'Good leads go to sales with the summary attached.', tags: 'CRM API' },
+  ],
+  broke: [
+    {
+      problem: 'The agent talked over people.',
+      detail: 'It replied before they finished.',
+      found: 'I listened to [N] recorded calls and timed the gaps.',
+      fix: 'Added end-of-speech detection. Interruptions dropped from [X]% to [X]%.',
+    },
+    {
+      problem: 'Replies were too slow.',
+      detail: 'A [X] second pause felt broken.',
+      found: 'Tracing showed most of the wait was in the LLM step.',
+      fix: 'Streamed the reply and cached common lines. Now [X] ms.',
+    },
+    {
+      problem: 'Mixed-language speech confused it.',
+      detail: '',
+      found: 'A test set of [N] real sentences showed where it failed.',
+      fix: 'Changed the speech model and prompt. Accuracy went to [X]%.',
+    },
+  ],
+  resultNote: 'Measured after [N] weeks in production.',
+  results: [
+    { value: '[X]%', label: 'of calls handled with no human' },
+    { value: '[X] min', label: 'from new lead to first call' },
+    { value: '[X] ms', label: 'average reply time' },
+    { value: '[₹X]', label: 'cost per call' },
+  ],
+}
 
 export const callFlow = {
   steps: [
@@ -195,10 +368,10 @@ export const skillGroups = [
   },
 ]
 
-/** Cover drawing for a note card. */
-export type NoteCover = 'rings' | 'grid' | 'bars'
+/** Simple drawn cover for a project or note card. */
+export type Cover = 'rings' | 'grid' | 'bars' | 'tiles' | 'dots'
 
-export const notes: { slug: string; title: string; topic: string; minutes: number; cover: NoteCover }[] = [
+export const notes: { slug: string; title: string; topic: string; minutes: number; cover: Cover }[] = [
   {
     slug: 'voice-agent-real-phone-line',
     title: 'What breaks when a voice agent meets a real phone line',

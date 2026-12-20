@@ -1,12 +1,11 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { talk } from '@/site/data/sample-data'
 import { contact, site } from '@/site/site-config'
 import { Card } from '@/site/ui/Card'
-import { NudgeArrow } from '@/site/ui/icons'
 import { IstClock } from '@/site/ui/IstClock'
 import { Highlight, Section } from '@/site/ui/SectionHead'
+import { TextLink } from '@/site/ui/TextLink'
 
 import { ContactList } from './ContactList'
 
@@ -29,13 +28,9 @@ export function Contact() {
             </Fact>
             <Fact label="Open to">{talk.openTo}</Fact>
           </dl>
-          <Link
-            href={site.resumeHref}
-            className="group caps mt-1 inline-flex items-center gap-2.5 self-start bg-[linear-gradient(var(--accent),var(--accent))] bg-[length:100%_1px] bg-position-[0_80%] bg-no-repeat py-3.5 transition-colors hover:text-accent-2"
-          >
+          <TextLink href={site.resumeHref} className="mt-1 self-start">
             Download resume
-            <NudgeArrow />
-          </Link>
+          </TextLink>
         </div>
 
         <Card kind="panel" className="max-sm:p-[22px]">

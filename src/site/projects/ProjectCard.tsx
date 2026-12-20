@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { cn } from '@/lib/cn'
 
-import type { Project, ProjectVisual } from '@/site/data/sample-data'
+import type { FeaturedProject, ProjectVisual } from '@/site/data/sample-data'
 import { linkCardClass } from '@/site/ui/Card'
 import { NudgeArrow } from '@/site/ui/icons'
 import { TechTags } from '@/site/ui/Tag'
@@ -14,7 +14,7 @@ export function ProjectCard({
   index,
   className,
 }: {
-  project: Project
+  project: FeaturedProject
   index: number
   className?: string
 }) {

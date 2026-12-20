@@ -53,6 +53,43 @@ test.describe('Public site', () => {
     await expect(cards.first()).toHaveAttribute('href', '/projects/outbound-voice-agent')
   })
 
+  test('the project list filters by kind and pages by six', async ({ page }) => {
+    await page.goto('/projects')
+    const cards = page.locator('#list li')
+    await expect(cards).toHaveCount(6)
+    await page.getByRole('button', { name: 'Page 2' }).click()
+    await expect(cards).toHaveCount(4)
+    await expect(page.getByText('Showing 7–10 of 10')).toBeVisible()
+    await page
+      .getByRole('group', { name: 'Filter by kind' })
+      .getByRole('button', { name: /^Voice/ })
+      .click()
+    await expect(cards).toHaveCount(3)
+    await expect(page.getByRole('navigation', { name: 'Pages' })).toHaveCount(0)
+  })
+
+  test('a case study has its sections, and the next project card', async ({ page }) => {
+    await page.goto('/projects/outbound-voice-agent')
+    await expect(page.locator('h1')).toHaveText('Outbound voice agent')
+    const ids = await page.locator('main section[id]').evaluateAll((els) => els.map((el) => el.id))
+    expect(ids).toEqual(['demo', 'problem', 'how', 'broke', 'result'])
+    await expect(page.getByRole('link', { name: /Next project/ })).toHaveAttribute(
+      'href',
+      '/projects/document-qa-assistant',
+    )
+  })
+
+  test('a case study without a video has no demo section', async ({ page }) => {
+    await page.goto('/projects/whatsapp-lead-wizard')
+    await expect(page.locator('#demo')).toHaveCount(0)
+    await expect(page.locator('#problem')).toContainText('01')
+  })
+
+  test('an unknown project is a 404', async ({ page }) => {
+    const response = await page.goto('/projects/no-such-project')
+    expect(response?.status()).toBe(404)
+  })
+
   test('no page links to Studio', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('a[href^="/studio"]')).toHaveCount(0)

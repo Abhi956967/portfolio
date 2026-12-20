@@ -1,5 +1,6 @@
 import { about } from '@/site/data/sample-data'
 import { Card } from '@/site/ui/Card'
+import { PointColumns } from '@/site/ui/PointColumns'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { TechTags } from '@/site/ui/Tag'
 
@@ -22,14 +23,7 @@ export function About() {
           <p className="max-w-[760px] font-serif text-[clamp(17.16px,1.64vw,23.4px)] leading-[1.3]">
             {about.statement} <Highlight>{about.highlight}</Highlight>.
           </p>
-          <div className="grid gap-6 border-t border-line pt-3.5 lg:grid-cols-3">
-            {about.columns.map((column) => (
-              <div key={column.title}>
-                <h3 className="caps mb-3 font-medium text-accent">{column.title}</h3>
-                <p className="text-[15px] leading-normal text-muted">{column.text}</p>
-              </div>
-            ))}
-          </div>
+          <PointColumns items={about.columns} />
         </div>
 
         <Card kind="panel" className="gap-3.5 max-sm:p-[22px]">

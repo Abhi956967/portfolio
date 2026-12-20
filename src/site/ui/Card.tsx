@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 import { cn } from '@/lib/cn'
 
-type CardProps = ComponentProps<'div'> & {
+type CardStyle = {
   /** tile: rounded card (projects, notes, at a glance). panel: square with a gold top line (about, contact). */
   kind?: 'tile' | 'panel'
   /** Lift and turn the border gold on hover; use it when the whole card is a link. */
@@ -14,16 +14,16 @@ const kinds = {
   panel: 'gold-edge flex flex-col gap-3 bg-panel p-[18px] sm:p-[22px]',
 }
 
-export function Card({ kind = 'tile', lift = false, className, ...props }: CardProps) {
-  return (
-    <div
-      className={cn(
-        'relative border border-line shadow-card',
-        kinds[kind],
-        lift && 'transition duration-600 ease-calm hover:-translate-y-1.5 hover:border-accent',
-        className,
-      )}
-      {...props}
-    />
+/** Card classes, for when the card itself must be a link or another element. */
+export function cardClass({ kind = 'tile', lift = false }: CardStyle = {}, className?: string): string {
+  return cn(
+    'relative border border-line shadow-card',
+    kinds[kind],
+    lift && 'transition duration-600 ease-calm hover:-translate-y-1.5 hover:border-accent',
+    className,
   )
+}
+
+export function Card({ kind, lift, className, ...props }: CardStyle & ComponentProps<'div'>) {
+  return <div className={cardClass({ kind, lift }, className)} {...props} />
 }

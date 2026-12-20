@@ -1,13 +1,22 @@
+import { CallFlow } from './CallFlow'
+import { Glance } from './Glance'
+import { Hero } from './Hero'
+import { Marquee } from './Marquee'
+import { Process } from './Process'
+import { Work } from './Work'
+
 /**
- * Phase 0 placeholder. Phase 2 replaces this with the Home page from
- * design/mockups/index.html, section by section.
+ * Home, in the mock-up's order. Sections 02 (featured demo) and 06–10 arrive in the next phase 2 PRs.
  */
 export function HomePage() {
   return (
-    <div className="mx-auto mt-[18vh] grid max-w-[560px] gap-3 px-6">
-      <p className="text-xs tracking-[0.12em] text-accent uppercase">abhishekmaurya.dev</p>
-      <h1 className="text-[40px] leading-tight font-normal">Abhishek Maurya</h1>
-      <p>The site is being built. The design reference is in design/mockups.</p>
-    </div>
+    <>
+      <Hero />
+      <Marquee />
+      <Glance />
+      <Work />
+      <CallFlow />
+      <Process />
+    </>
   )
 }

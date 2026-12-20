@@ -11,7 +11,7 @@ Saved 19 Dec 2026, last updated 20 Dec 2026.
 | `design/mockups/index.html` | Home page |
 | `design/mockups/projects.html`, `writing.html`, `article.html`, `case-study.html` | The other public pages, linked from Home |
 | `design/mockups/styles.css`, `app.js` | Shared look and behaviour of the public pages |
-| `design/mockups/studio.html`, `studio.css`, `studio.js` | Studio, the owner panel (section 22) |
+| `design/mockups/studio.html`, `studio.css`, `studio.js` | Studio, the owner panel (section 22). The flows to support, not pixels to copy (section 23) |
 | `docs/design-and-mockup.md` | This file: every design decision |
 | `docs/system-design.md` | How it is built: stack, data, API, security |
 | `docs/build-plan.md` | The order of work: mock-up to code map, phases 0–9 with gates |
@@ -397,3 +397,9 @@ How content is managed (agreed): everything goes through Studio (Payload CMS) at
 - No script errors. The test data was cleared afterwards.
 
 The real Studio will be Payload CMS, as in `system-design.md`. This mock-up shows the screens and flows to build.
+
+## 23. How the mock-ups are used in the build (20 Dec 2026)
+
+- **Public site mock-up = the contract.** Every public page is built to match `index.html` and its pages at 1440, 768 and 375 px, light and dark.
+- **Studio mock-up = the idea.** It shows which flows the owner needs (write, publish, upload, settings, messages). The real Studio is Payload's admin with our colours, fonts and logo. Custom screens (dashboard, two-pane inbox, videos, security, assistant) come in v2 or v3, and only where they earn the work. See `build-plan.md`, section 2.
+- **Ask AI buttons** stay in the design but are hidden on the live site until the assistant passes its tests (v3).

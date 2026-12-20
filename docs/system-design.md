@@ -1,6 +1,6 @@
 # Portfolio: system design and project setup
 
-Status: setup decisions locked 18 Dec 2026 (section 17). Design final 20 Dec 2026 (section 19). Aligned with the mock-ups on 20 Dec 2026. Phase 0 (project setup) done 20 Dec 2026; the rest is not built yet. The step-by-step order of work is in [build-plan.md](build-plan.md).
+Status: setup decisions locked 18 Dec 2026 (section 17). Design final 20 Dec 2026 (section 19). Aligned with the mock-ups on 20 Dec 2026. Phase 0 (project setup) done 20 Dec 2026. Order of work re-planned 20 Dec 2026 (section 20). The step-by-step order of work is in [build-plan.md](build-plan.md).
 
 The approved design and the working mock-ups (public site and Studio) are in [design-and-mockup.md](design-and-mockup.md) and `design/mockups/`.
 Companion to the plan doc "Abhishek's portfolio: end-to-end plan v2", which covers what we build and in which phase. This file covers how it is built.
@@ -43,18 +43,18 @@ IDs are used in tests and commit messages (`FR-12`).
 
 | ID | Requirement |
 | --- | --- |
-| FR-20 | Log in with a passkey, with a 6-digit authenticator code as backup; lock after 5 wrong tries |
+| FR-20 | Log in with email and a long password, lock after 5 wrong tries (v1); passkey with a 6-digit backup code (v2, after a proof test) |
 | FR-21 | Create, edit, preview, schedule, publish and unpublish a project or a writing item (article, note, video post) |
 | FR-22 | Upload images (to R2) and videos (to Bunny) straight from the browser, with resume on network loss |
 | FR-23 | Restore any earlier version of a document |
 | FR-24 | Edit site settings: name, role line, "Open to work" badge, reply time, open to, contact links, resume PDF, skills, Home picks |
 | FR-25 | Read all contact-form messages in one inbox, reply by email, mark leads, archive (WhatsApp chats stay in the WhatsApp app at launch) |
 | FR-26 | See the AI agent's questions, answers and sources |
-| FR-27 | Dashboard: visitors, video plays, assistant questions, unread messages, drafts and recent activity |
-| FR-28 | Manage videos: upload, chapters, captions (.vtt), poster, embed code; warn before deleting a video in use |
-| FR-29 | Test the AI assistant on a question, run the test set, set a monthly spend limit, and refresh its knowledge after edits |
-| FR-30 | Security page: passkeys, backup codes, sign-in history, sign out everywhere |
-| FR-31 | Undo for every delete, autosave in the editor, search everything with Ctrl+K |
+| FR-27 | Dashboard: drafts, recent edits, unread messages (v2); visitor numbers only once an analytics tool is chosen |
+| FR-28 | Manage videos: upload, chapters, captions (.vtt), poster, embed code; warn before deleting a video in use (v2) |
+| FR-29 | Test the AI assistant on a question, run the test set, set a monthly spend limit, and refresh its knowledge after edits (v3) |
+| FR-30 | Security page: passkeys, backup codes, sign-in history, sign out everywhere (v2) |
+| FR-31 | Autosave in the editor (v1); undo for deletes through trash (v2, after a proof test); Ctrl+K inside Studio (later) |
 
 ### System
 
@@ -79,7 +79,7 @@ IDs are used in tests and commit messages (`FR-12`).
 | NFR-8 | Cost | Under $5 a month at 5,000 visits; hard spend caps on LLM, video and WhatsApp | Provider budgets and alerts |
 | NFR-9 | Privacy | No tracking cookies; visitor messages stored only as needed to reply; a privacy page states this | Review |
 | NFR-10 | Maintainability | TypeScript strict, zero lint errors, no `any` without a comment | CI |
-| NFR-11 | Test coverage | 80% on `src/lib` and `src/server`; every FR has at least one test | Vitest coverage, traceability table |
+| NFR-11 | Tests | Tests protect the real flows: login, publish and unpublish, access rules, contact form, the assistant (v3). No coverage percentage target | CI |
 | NFR-12 | Recoverability | Restore from backup in under 1 hour; at most 24 hours of data lost | Restore rehearsed before launch |
 | NFR-13 | Observability | Every server error is logged with a request id; alert on error spikes | Log drain and error tracker |
 | NFR-14 | Browser support | Last 2 versions of Chrome, Safari, Firefox, Edge; iOS Safari 17+ | Playwright projects |
@@ -327,7 +327,7 @@ Sorting is always explicit and stable (`order`, then `id`), so two requests neve
 
 - **Owner only.** One account. Public sign-up is disabled in config, not just hidden.
 - **Session:** Payload's HTTP-only, `Secure`, `SameSite=Lax` cookie. No tokens in `localStorage`.
-- **Second factor:** TOTP or a passkey, added as a custom step, because Payload has none built in.
+- **Second factor:** v1 uses a long password plus the login lock. v2 adds a passkey with a TOTP backup as a custom step, because Payload has none built in; a small proof test comes first.
 - **Brute force:** 5 failed logins lock the account for 15 minutes, plus an IP rate limit.
 - **Session length:** 7 days, sliding; re-authentication required to change the password or second factor.
 - **CSRF:** state-changing routes accept requests only from the site's own origin.
@@ -411,7 +411,7 @@ The numbers are starting values to tune after launch.
 | Integration | Vitest with a test Postgres | Access rules, publish hook, API handlers, passkey and code login |
 | End to end | Playwright | Each FR flow on desktop and mobile, both themes |
 | Accessibility | axe in Playwright | Every public page |
-| Visual | Playwright screenshots | Every page and Studio screen at 1440, 768 and 375 px, both themes, compared with the mock-ups |
+| Visual | Playwright screenshots | Every public page at 1440, 768 and 375 px, both themes, compared with the mock-ups. Studio is not screenshot-tested |
 | Performance | Lighthouse CI | Budgets in section 3 |
 | AI evaluation | promptfoo | 40-question set: faithfulness, refusals, injection attempts |
 
@@ -444,7 +444,7 @@ The rule: a bug fix starts with a failing test.
 | CMS | Payload 3 inside the same app |
 | Database | Postgres (Neon) with pgvector |
 | Files and video | Cloudflare R2, Bunny Stream |
-| Hosting | Vercel Hobby at launch; move to Railway or Vercel Pro if the site turns commercial (decided 18 Dec 2026) |
+| Hosting | Open until before v1 goes live. Vercel Hobby only allows non-commercial use: fine for a job portfolio; if the site will bring freelance or consulting work, use Vercel Pro, Railway or similar (reviewed 20 Dec 2026) |
 | Budget | About ₹170–200 a month plus the domain, roughly ₹3,000–3,500 a year |
 | Cloudflare's role | Registrar, DNS, R2, Turnstile, Email Routing. No proxy, Workers or Pages |
 | WhatsApp at launch | A floating button only: it opens WhatsApp with a prefilled message (QR on desktop, app on phone). No bot and no automatic replies; the owner answers by hand. (decided 18 Dec 2026) |
@@ -460,7 +460,7 @@ The rule: a bug fix starts with a failing test.
 All nine points were accepted as recommended. Each can be changed later.
 
 1. **Structure:** feature folders, as in section 5.
-2. **Second factor for Studio:** passkey, with a TOTP app as backup.
+2. **Second factor for Studio:** passkey, with a TOTP app as backup. Moved to v2 on 20 Dec 2026; v1 uses a long password and the login lock.
 3. **API versioning:** keep `/api/v1` for our endpoints.
 4. **Rate limits and NFR targets:** start with the numbers in sections 3 and 10; tune after launch.
 5. **Preview database:** one shared preview database, inside the free tier.
@@ -490,3 +490,18 @@ The owner approved the design. The mock-ups in `design/mockups/` are the referen
 - **Studio changes show on the site.** Publish, unpublish, edits, the header status badge, contact facts and skills all come from Studio data, not from code.
 
 Older explorations (three-look canvases, reference screenshots, research notes) are not part of the build and were removed from the project folder.
+
+## 20. Direction review (20 Dec 2026)
+
+A review of the plan with the owner changed the order of work. Full detail is in [build-plan.md](build-plan.md) ("Direction").
+
+| Decision | Before | Now |
+| --- | --- | --- |
+| Releases | One launch after all phases | v1 (public site, simple Studio, contact form, real content), v2 (video, custom Studio screens), v3 (AI assistant) |
+| Content | Content sprint at the end | Content track starts now, in parallel; v1 needs 3+ real projects |
+| Studio | Custom screens to match `studio.html` | Payload admin with our theme in v1; custom screens in v2 only where they earn the work |
+| Outside services | Accounts in phase 0 | Local stand-ins (Docker Postgres, local files, Mailpit, Turnstile test keys) until a release goes live |
+| Company work | Mask customer data | Written permission from the company first |
+| AI assistant | Part of launch | v3, switched on for visitors only after 37 of 40 test questions pass |
+| Tests | 80% coverage, screenshots of every screen | Tests on real flows; screenshots of public pages only |
+| Domain | Bought last | Bought with v1 (needed to verify the contact-form email) |

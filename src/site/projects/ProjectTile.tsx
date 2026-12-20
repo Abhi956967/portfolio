@@ -1,15 +1,15 @@
 import Link from 'next/link'
 
 import { cn } from '@/lib/cn'
-import type { Project } from '@/site/data/sample-data'
+import { canPlayVideo, type Project } from '@/site/data/sample-data'
 import { linkCardClass } from '@/site/ui/Card'
 import { Cover } from '@/site/ui/Cover'
 import { NudgeArrow, PlayIcon } from '@/site/ui/icons'
 import { TechTags } from '@/site/ui/Tag'
 
-/** A card in the full project list. Projects with a video open the case study at its demo. */
+/** A card in the full project list. A project whose video can play opens the case study at its demo. */
 export function ProjectTile({ project }: { project: Project }) {
-  const { hasVideo } = project
+  const hasVideo = canPlayVideo(project)
   return (
     <Link
       href={`/projects/${project.slug}${hasVideo ? '#demo' : ''}`}

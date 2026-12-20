@@ -150,8 +150,9 @@ to reach the middle of the screen.
 ## 8. Other public pages
 
 - **Projects (`projects.html`):** proof numbers, filter by kind with counts, 6 per page with
-  pagination (no search box on this page; Ctrl K searches everything). Cards with a video say
-  "Watch video" and open the case study at its demo.
+  pagination (no search box on this page; Ctrl K searches everything). A card says "Watch video"
+  and opens the case study at its demo only once that video can play; until then it says "Read
+  case study"
 - **Case study (`case-study.html`):** crumbs, title, intro and four facts (role, months, team size,
   year); then the demo player, the problem, how it works (steps with tech tags), what broke (problem,
   how it was found, the fix), the result, and a "next project" card (the last project leads to the

@@ -58,7 +58,7 @@ export type Project = {
   kind: ProjectKind
   year: number
   tags: string
-  /** True when the project has a demo video; the card then says "Watch video". */
+  /** True when the project will have a demo video; its case study then shows the player. */
   hasVideo: boolean
   cover: Cover
   /** Only the three Home projects have these: the small live visual and the metrics line. */
@@ -181,6 +181,14 @@ export const projects: Project[] = [
 ]
 
 export const projectBySlug = new Map(projects.map((project) => [project.slug, project]))
+
+/**
+ * True only when the project's video can actually play, so a card never promises a video that is
+ * still "coming soon". Sample projects share the one demo recording until Studio holds each video.
+ */
+export function canPlayVideo(project: Project): boolean {
+  return project.hasVideo && demo.src !== null
+}
 
 export const featuredProjects = projects.filter(
   (project): project is FeaturedProject => project.visual !== undefined,

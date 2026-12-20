@@ -57,6 +57,8 @@ test.describe('Public site', () => {
     await page.goto('/projects')
     const cards = page.locator('#list li')
     await expect(cards).toHaveCount(6)
+    // No recording exists yet, so no card may promise a video.
+    await expect(page.locator('#list').getByText('Watch video')).toHaveCount(0)
     await page.getByRole('button', { name: 'Page 2' }).click()
     await expect(cards).toHaveCount(4)
     await expect(page.getByText('Showing 7–10 of 10')).toBeVisible()

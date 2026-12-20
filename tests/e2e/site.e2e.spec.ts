@@ -92,6 +92,42 @@ test.describe('Public site', () => {
     expect(response?.status()).toBe(404)
   })
 
+  test('the writing list searches, filters and pages by eight', async ({ page }) => {
+    await page.goto('/writing')
+    const rows = page.locator('#list a[href^="/writing/"]')
+    await expect(rows).toHaveCount(8)
+    await page.getByRole('button', { name: 'Page 2' }).click()
+    await expect(rows).toHaveCount(4)
+    await page.getByRole('searchbox', { name: 'Search writing' }).fill('rag')
+    await expect(rows).toHaveCount(3)
+    await page.getByRole('group', { name: 'Filter by type' }).getByRole('button', { name: 'Videos' }).click()
+    await expect(rows).toHaveCount(1)
+    await page.getByRole('searchbox', { name: 'Search writing' }).fill('zzz')
+    await expect(page.getByText('Nothing matches. Try another word or topic.')).toBeVisible()
+  })
+
+  test('an article has contents, its sections and a way to the next piece', async ({ page }) => {
+    await page.goto('/writing/testing-llm-agent-before-launch')
+    await expect(page.locator('h1')).toHaveText('How I test an LLM agent before launch')
+    const contents = page.getByRole('complementary', { name: 'On this page' }).getByRole('link')
+    await expect(contents).toHaveCount(4)
+    await expect(contents.first()).toHaveAttribute('href', '#echo')
+    const more = page.getByRole('navigation', { name: 'More writing' })
+    await expect(more.getByRole('link', { name: /Previous/ })).toHaveAttribute(
+      'href',
+      '/writing/demo-full-outbound-call',
+    )
+    await expect(more.getByRole('link', { name: /Next/ })).toHaveAttribute(
+      'href',
+      '/writing/voice-agent-real-phone-line',
+    )
+  })
+
+  test('an unknown article is a 404', async ({ page }) => {
+    const response = await page.goto('/writing/no-such-article')
+    expect(response?.status()).toBe(404)
+  })
+
   test('no page links to Studio', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('a[href^="/studio"]')).toHaveCount(0)

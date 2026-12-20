@@ -1,9 +1,9 @@
-import { notes } from '@/site/data/sample-data'
+import { featuredWriting } from '@/site/data/sample-data'
 import { SeeAll } from '@/site/ui/SeeAll'
 import { Highlight, Section } from '@/site/ui/SectionHead'
 import { NoteCard } from '@/site/writing/NoteCard'
 
-/** 08 Engineering notes: the three latest write-ups. */
+/** 08 Engineering notes: three chosen write-ups. */
 export function Notes() {
   return (
     <Section
@@ -18,7 +18,7 @@ export function Notes() {
       action={<SeeAll href="/writing">See all writing</SeeAll>}
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {notes.map((note) => (
+        {featuredWriting.map((note) => (
           <NoteCard key={note.slug} note={note} className="sm:max-lg:last:odd:col-span-full" />
         ))}
       </div>

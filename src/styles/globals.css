@@ -65,6 +65,10 @@
   --color-fail: #c2410c;
   --color-wa-bubble: #d9fdd3;
   --color-wa-ink: #10241a;
+  /* Code blocks stay dark in both themes. */
+  --color-code-bg: #101b33;
+  --color-code-ink: #e8ecf5;
+  --color-code-line: #33405f;
 
   /* font-serif (headings), font-sans (body), font-mono (code and tech tags); set in fonts.ts. */
   --font-serif: var(--font-marcellus), Georgia, serif;

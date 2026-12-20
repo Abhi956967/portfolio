@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 
+import { countBy } from '@/lib/count'
 import { pageOf } from '@/lib/paging'
 import { type ProjectKind, projectKinds, projects } from '@/site/data/sample-data'
 import { Pager } from '@/site/ui/Pager'
@@ -14,8 +15,7 @@ const PER_PAGE = 6
 type Filter = ProjectKind | 'all'
 
 /** How many projects each kind has, counted once. */
-const kindCounts = new Map<ProjectKind, number>()
-for (const { kind } of projects) kindCounts.set(kind, (kindCounts.get(kind) ?? 0) + 1)
+const kindCounts = countBy(projects, (project) => project.kind)
 
 /** The project grid with a kind filter and pages of six. */
 export function ProjectList() {

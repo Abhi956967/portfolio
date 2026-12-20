@@ -158,9 +158,11 @@ to reach the middle of the screen.
   how it was found, the fix), the result, and a "next project" card (the last project leads to the
   first). A project without a video has no demo section, and the sections are numbered from 01. The
   "Ask about this project" button arrives with the assistant in v3.
-- **Writing (`writing.html`):** latest two on top, search, type and topic filters, list by year, 8 per
-  page.
-- **Article (`article.html`):** contents, code blocks with copy, video slot, previous and next.
+- **Writing (`writing.html`):** latest two on top, search (title or topic), type and topic filters,
+  list by year (a year heading starts each year on the page), 8 per page.
+- **Article (`article.html`):** contents (sticky beside the text from 1024 px, pills above it below),
+  code blocks with copy, video slot ("coming soon" until a clip exists), previous (older) and next
+  (newer). Code blocks stay dark in both themes (`code-bg`, `code-ink`, `code-line`).
 
 ## 9. Studio look
 

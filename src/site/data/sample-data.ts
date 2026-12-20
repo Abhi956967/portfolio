@@ -379,29 +379,220 @@ export const skillGroups = [
 /** Simple drawn cover for a project or note card. */
 export type Cover = 'rings' | 'grid' | 'bars' | 'tiles' | 'dots'
 
-export const notes: { slug: string; title: string; topic: string; minutes: number; cover: Cover }[] = [
+export type WritingKind = 'Article' | 'Note' | 'Video'
+export type WritingTopic = 'Voice' | 'Evals' | 'RAG' | 'Speed' | 'Career'
+export const writingTopics: WritingTopic[] = ['Voice', 'Evals', 'RAG', 'Speed', 'Career']
+
+export type Writing = {
+  slug: string
+  title: string
+  summary: string
+  kind: WritingKind
+  topic: WritingTopic
+  /** Date published, as YYYY-MM-DD. */
+  date: string
+  minutes: number
+  cover: Cover
+  /** Shown in Home's Engineering notes. */
+  featured?: boolean
+}
+
+/** All writing, newest first. Sample titles until phase 3 reads them from Studio. */
+export const writing: Writing[] = [
   {
     slug: 'voice-agent-real-phone-line',
     title: 'What breaks when a voice agent meets a real phone line',
+    summary: 'Echo, silence and people who talk over the bot: what I fixed first.',
+    kind: 'Article',
     topic: 'Voice',
-    minutes: 5,
+    date: '2026-12-12',
+    minutes: 6,
     cover: 'rings',
+    featured: true,
   },
   {
     slug: 'testing-llm-agent-before-launch',
     title: 'How I test an LLM agent before launch',
+    summary: 'A 40-question test set, what it catches and what it misses.',
+    kind: 'Article',
     topic: 'Evals',
-    minutes: 4,
+    date: '2026-11-28',
+    minutes: 5,
     cover: 'grid',
+    featured: true,
+  },
+  {
+    slug: 'demo-full-outbound-call',
+    title: 'Demo: a full outbound call, start to finish',
+    summary: 'Two minutes, recorded on a real line, with notes.',
+    kind: 'Video',
+    topic: 'Voice',
+    date: '2026-11-10',
+    minutes: 2,
+    cover: 'rings',
   },
   {
     slug: 'cutting-reply-time',
     title: 'Cutting reply time from [X] ms to [X] ms',
+    summary: 'Four changes, in the order they helped.',
+    kind: 'Note',
     topic: 'Speed',
+    date: '2026-10-22',
+    minutes: 3,
+    cover: 'bars',
+    featured: true,
+  },
+  {
+    slug: 'chunking-documents-with-tables',
+    title: 'Chunking documents that have tables',
+    summary: 'Why tables broke my search and how I split them.',
+    kind: 'Article',
+    topic: 'RAG',
+    date: '2026-09-30',
+    minutes: 7,
+    cover: 'tiles',
+  },
+  {
+    slug: 'what-a-forward-deployed-engineer-does',
+    title: 'What a forward deployed engineer actually does',
+    summary: 'A week in the job, told by the hour.',
+    kind: 'Note',
+    topic: 'Career',
+    date: '2026-08-18',
+    minutes: 4,
+    cover: 'dots',
+  },
+  {
+    slug: 'walkthrough-document-qa',
+    title: 'Walkthrough: document Q&A with sources',
+    summary: 'How the answer finds and shows its source.',
+    kind: 'Video',
+    topic: 'RAG',
+    date: '2026-07-05',
+    minutes: 3,
+    cover: 'tiles',
+  },
+  {
+    slug: 'writing-real-test-questions',
+    title: 'Writing test questions people really ask',
+    summary: 'Where good test questions come from.',
+    kind: 'Article',
+    topic: 'Evals',
+    date: '2025-12-02',
+    minutes: 5,
+    cover: 'grid',
+  },
+  {
+    slug: 'two-languages-in-one-call',
+    title: 'Two languages in one call',
+    summary: 'Handling language switches mid-sentence.',
+    kind: 'Note',
+    topic: 'Voice',
+    date: '2025-10-14',
+    minutes: 3,
+    cover: 'rings',
+  },
+  {
+    slug: 'streaming-everything',
+    title: 'Streaming everything',
+    summary: 'Why streaming speech and text made the agent feel human.',
+    kind: 'Article',
+    topic: 'Speed',
+    date: '2025-08-09',
     minutes: 6,
     cover: 'bars',
   },
+  {
+    slug: 'first-production-incident',
+    title: 'Notes from my first production incident',
+    summary: 'What went wrong and what I changed after.',
+    kind: 'Note',
+    topic: 'Career',
+    date: '2025-06-21',
+    minutes: 4,
+    cover: 'dots',
+  },
+  {
+    slug: 'search-that-says-i-dont-know',
+    title: 'Search that says "I don\'t know"',
+    summary: 'Making the assistant refuse when the source is missing.',
+    kind: 'Article',
+    topic: 'RAG',
+    date: '2025-03-03',
+    minutes: 5,
+    cover: 'tiles',
+  },
 ]
+
+export const writingBySlug = new Map(writing.map((item) => [item.slug, item]))
+export const featuredWriting = writing.filter((item) => item.featured)
+
+/** One block of an article body. Phase 3 brings rich text from Studio instead. */
+export type ArticleBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h2'; id: string; text: string }
+  | { type: 'callout'; title: string; text: string }
+  | { type: 'code'; code: string }
+  | { type: 'video'; caption: string }
+  | { type: 'list'; items: string[] }
+
+/**
+ * One sample article body, shown for every piece of writing until phase 3 brings each one's own
+ * text from Studio. The page marks it as a sample.
+ */
+export const sampleArticle = {
+  lede: 'Echo, silence and people who talk over the bot. The four problems I hit first, and how I fixed each one. (Sample article.)',
+  tags: 'Voice · Telephony · Evals',
+  caseStudyHref: '/projects/outbound-voice-agent',
+  blocks: [
+    {
+      type: 'p',
+      text: 'The demo worked perfectly on my laptop. The first real call failed in eleven seconds. This note is about the gap between a demo and a phone line, and the order in which I closed it.',
+    },
+    { type: 'h2', id: 'echo', text: '1. The agent heard itself' },
+    {
+      type: 'p',
+      text: "On speakerphone the caller's microphone picks up the agent's own voice. The speech-to-text then sends that back as if the caller said it, and the agent answers itself.",
+    },
+    {
+      type: 'callout',
+      title: 'Fix.',
+      text: 'Turn on echo cancellation at the telephony layer, and ignore any transcript that arrives while the agent is still speaking.',
+    },
+    { type: 'h2', id: 'silence', text: '2. Silence is not the end of a sentence' },
+    {
+      type: 'p',
+      text: 'People pause to think. A fixed 500 ms silence rule cut them off mid-thought. I moved to a rule that waits longer after words like "and" or "so".',
+    },
+    {
+      type: 'code',
+      code: `def end_of_turn(text, silence_ms):
+    trailing = text.rstrip().split()[-1:] or [""]
+    if trailing[0].lower() in {"and", "so", "but", "like"}:
+        return silence_ms > 1200
+    return silence_ms > 600`,
+    },
+    { type: 'h2', id: 'barge', text: '3. Callers talk over the agent' },
+    {
+      type: 'p',
+      text: 'If the caller starts speaking, the agent must stop at once. Otherwise both talk and the call feels broken.',
+    },
+    { type: 'video', caption: 'Clip: the agent stops when the caller speaks.' },
+    { type: 'h2', id: 'numbers', text: '4. What changed' },
+    {
+      type: 'list',
+      items: [
+        'Calls dropped in the first 15 seconds: [X]% to [X]%',
+        'Average reply time: [X] ms to [X] ms',
+        'Calls passed to sales: [X] a day to [X] a day',
+      ],
+    },
+    {
+      type: 'p',
+      text: 'The lesson: test on a real phone line from day one. A laptop microphone hides most of these problems.',
+    },
+  ] satisfies ArticleBlock[] as ArticleBlock[],
+}
 
 export const about = {
   statement:

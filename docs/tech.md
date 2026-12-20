@@ -81,15 +81,16 @@ src/
 │  ├─ layout/           SiteShell (skip link, paper grain), Header (link capsule, phone menu,
 │  │                    scroll behaviour), Footer, RevealOnScroll
 │  ├─ dev/              KitPage: every shared piece in both themes
-│  ├─ home/             HomePage + one file per section: Hero, AgentScreen, Glance, Demo, Work, Flow,
-│  │                    Process, Evals, Skills, LatestWriting, About, Contact
+│  ├─ home/             HomePage + one file per section: Hero (AgentScreen, PointerLight), Marquee,
+│  │                    Glance, Demo, Work, CallFlow, Process, Evals, Skills, LatestWriting, About,
+│  │                    Contact
 │  ├─ projects/         ProjectCard, ProjectList, filters.ts, case-study/ (page and its sections)
 │  ├─ writing/          WritingRow, WritingList, ArticlePage, TableOfContents, CodeBlock, ShareButtons
 │  ├─ contact/          ContactForm, IstClock, contact-schema.ts
 │  ├─ extras/           CommandMenu, WhatsAppButton, ResumeOverlay, AskAiPanel (v3)
 │  ├─ video/            VideoPlayer (chapters; MP4 in v1, Bunny in v2)
-│  ├─ ui/               Button, Tag (skill pills, chips, badges, tech tags), Card, SectionHead,
-│  │                    Monogram, ThemeToggle, icons
+│  ├─ ui/               Button, Tag (skill pills, chips, badges, tech tags), Card, SectionHead
+│  │                    (and Section), Monogram, ThemeToggle, VoiceWave, IstClock, icons
 │  └─ data/             get-settings.ts, get-projects.ts, get-writing.ts, sample-data.ts
 ├─ studio/              Studio (Payload)
 │  ├─ payload.config.ts Main config; payload-types.ts is generated next to it

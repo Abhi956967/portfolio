@@ -4,7 +4,20 @@ test.describe('Public site', () => {
   test('home page loads with the right title', async ({ page }) => {
     await page.goto('/')
     await expect(page).toHaveTitle(/Abhishek Maurya/)
-    await expect(page.locator('h1').first()).toHaveText('Abhishek Maurya')
+    await expect(page.locator('h1')).toHaveText('I build AI agents that work in the real world.')
+  })
+
+  test('home sections are in the mock-up order', async ({ page }) => {
+    await page.goto('/')
+    const ids = await page.locator('main section[id]').evaluateAll((sections) => sections.map((s) => s.id))
+    expect(ids).toEqual(['hero', 'glance', 'work', 'flow', 'process'])
+  })
+
+  test('each project card opens its case study', async ({ page }) => {
+    await page.goto('/')
+    const cards = page.locator('#work a[href^="/projects/"]')
+    await expect(cards).toHaveCount(3)
+    await expect(cards.first()).toHaveAttribute('href', '/projects/outbound-voice-agent')
   })
 
   test('no page links to Studio', async ({ page }) => {

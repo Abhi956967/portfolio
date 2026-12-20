@@ -9,8 +9,9 @@ Read with:
 - [tech.md](tech.md): how it is built (stack, folders, data, API, security, testing).
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
-**Status (20 Dec 2026):** Phase 0 done. Phase 1 (design system in code) is in review. Next: phase 2
-(public pages). The content track runs in parallel from now.
+**Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
+part 1 (hero to How I work), Home part 2, demo player, projects, writing, extras, SEO. The content
+track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 

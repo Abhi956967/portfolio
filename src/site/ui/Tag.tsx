@@ -47,9 +47,14 @@ export function Chip({
 }
 
 /** A small rounded label in the code font, e.g. "620 ms reply". */
-export function Badge({ children }: { children: ReactNode }) {
+export function Badge({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 self-start rounded-full border border-line px-3.5 py-2 font-mono text-[12px] text-accent-2">
+    <span
+      className={cn(
+        'inline-flex items-center gap-2.5 self-start rounded-full border border-line px-3.5 py-2 font-mono text-[12px] text-accent-2',
+        className,
+      )}
+    >
       {children}
     </span>
   )

@@ -1,15 +1,22 @@
 # Portfolio: build plan
 
-Written 20 Dec 2026. This is the step-by-step plan to turn the approved mock-ups into the real site.
+Written 20 Dec 2026, re-ordered the same day after a direction review with the owner. This is the step-by-step plan to turn the approved mock-ups into the real site.
 
-**Progress:** Phase 0 done (20 Dec 2026), waiting for the owner's check. Next: phase 1.
+**Progress:** Phase 0 done (20 Dec 2026). Next: phase 1, and the content track starts now in parallel.
 
-**The rule for the whole build:** the two mock-ups are the design. Every page and Studio screen is built to match them at 1440, 768 and 375 px, in light and dark mode. If the code and the mock-up disagree, the mock-up wins unless the owner decides otherwise.
+## Direction (agreed 20 Dec 2026)
+
+1. **Real content is the product.** Recruiters judge the work, not the look. Content work (projects, permissions, demos) runs in parallel from today, not at the end.
+2. **Ship in three releases, not one big launch.** v1 goes live as soon as the public site, a simple Studio and the contact form work with real content. Video and custom Studio screens come in v2, the AI assistant in v3.
+3. **Build and check everything locally first.** Paid services are bought only when a release is ready. Each outside service sits behind an adapter with a local stand-in, so going online means changing `.env`, not code.
+4. **The public-site mock-up is the contract; the Studio mock-up is an idea.** Public pages match `index.html` and its pages. Studio is Payload's own admin with our colours and fonts; a screen is customised only when it clearly earns the work.
+5. **No company project goes public without written permission** from the company, even with customer data masked.
+6. **Stop and flag.** If a request conflicts with an agreed decision, grows the scope, adds cost or risk, or looks wrong, Claude stops before writing code, explains why and gives options.
 
 | Mock-up (reference) | Becomes (real app) |
 | --- | --- |
-| `http://localhost:4173/index.html` and the pages it links to | The public site at `abhishekmaurya.dev` (in development: `http://localhost:3000`) |
-| `http://localhost:4173/studio.html` | Studio at `abhishekmaurya.dev/studio` (in development: `http://localhost:3000/studio`) |
+| `http://localhost:4173/index.html` and the pages it links to | The public site at `abhishekmaurya.dev` (in development: `http://localhost:3000`). Built to match at 1440, 768 and 375 px, light and dark |
+| `http://localhost:4173/studio.html` | Studio at `/studio`: Payload admin with our theme. The mock-up shows the flows to support, not pixels to copy |
 
 Read with:
 - [system-design.md](system-design.md): stack, architecture, data model, API, security. How it is built.
@@ -49,7 +56,7 @@ To open the reference while building: `python -m http.server 4173` inside `desig
 | `#talk` (Contact: statement, reply time, IST clock, open to, resume link; WhatsApp, email form, LinkedIn, GitHub) | `/#talk` | `features/contact/ContactSection.tsx`, `ContactForm.tsx`, `IstClock.tsx` | `site-settings`: reply time, open to, links |
 | Footer (© line, back to top) | every page | `components/layout/Footer.tsx` | none |
 | Ctrl K quick menu, phone menu sheet | every page | `features/command-palette/`, `components/layout/MobileMenu.tsx` | built at build time from published content |
-| Ask AI buttons and slide-in chat with source chips | every page | `features/agent/AgentPanel.tsx` | answers from `/api/v1/chat` |
+| Ask AI buttons and slide-in chat with source chips (v3; hidden until then) | every page | `features/agent/AgentPanel.tsx` | answers from `/api/v1/chat` |
 | WhatsApp floating button and panel | every page | `features/whatsapp/WhatsAppButton.tsx` | `site-settings.whatsapp` number and message |
 | Resume preview overlay and PDF | `/resume` + overlay | `features/resume/` | `site-settings.resume` (PDF in R2) |
 | `projects.html` (filters with counts, search, pagination) | `/projects` | `features/projects/ProjectList.tsx`, `filters.ts` | `projects` |
@@ -59,36 +66,39 @@ To open the reference while building: `python -m http.server 4173` inside `desig
 | `styles.css` | all | `styles/tokens.css` (colours, fonts, spacing), `styles/globals.css`, component CSS modules | none |
 | `app.js` | all | split into the client components above; no global script | none |
 
+
+The table below lists every Studio screen from the mock-up and the release it belongs to. v1 uses Payload's built-in screens (styled); custom views come in v2 only where they earn the work.
+
 ### Studio
 
-| Mock-up screen (`studio.html#/…`) | Studio route | How it is built |
+| Mock-up screen (`studio.html#/…`) | Release | How it is built |
 | --- | --- | --- |
-| Sign in (passkey, 6-digit code, lock after 5 tries) | `/studio/login` | Custom Payload login view; passkey via WebAuthn (SimpleWebAuthn), TOTP backup (otplib) |
-| Shell: sidebar, top bar, Ctrl K, + New, light/dark | all | Payload admin with custom `Nav`, header actions and theme from the mock-up tokens |
-| `#/dashboard` | `/studio` | Custom dashboard view: numbers, quick actions, recently edited, drafts and scheduled, unread messages, site status, activity |
-| `#/projects`, `#/writing` (search, status tabs, bulk actions, row menu) | `/studio/collections/projects`, `…/writing` | Payload list view, styled; custom row actions (Duplicate, Feature on Home, View on site) |
-| Editor (title, slug lock, rich text, side panel, autosave, Publish / Update site, preview) | `/studio/collections/<c>/<id>` | Payload edit view: Lexical rich text with our blocks, drafts + autosave, scheduled publish, live preview, SEO fields |
-| `#/videos` and video drawer | `/studio/videos` | Custom view: direct upload to Bunny with a signed URL, progress, chapters, .vtt captions, poster, embed code, "used in" check |
-| `#/messages` (inbox, filters, thread, templates, lead, archive) | `/studio/messages` | Custom view over `leads` + `messages`; replies by email (Resend). WhatsApp chats stay in the WhatsApp app at launch |
-| `#/assistant` (try a question, run 40 tests, limit, model, knowledge) | `/studio/assistant` | Custom view over `agent-settings`, eval runs and `chunks` status |
-| `#/settings` (profile, availability, links, resume, skills, Home picks, backup) | `/studio/globals/site-settings` | Payload global edit view with grouped tabs and a save bar |
-| `#/security` (passkeys, backup codes, sign-in history, sign out everywhere) | `/studio/security` | Custom view over `users`, `passkeys`, `sign-ins` |
-
-Undo after delete: Payload trash (soft delete) with a 6-second "Undo" toast; items are emptied from trash after 30 days.
+| Sign in | v1 | Payload's login with our theme: email + long password, lock after 5 wrong tries. Passkey and 6-digit code: v2, after a small test proves they fit Payload's auth |
+| Shell: sidebar, top bar, light/dark | v1 | Payload admin with our colours, fonts and logo (CSS variables + custom logo/icon components) |
+| `#/projects`, `#/writing` lists | v1 | Payload list views: search, filters, bulk publish and delete are built in |
+| Editor (title, slug, rich text, side panel, autosave, publish, preview, schedule) | v1 | Payload edit view: Lexical rich text, drafts + autosave, scheduled publish, live preview, SEO fields in the sidebar |
+| `#/settings` (profile, availability, links, resume, skills, Home picks) | v1 | Payload global `site-settings` with tabs |
+| Images and resume PDF | v1 | Payload uploads; local folder in development, R2 when online |
+| `#/messages` inbox | v1 basic, v2 custom | v1: Payload list of `leads` + `messages`, reply by email from your mail app. v2: the two-pane inbox with templates |
+| `#/dashboard` | v2 | Custom dashboard: drafts, recent edits, unread messages. Visitor numbers only after an analytics tool is chosen |
+| `#/videos` and drawer | v2 | Custom upload view (Bunny when online), chapters, captions, poster |
+| Undo after delete | v2 | Payload trash, if the small test confirms it works as needed |
+| `#/security` | v2 | Passkeys, backup codes, sign-in history |
+| `#/assistant` | v3 | Try a question, test set, monthly limit, knowledge status |
+| Ctrl K search inside Studio | Later | Nice to have |
 
 ## 3. Phases
 
-Each phase ends with a gate. The next phase starts only when the gate passes and the owner has looked at it.
+Each phase ends with a gate the owner checks before the next one starts. Everything up to the "go live" phase of a release runs on `localhost`.
 
 ### Phase 0: Project setup
 
 1. Create the Next.js 16 + Payload 3 app in `portfolio/` with pnpm, TypeScript strict, ESLint and Prettier.
-2. Create accounts the owner controls: GitHub repo, Neon (Postgres), Vercel. Later phases add Cloudflare R2, Bunny, Resend, Upstash, Sentry.
+2. Create the GitHub repo. Online accounts (database, hosting, email, storage) wait until a release is ready to go live.
 3. `src/config/env.ts` with validation, `.env.example`, folder structure from system-design.md section 5.
-4. CI: typecheck, lint, unit tests, build on every pull request. Preview deploy per branch.
-5. Copy the fonts (Marcellus, DM Sans, JetBrains Mono) into `public/fonts`, self-hosted.
+4. CI: typecheck, lint, unit tests, build on every pull request.
 
-**Gate:** `pnpm dev` shows an empty page and `/studio` login on `localhost:3000`; CI is green; a preview URL works.
+**Gate:** `pnpm dev` shows an empty page and `/studio` login on `localhost:3000`; CI is green.
 
 **Phase 0 result (20 Dec 2026):**
 
@@ -104,7 +114,7 @@ Each phase ends with a gate. The next phase starts only when the gate passes and
 | Public repo [Abhi956967/portfolio](https://github.com/Abhi956967/portfolio), commits use the GitHub noreply email | Done |
 | Owner account in Studio | Owner creates it at `localhost:3000/studio` |
 | GitHub security (section below) | Done |
-| Vercel preview URL | Next: owner signs up for Vercel with the GitHub account |
+| Hosting and preview URL | Moved to phase 6 (local first) |
 | Fonts copied to `public/fonts` | Moved to phase 1, with the design tokens |
 
 **GitHub setup (20 Dec 2026):**
@@ -120,104 +130,134 @@ Each phase ends with a gate. The next phase starts only when the gate passes and
 | Other | Wiki and projects off, branches deleted after merge, `CODEOWNERS`, pull request template |
 | Git on this laptop | The repo pushes as `Abhi956967` through a repo-only credential helper; the other GitHub accounts on the laptop are untouched |
 
+### Content track (starts now, runs beside phases 1–5)
+
+This is owner work with Claude helping. It decides how good the site is.
+
+1. Pick the 3–5 best projects. For each: the problem, what you built, your role, the result with a real number.
+2. For each company project: get written permission (email is enough) for what you may show. No permission = describe it without names, or leave it out.
+3. Record one short demo per project (screen recording, 1–3 minutes). Mask any customer data.
+4. Write the About text, the skills list as it really is, and update the resume PDF.
+5. Pick 2–3 writing pieces to publish first.
+
+**Gate (before v1 goes live):** at least 3 real projects with numbers, permissions in hand, the resume, and the About text.
+
+## Release v1: the site goes live
+
 ### Phase 1: Design system in code
 
-1. Move every colour, font size, spacing step, radius and shadow from `styles.css` into `styles/tokens.css` for both themes (Ivory Gold, Midnight Sapphire).
-2. Theme switch with no flash on load (script in `<head>`), saved in localStorage, same key for site and Studio.
-3. Build the shared pieces: Header (glass, gold line, shrink and hide on scroll, sliding nav indicator, status badge), Footer, buttons, pills, chips, cards, skip link, focus ring, phone menu.
-4. Motion helpers: reveal on scroll, reduced-motion support.
+1. Move every colour, font size, spacing step, radius and shadow from `styles.css` into `styles/tokens.css` for both themes. Self-host the fonts in `public/fonts`.
+2. Theme switch with no flash on load, saved in localStorage.
+3. Shared pieces: header (glass, gold line, shrink and hide on scroll, sliding nav indicator, status badge), footer, buttons, pills, chips, cards, skip link, focus ring, phone menu.
+4. Reveal-on-scroll with reduced-motion support.
 
 **Gate:** a `/dev/kit` page shows every piece in both themes and matches the mock-up side by side.
 
-### Phase 2: Public pages with sample data
+### Phase 2: Public pages
 
-1. Build Home section by section in the order of the mock-up, using typed sample data in `tests/fixtures/` (the same sample text as the mock-up).
-2. Build `/projects`, `/projects/[slug]`, `/writing`, `/writing/[slug]`, `/resume`, `/privacy`, `not-found`.
-3. Ctrl K menu, WhatsApp button, Ask AI panel (canned answers for now), contact form (no sending yet).
+1. Home, section by section in the mock-up's order, then `/projects`, `/projects/[slug]`, `/writing`, `/writing/[slug]`, `/resume`, `/privacy`, `not-found`.
+2. Ctrl K menu, WhatsApp button, phone menu. The Ask AI buttons are hidden until v3.
+3. Demo video player with chapters (Home demo section and case studies). In v1 it plays a short MP4 uploaded in Studio as a normal file (local folder, R2 when online). Bunny streaming comes in v2.
 4. SEO basics: titles, descriptions, canonical, share images, sitemap, robots.
 
-**Gate:** each page matches its mock-up at 1440, 768 and 375 px in both themes (Playwright screenshots); Lighthouse mobile 90+; no horizontal scroll; keyboard works everywhere.
+Pages use typed sample data first, then switch to Payload in phase 3.
 
-### Phase 3: Content model and publishing
+**Gate:** each page matches its mock-up at 1440, 768 and 375 px in both themes; Lighthouse mobile 90+; no horizontal scroll; keyboard works everywhere.
 
-1. Payload collections and globals from system-design.md section 6, with access rules (public reads published only).
-2. Drafts, versions, autosave, scheduled publish, trash.
-3. Seed script that loads the mock-up's sample projects, writing, videos, settings and skills.
-4. Public pages read from Payload at build time; publish, unpublish and delete refresh the right pages by tag.
+### Phase 3: Content model, publishing and Studio v1
 
-**Gate:** edit a project in the default Payload admin → Publish → the change shows on `/projects` and Home within seconds; unpublish hides it; drafts never show publicly.
+1. Collections and globals for v1: `users`, `projects`, `writing`, `media`, `leads`, `messages`, `site-settings`, `home`, `about`. Access rules: the public reads published items only.
+2. Drafts, versions, autosave, scheduled publish, live preview.
+3. Studio theme: our colours, fonts and logo on Payload's admin; `noindex`; login locks after 5 wrong tries.
+4. Public pages read from Payload at build time; publish, unpublish and delete refresh the right pages.
+5. Seed script with the mock-up's sample content, replaced by real content as the content track delivers it.
 
-### Phase 4: Studio to match the mock-up
+**Gate:** in Studio, create a project → Publish → it shows on `/projects` and Home; unpublish hides it; drafts never show publicly; settings changes (badge, skills, contact facts) show on the site.
 
-1. Studio theme and shell (sidebar, top bar, + New, Ctrl K, light/dark).
-2. Owner login: passkey first, 6-digit code as backup, lock after 5 wrong tries, 7-day session, sign-in history.
-3. Dashboard, list views with bulk actions and row menu, editor side panel, preview, Undo toast.
-4. Settings global with the save bar; Home picks; skills editor; resume upload.
-5. Security page.
+### Phase 4: Contact form
 
-**Gate:** every Studio flow tested in the mock-up (create, autosave, publish, edit then "Update site", delete then Undo, search, settings save showing on Home) works for real; screens match `studio.html` at 1440, 768 and 375 px.
+1. Contact form: validation, spam check (Turnstile test keys locally), rate limit, store the lead and message.
+2. Emails to owner and visitor through an email adapter: Mailpit (local inbox in Docker) in development, Resend when online.
+3. Messages appear in Studio as a list.
 
-### Phase 5: Media and video
+**Gate:** a message sent from the site shows in Studio and in Mailpit; spam is blocked by the rate limit.
 
-1. Images: direct upload to R2 with signed URLs; sizes generated; alt text required.
-2. Videos: direct upload to Bunny, progress, processing status, chapters, .vtt captions, poster, embed block for the editor; warn before deleting a video in use.
-3. The site video player plays Bunny streams with chapters and captions.
+### Phase 5: v1 hardening (still local)
 
-**Gate:** upload a real 200 MB screen recording from Studio, add chapters, embed it in a project, and play it on the site on a phone.
+1. Security headers, rate limits on public routes, dependency audit, OWASP checklist for v1.
+2. `pnpm build && pnpm start` locally behaves like production; error pages; backup and restore script tested against the local database.
+3. Accessibility pass and final Lighthouse.
 
-### Phase 6: Contact and messages
+**Gate:** v1 checklist ticked locally.
 
-1. Contact form: Zod validation, Turnstile, rate limit, store lead and message, emails to owner and visitor (Resend), idempotency key.
-2. Studio Messages inbox: filters, thread, reply by email, templates, lead, archive, delete with Undo.
-3. WhatsApp at launch: the floating button only (prefilled message, QR on desktop). Clicks are counted, no API.
+### Phase 6: v1 goes live
 
-**Gate:** a test message from the site arrives in the inbox and by email; a reply from Studio reaches the sender; spam is blocked by the rate limit.
+1. Decide hosting first (see open questions): Vercel Hobby is for non-commercial use; if the site will bring freelance or consulting work, use a plan that allows it.
+2. Free accounts first: Neon (database) and the host; a preview deploy, checked end to end.
+3. Buy `abhishekmaurya.dev`; DNS; verify the domain for email (Resend free tier); Turnstile live keys; R2 for images and v1 demo MP4s (keep each under about 50 MB). Rate limits keep using Postgres.
+4. Real content in, final check on a phone, go live.
 
-### Phase 7: AI assistant
+**Gate:** the site is live on the domain with real content; contact form email arrives; Studio works online.
 
-1. On publish: split content into chunks, embed, store in `chunks` (pgvector). On unpublish: remove.
-2. `POST /api/v1/chat`: retrieve, answer only from sources with citations, refuse when no source, streaming, rate limit, daily budget.
-3. Site: Ask AI panel with source chips. Studio: assistant page (try a question, run the 40-question test set, monthly limit, model, knowledge status, "Update now").
-4. promptfoo evals in CI when the agent code changes.
+## Release v2: video and a better Studio
 
-**Gate:** at least 37 of 40 test questions pass; off-topic and injection questions are refused; spend stops at the monthly limit.
+### Phase 7: Video
 
-### Phase 8: Hardening and launch
+Move demo videos from simple uploads to Bunny Stream (adaptive streaming, processing status), direct upload with a signed URL, captions, poster, embed block, "used in" check before delete.
 
-1. Security headers and CSP, secret scanning, dependency audit, OWASP checklist.
-2. Rate limits everywhere (system-design.md section 10), nightly backup to R2 with a rehearsed restore.
-3. Error tracking, uptime check, cookie-free analytics, alerts.
-4. Accessibility pass (axe + manual), final Lighthouse.
-5. Domain `abhishekmaurya.dev` on Cloudflare DNS → Vercel; `/studio` set to `noindex`.
+**Gate:** a real demo video uploaded to Bunny from Studio plays smoothly on the site on a phone.
 
-**Gate:** launch checklist all ticked; restore from backup works in under 1 hour.
+### Phase 8: Studio custom screens
 
-### Phase 9: Content sprint
+Only the screens that earn the work, each confirmed with the owner first: dashboard, two-pane inbox, passkey login with a 6-digit backup code (after a small proof test), undo via trash (after a small proof test), security page.
 
-Replace all sample text, `[X]` numbers and placeholder projects with real work through Studio. No code changes needed. Masked customer data only.
+**Gate:** each chosen screen works for real and the owner uses it.
+
+## Release v3: AI assistant
+
+### Phase 9: AI assistant
+
+1. On publish: chunk, embed, store in pgvector; remove on unpublish.
+2. `POST /api/v1/chat`: answers only from published content with sources, refuses when it has none, rate limit, daily budget, hard monthly cap at the provider.
+3. Site: Ask AI panel with source chips. Studio: test page, monthly limit, knowledge status.
+4. A 40-question test set, run before every change to the assistant.
+
+**Gate:** at least 37 of 40 test questions pass; off-topic and trick questions are refused; spend stops at the cap. Only then is it switched on for visitors.
 
 ## 4. How each step is done
 
-1. One branch per step (`feat/home-hero`), small pull requests.
-2. Open the mock-up and the real page side by side at 1440, 768 and 375 px, light and dark, before opening the pull request.
-3. Tests with the code: unit for logic, Playwright for every user flow, screenshot test per page.
-4. CI must be green. The owner reviews the preview link, then it merges.
-5. Every decision that changes the mock-up is written in `design-and-mockup.md`; every technical decision gets a short ADR in `docs/adr/`.
+1. One branch per step, small pull requests; `main` is protected and needs green CI.
+2. Public pages: open the mock-up and the real page side by side at 1440, 768 and 375 px, light and dark, before the pull request.
+3. Tests where they protect real flows: login, publish and unpublish, access rules, contact form, and later the assistant. Unit tests for logic. Screenshot tests for the public pages only. No coverage percentage target.
+4. The owner checks the preview, then it merges.
+5. Design changes go in `design-and-mockup.md`; technical decisions get a short ADR in `docs/adr/`.
 
-## 5. What the owner needs to do
+## 5. Local stand-ins for outside services
+
+| Online service | Local stand-in | When it goes online |
+| --- | --- | --- |
+| Neon (Postgres) | Docker Postgres + pgvector, port 5434 | Phase 6 |
+| Cloudflare R2 (images, files) | Local `media/` folder through Payload's storage | Phase 6 |
+| Resend (email) | Mailpit in Docker (a local inbox) | Phase 6 |
+| Cloudflare Turnstile | Cloudflare's public test keys | Phase 6 |
+| Hosting (Vercel or other) | `pnpm build && pnpm start` | Phase 6 |
+| Bunny Stream (video) | v1: MP4 uploads (local folder, then R2) in the site's own player | Phase 7 |
+| Upstash Redis (rate limits) | A rate limiter backed by Postgres (works locally and online with no extra service) | Stays on Postgres in v1; Upstash only if traffic needs it |
+| LLM API | A real key with a small hard cap, only in phase 9 | Phase 9 |
+
+## 6. What the owner needs to do
 
 | When | What |
 | --- | --- |
-| Before phase 0 | Create or confirm the GitHub account and say if the repo is public or private |
-| Phase 0 | Sign up for Neon and Vercel with your own email; I guide each step |
-| Phase 4 | Register your passkey (fingerprint or face) on your laptop and phone |
-| Phase 5 | Sign up for Cloudflare R2 and Bunny Stream; set spend limits |
-| Phase 6 | Sign up for Resend; verify the domain email |
-| Phase 7 | Add an LLM API key with a monthly cap |
-| Phase 8 | Buy `abhishekmaurya.dev` on Cloudflare |
-| Phase 9 | Real project text, numbers, demo videos, resume PDF |
+| Now | Create your Studio account at `localhost:3000/studio` |
+| Now (content track) | Pick projects, ask for written permission on company work, record demos, update the resume |
+| Before phase 6 | Decide whether the site is only for jobs or also for freelance work (decides hosting) |
+| Phase 6 | Sign up for Neon and the host with your GitHub account; buy the domain; verify email |
+| Phase 7 | Sign up for Bunny Stream; set a spend limit |
+| Phase 9 | Add an LLM API key with a monthly cap |
 
-## 6. Open questions before phase 0
+## 7. Open questions
 
-- Is the GitHub repo public (good for recruiters to see the code) or private? system-design.md assumes public with a secret scanner.
-- Node version: Node 24 LTS (installed on the laptop; decided 20 Dec 2026).
+- **Hosting:** only a job portfolio (Vercel Hobby is fine) or also freelance and consulting (needs a plan that allows commercial use)? Needed before phase 6.
+- **Analytics:** which cookie-free tool, if any, feeds the visitor numbers? Needed before the v2 dashboard; v1 can launch without it.
+- **Company projects:** which ones can be shown, and how much, once permissions come back.

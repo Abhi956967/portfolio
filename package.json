@@ -19,7 +19,9 @@
     "db:down": "docker compose stop db",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:unit": "vitest run tests/unit"
+    "test:unit": "vitest run tests/unit",
+    "check:quick": "pnpm typecheck && pnpm lint && pnpm test:unit",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:int && pnpm build"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",

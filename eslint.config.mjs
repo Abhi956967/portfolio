@@ -18,7 +18,7 @@ const config = [
       '.next/',
       'design/',
       'docs/',
-      'src/types/payload-types.ts',
+      'src/studio/payload-types.ts',
       'src/app/(payload)/',
       'playwright-report/',
       'test-results/',

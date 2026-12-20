@@ -1,5 +1,5 @@
 import type React from 'react'
-import './styles.css'
+import '@/styles/globals.css'
 
 export const metadata = {
   title: 'Abhishek Maurya · AI/ML · Forward Deployed Engineer',

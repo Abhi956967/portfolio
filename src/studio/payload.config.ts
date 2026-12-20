@@ -5,9 +5,9 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
-import { Media } from './cms/collections/Media'
-import { Users } from './cms/collections/Users'
-import { env } from './config/env'
+import { Media } from './collections/Media'
+import { Users } from './collections/Users'
+import { env } from '../lib/env'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,7 +36,7 @@ export default buildConfig({
     disable: true,
   },
   typescript: {
-    outputFile: path.resolve(dirname, 'types/payload-types.ts'),
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
     pool: {

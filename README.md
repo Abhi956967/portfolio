@@ -18,17 +18,17 @@ The first visit to `/studio` asks you to create the owner account.
 ## Checks
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm format:check
-pnpm test:int               # unit + integration (needs the database)
+pnpm check:quick            # while working: types, lint, unit tests
+pnpm check                  # before every commit: adds format, integration tests (needs the database), build
 pnpm test:e2e               # Playwright (starts the dev server)
-pnpm build
 ```
 
 ## Where things are
 
-- `design/mockups/` – the approved mock-ups. Every page is built to match them.
-- `docs/build-plan.md` – the order of work, phase by phase.
-- `docs/system-design.md` – stack, data model, API, security.
-- `docs/design-and-mockup.md` – design decisions.
+- `CLAUDE.md` – the working rules for every change.
+- `docs/PROJECT.md` – what we build and why, the release plan, status and decision log.
+- `docs/design.md` – the final design.
+- `docs/tech.md` – stack, folder map, data, API, security, testing.
+- `design/mockups/` – the approved mock-ups. Every public page is built to match them.
+- `src/app` routes · `src/site` public site · `src/studio` Studio (Payload) · `src/server` outside
+  services · `src/lib` helpers · `src/styles` design tokens.

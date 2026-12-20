@@ -7,6 +7,12 @@ import { DM_Sans, JetBrains_Mono, Marcellus } from 'next/font/google'
  */
 const serif = Marcellus({ weight: '400', subsets: ['latin'], variable: '--font-marcellus' })
 const sans = DM_Sans({ weight: ['400', '500', '600'], subsets: ['latin'], variable: '--font-dm-sans' })
-const mono = JetBrains_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-jetbrains' })
+// Mono is only for small tags, so it is not preloaded: the first screen does not wait for it.
+const mono = JetBrains_Mono({
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  preload: false,
+})
 
 export const fontVariables = [serif, sans, mono].map((font) => font.variable).join(' ')

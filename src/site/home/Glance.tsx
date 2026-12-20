@@ -51,7 +51,7 @@ export function Glance() {
             {glance.nowBuilding}
           </strong>
           <div aria-hidden="true" className="my-1.5 h-1 overflow-hidden rounded-sm bg-line">
-            <i className="block h-full w-[62%] animate-progress rounded-sm bg-accent" />
+            <i className="block h-full w-[78%] origin-left animate-progress rounded-sm bg-accent" />
           </div>
           <span className="text-note text-muted">at {glance.company}</span>
         </Tile>

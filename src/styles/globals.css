@@ -190,12 +190,13 @@
       opacity: 0;
     }
   }
+  /* Grows from 38% to 78% of the track. Scaling (not width) runs on the GPU, so the page stays idle. */
   @keyframes progress {
     from {
-      width: 38%;
+      transform: scaleX(0.4872);
     }
     to {
-      width: 78%;
+      transform: scaleX(1);
     }
   }
   @keyframes wire {
@@ -398,6 +399,12 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 8px;
+  }
+  /* Motion in a section that is off screen waits (src/site/layout/PauseOffscreenMotion.tsx). */
+  [data-offscreen] *,
+  [data-offscreen] *::before,
+  [data-offscreen] *::after {
+    animation-play-state: paused !important;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

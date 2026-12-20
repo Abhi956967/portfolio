@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { writing, writingBySlug } from '@/site/data/sample-data'
+import { pageMetadata } from '@/site/seo'
 import { ArticlePage } from '@/site/writing/ArticlePage'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -14,7 +15,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const item = writingBySlug.get((await params).slug)
-  return item ? { title: `${item.title} · Abhishek Maurya`, description: item.summary } : {}
+  return item
+    ? pageMetadata({
+        title: item.title,
+        description: item.summary,
+        path: `/writing/${item.slug}`,
+        image: `/writing/${item.slug}/og.png`,
+      })
+    : {}
 }
 
 export default async function Page({ params }: Props) {

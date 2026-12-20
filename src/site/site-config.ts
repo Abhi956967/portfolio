@@ -8,6 +8,8 @@ export const site = {
   name: 'Abhishek Maurya',
   role: 'AI/ML · Forward Deployed Engineer',
   summary: 'AI/ML Engineer and Forward Deployed Engineer, based in India.',
+  /** The site's search and share description (Home and pages without their own). */
+  description: 'Voice agents, RAG, automation and evals, built and run in production.',
   domain: 'abhishekmaurya.dev',
   status: 'Open to work',
   resumeHref: '/resume',

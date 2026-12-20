@@ -76,7 +76,8 @@ export function VideoPlayer({ src, poster, duration: plannedDuration, chapters, 
             type="button"
             onClick={toggle}
             disabled={!ready}
-            aria-label={`Play ${label}`}
+            // The name starts with the word on the ring ("Play" or "Soon"), as WCAG 2.5.3 asks.
+            aria-label={`${ready ? 'Play' : 'Soon:'} ${label}`}
             className="group/play absolute top-1/2 left-1/2 -mt-[54px] -ml-[54px] size-[108px] cursor-pointer disabled:cursor-default"
           >
             <PlayRing label={ready ? 'Play' : 'Soon'} />

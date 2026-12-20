@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/lib/cn'
 import { whatsApp, whatsAppLink } from '@/site/site-config'
@@ -18,6 +18,8 @@ const HOLD_MS = 1800 // a full tip stays this long
 export function WhatsAppButton({ open, onToggle }: { open: boolean; onToggle: () => void }) {
   const [hovered, setHovered] = useState(false)
   const lifted = useFooterEndInView()
+  const fab = useRef<HTMLButtonElement>(null)
+  useFocusBackOnClose(open, fab)
   const tip = useTypedTips(hovered && !open)
   const link = whatsAppLink()
 
@@ -46,6 +48,7 @@ export function WhatsAppButton({ open, onToggle }: { open: boolean; onToggle: ()
         <span className="ml-0.5 inline-block h-[1em] w-px animate-blink bg-accent-2 align-[-2px]" />
       </div>
       <button
+        ref={fab}
         type="button"
         onClick={onClick}
         onPointerEnter={() => setHovered(true)}
@@ -64,7 +67,10 @@ export function WhatsAppButton({ open, onToggle }: { open: boolean; onToggle: ()
   )
 }
 
+/** The panel sits before the button in the page, so focus moves into it on open (keyboard users reach it). */
 function Panel({ link, onClose }: { link: string | null; onClose: () => void }) {
+  const close = useRef<HTMLButtonElement>(null)
+  useEffect(() => close.current?.focus(), [])
   return (
     <div
       id="wa-panel"
@@ -81,6 +87,7 @@ function Panel({ link, onClose }: { link: string | null; onClose: () => void }) 
           <span className="text-[12px] text-muted">Message me directly</span>
         </span>
         <button
+          ref={close}
           type="button"
           onClick={onClose}
           aria-label="Close"
@@ -169,6 +176,15 @@ function useTypedTips(active: boolean): string {
     }
   }, [active])
   return active ? text : ''
+}
+
+/** When the panel closes and focus was inside it (now lost to the page), focus goes back to the button. */
+function useFocusBackOnClose(open: boolean, button: RefObject<HTMLButtonElement | null>) {
+  const wasOpen = useRef(open)
+  useEffect(() => {
+    if (wasOpen.current && !open && document.activeElement === document.body) button.current?.focus()
+    wasOpen.current = open
+  }, [open, button])
 }
 
 /** True while the footer's last line is on screen. */

@@ -122,7 +122,17 @@ at full width. No sideways scroll at any size; a code block may scroll inside it
 - **Ask AI (v3):** one slide-in chat window (full screen on phone) with suggested questions and source
   chips under every answer. Opened by the hero "✦ Ask my AI" button, "Ask about this project" on case
   studies and the quick menu. Hidden on the live site until v3.
-- **Keyboard:** "Skip to content" link, gold focus ring for keyboard users only.
+- **Keyboard:** "Skip to content" link, gold focus ring for keyboard users only. Overlays take focus
+  when they open and give it back when they close.
+- **Motion:** endless animations (voice bars, rings, shine, call flow steps) pause while their section
+  is off screen, and stop for visitors who ask for reduced motion.
+- **Share image (1200 × 630):** Ivory paper, a 10 px gold top line, the role or a page label in gold
+  caps, the name or page title in Marcellus, the tagline or page summary in muted text, and a footer
+  row with the monogram, name and domain. Case studies and writing get the same card with their own
+  label, title and summary. Its colours are copies of the Ivory theme in `src/site/share/share-image.tsx`
+  (the image tool cannot read CSS variables): change them together with `globals.css`.
+- **Icons:** the AM monogram, gold ring and letters on navy, as the 32 px favicon and the 180 px Apple
+  touch icon.
 
 ## 7. Home (`index.html`)
 

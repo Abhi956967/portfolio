@@ -9,8 +9,8 @@ Read with:
 - [tech.md](tech.md): how it is built (stack, folders, data, API, security, testing).
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
-**Status (20 Dec 2026):** Phase 0 done. Next: phase 1 (design system in code). The content track runs
-in parallel from now.
+**Status (20 Dec 2026):** Phase 0 done. Phase 1 (design system in code) is in review. Next: phase 2
+(public pages). The content track runs in parallel from now.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -194,6 +194,7 @@ Newest first. Full history of each decision is in git.
 
 | Date        | Decision                                                                                                      | Why                                                                  |
 | ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | Design system in code: tokens in `globals.css`, fonts self-hosted with `next/font`, `/dev/kit` only in development | One source for every value; no calls to Google; the kit is a working page, not part of the site |
 | 20 Dec 2026 | Code rule: clean, readable, optimised, no repeated logic; performance and data-structure plan in tech.md | The owner reads and edits the code himself |
 | 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |
 | 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |

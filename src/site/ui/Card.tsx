@@ -1,0 +1,29 @@
+import type { ComponentProps } from 'react'
+
+import { cn } from '@/lib/cn'
+
+type CardProps = ComponentProps<'div'> & {
+  /** tile: rounded card (projects, notes, at a glance). panel: square with a gold top line (about, contact). */
+  kind?: 'tile' | 'panel'
+  /** Lift and turn the border gold on hover; use it when the whole card is a link. */
+  lift?: boolean
+}
+
+const kinds = {
+  tile: 'overflow-hidden rounded-card bg-surface',
+  panel: 'gold-edge flex flex-col gap-3 bg-panel p-[18px] sm:p-[22px]',
+}
+
+export function Card({ kind = 'tile', lift = false, className, ...props }: CardProps) {
+  return (
+    <div
+      className={cn(
+        'relative border border-line shadow-card',
+        kinds[kind],
+        lift && 'transition duration-600 ease-calm hover:-translate-y-1.5 hover:border-accent',
+        className,
+      )}
+      {...props}
+    />
+  )
+}

@@ -10,9 +10,8 @@ Read with:
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
 **Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
-part 1 (hero to How I work, done), Home part 2 (Tested to Contact), demo player, projects, writing,
-extras, SEO. The content
-track runs in parallel.
+part 1 and part 2 (done), demo player, projects, writing, extras, SEO. The content track runs in
+parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -201,6 +200,7 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Latest stack: TypeScript 6, React 19.3, Vitest 5 on Vite 8, Tailwind CSS v4 for the public site, config files in TypeScript | Match the owner's other projects and avoid an upgrade or restyle later. TypeScript 7 and Next.js 16.5 wait (see tech.md) |
 | 20 Dec 2026 | Schema changes ship as migration files from now on; tests use a separate `portfolio_test` database; the site reads Studio data only through the Payload config and generated types | Avoid a risky first migration at go-live and keep test runs away from real local content |
 | 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |
+| 20 Dec 2026 | Until a recording exists, the demo player shows a "coming soon" frame (no fake animation); audio strip hidden | No throwaway work; visitors are not shown an animation as if it were a video |
 | 20 Dec 2026 | v1 demo player plays MP4 uploads; Bunny in v2                                                                 | v1 needs a working demo without a paid video service                 |
 | 20 Dec 2026 | Rate limits stored in Postgres in v1; Upstash only if traffic needs it                                        | No extra service, works locally and online                           |
 | 20 Dec 2026 | Three releases (v1 site, v2 video and Studio screens, v3 assistant); content track starts now                 | Ship real work sooner; the assistant needs content to answer from    |

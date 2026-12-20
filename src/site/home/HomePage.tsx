@@ -1,6 +1,7 @@
 import { About } from './About'
 import { CallFlow } from './CallFlow'
 import { Contact } from './Contact'
+import { Demo } from './Demo'
 import { Evals } from './Evals'
 import { Glance } from './Glance'
 import { Hero } from './Hero'
@@ -10,13 +11,14 @@ import { Process } from './Process'
 import { Skills } from './Skills'
 import { Work } from './Work'
 
-/** Home, in the mock-up's order. Section 02 (featured demo) arrives in the demo player PR. */
+/** Home, in the mock-up's order. */
 export function HomePage() {
   return (
     <>
       <Hero />
       <Marquee />
       <Glance />
+      <Demo />
       <Work />
       <CallFlow />
       <Process />

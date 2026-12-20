@@ -13,6 +13,7 @@ test.describe('Public site', () => {
     expect(ids).toEqual([
       'hero',
       'glance',
+      'demo',
       'work',
       'flow',
       'process',
@@ -35,6 +36,14 @@ test.describe('Public site', () => {
     await page.getByLabel('Message').fill('Hello')
     await page.getByRole('button', { name: 'Send message' }).click()
     await expect(page.getByRole('status')).toContainText('nothing was sent')
+  })
+
+  test('the demo player waits for a recording', async ({ page }) => {
+    await page.goto('/')
+    const demo = page.locator('#demo')
+    await expect(demo.getByText('Demo video coming soon.')).toBeVisible()
+    await expect(demo.getByRole('button', { name: 'Play the demo' })).toBeDisabled()
+    await expect(demo.getByRole('button', { name: /The problem/ })).toBeDisabled()
   })
 
   test('each project card opens its case study', async ({ page }) => {

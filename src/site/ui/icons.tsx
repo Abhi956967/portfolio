@@ -98,3 +98,15 @@ export const FlowIcon = ({ name, ...p }: IconProps & { name: FlowIconName }) => 
 export const NudgeArrow = () => (
   <ArrowRightIcon className="transition-transform duration-400 ease-calm group-hover:translate-x-1.5" />
 )
+
+export const PlayIcon = (p: IconProps) => (
+  <Icon fill="currentColor" stroke="none" {...p}>
+    <path d="M4 2.5v11l9-5.5z" />
+  </Icon>
+)
+
+export const PauseIcon = (p: IconProps) => (
+  <Icon fill="currentColor" stroke="none" {...p}>
+    <path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" />
+  </Icon>
+)

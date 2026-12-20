@@ -249,3 +249,25 @@ export const talk = {
   replyTime: 'Within a day',
   openTo: '[Full-time roles, FDE projects]',
 }
+
+export type Chapter = { at: number; title: string }
+
+/**
+ * 02 Featured demo. `src` stays null until a recording exists (content track); the player then
+ * shows a "coming soon" frame. In phase 3 these fields come from the project's demo video in Studio.
+ */
+export const demo = {
+  project: 'Outbound voice agent',
+  tags: 'Sample project · Python · STT / TTS · LLM · Telephony',
+  caseStudyHref: '/projects/outbound-voice-agent',
+  src: null as string | null,
+  poster: null as string | null,
+  /** Planned length in seconds, used for the time label and chapter marks before the file exists. */
+  duration: 120,
+  chapters: [
+    { at: 0, title: 'The problem' },
+    { at: 35, title: 'A live call' },
+    { at: 65, title: 'Lead in the CRM' },
+    { at: 100, title: 'The result' },
+  ] satisfies Chapter[],
+}

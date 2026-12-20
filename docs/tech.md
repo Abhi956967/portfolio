@@ -89,7 +89,7 @@ src/
 │  │                    ShareButtons
 │  ├─ contact/          ContactForm, IstClock, contact-schema.ts
 │  ├─ extras/           CommandMenu, WhatsAppButton, ResumeOverlay, AskAiPanel (v3)
-│  ├─ video/            VideoPlayer (chapters; MP4 in v1, Bunny in v2)
+│  ├─ video/            VideoPlayer (chapters; MP4 in v1, Bunny in v2), time.ts (clock, chapter)
 │  ├─ ui/               Button, Tag (skill pills, chips, badges, tech tags), Card, SectionHead
 │  │                    (and Section), SeeAll, Monogram, ThemeToggle, VoiceWave, IstClock, icons
 │  └─ data/             get-settings.ts, get-projects.ts, get-writing.ts, sample-data.ts

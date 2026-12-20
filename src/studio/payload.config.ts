@@ -6,7 +6,9 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
 import { Media } from './collections/Media'
+import { Projects } from './collections/Projects'
 import { Users } from './collections/Users'
+import { Writing } from './collections/Writing'
 import { env } from '../lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -28,7 +30,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Projects, Writing, Media, Users],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,
   // GraphQL is off: nothing needs it and it widens the attack surface.
@@ -49,5 +51,11 @@ export default buildConfig({
     push: env.NODE_ENV === 'development',
   }),
   sharp,
+  // Runs queued jobs, such as scheduled publishing, every minute in the running server. Not during
+  // `next build` or tests, which are short-lived processes.
+  jobs: {
+    autoRun: [{ cron: '* * * * *', queue: 'default' }],
+    shouldAutoRun: () => env.NODE_ENV !== 'test' && env.NEXT_PHASE !== 'phase-production-build',
+  },
   plugins: [],
 })

@@ -13,7 +13,8 @@ Read with:
 part 2, demo player, projects, writing, extras, and SEO with accessibility. One gate item is open:
 Lighthouse mobile performance is 90–94 on inner pages but 61–85 on Home, held back by the hero's
 endless motion (voice bars and gold shine). Accessibility, Best Practices and SEO score 100 on every
-page. The content track runs in parallel.
+page. Phase 3 (content model and Studio v1) has started: PR 1 adds the `projects` and `writing`
+collections. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -93,8 +94,9 @@ sideways scroll; keyboard works everywhere.
 
 **Phase 3: content model, publishing and Studio v1**
 
-1. Collections and globals for v1: `users`, `media`, `projects`, `writing`, `leads`, `messages`,
-   `site-settings`, `home`, `about`. The public reads published items only.
+1. Collections and globals for v1: `users`, `media`, `projects`, `writing`, `site-settings`, `home`,
+   `about`, `resume`. The public reads published items only. (`leads` and `messages` moved to
+   phase 4, with the form that fills them.)
 2. Drafts, versions, autosave, scheduled publish, live preview.
 3. Studio theme: our colours, fonts and logo; `noindex`; login locks after 5 wrong tries.
 4. Public pages read from Payload; publish, unpublish and delete refresh the right pages.
@@ -105,7 +107,8 @@ drafts never show publicly, and settings changes (badge, skills, contact facts) 
 
 **Phase 4: contact form**
 
-1. Validation, spam check (Turnstile test keys locally), rate limit, store the lead and the message.
+1. `leads` and `messages` collections. Validation, spam check (Turnstile test keys locally), rate
+   limit, store the lead and the message.
 2. Emails to owner and visitor through the email adapter: Mailpit locally, Resend when online.
 3. Messages appear in Studio as a list.
 
@@ -224,6 +227,9 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Favicon and Apple touch icon: the AM monogram                                                                 | Same mark as the header                                              |
 | 20 Dec 2026 | axe test on every public page in both themes; fails on serious or critical WCAG 2.2 AA issues                | Catches regressions in CI, not by hand                               |
 | 20 Dec 2026 | Endless animations and looping timers pause while their section is off screen                                | Less work for motion nobody sees; the look stays as in the mock-up   |
+| 20 Dec 2026 | `leads` and `messages` move from phase 3 to phase 4                                                           | Built with the contact form that fills them; nothing ships empty     |
+| 20 Dec 2026 | Resume content lives in a `resume` global in Studio                                                           | The owner updates it without a code change                           |
+| 20 Dec 2026 | Case studies use one Studio field group per page section; articles use Lexical rich text with three blocks (callout, code, video clip) | Case study pages keep the mock-up layout; articles stay free to write |
 | 19 Dec 2026 | Contact is direct contact only; the assistant opens from its own buttons                                      | Contact is for reaching the owner                                    |
 | 19 Dec 2026 | English-only site copy                                                                                        | Professional audience                                                |
 | 18 Dec 2026 | WhatsApp at launch is a button that opens WhatsApp with a prefilled message; no bot                           | The bot is a separate n8n project                                    |

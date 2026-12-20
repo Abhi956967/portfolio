@@ -10,7 +10,8 @@ Read with:
 - [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
 
 **Status (20 Dec 2026):** Phases 0 and 1 done. Phase 2 (public pages) in progress, in seven PRs: Home
-part 1 (hero to How I work), Home part 2, demo player, projects, writing, extras, SEO. The content
+part 1 (hero to How I work, done), Home part 2 (Tested to Contact), demo player, projects, writing,
+extras, SEO. The content
 track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)

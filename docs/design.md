@@ -139,6 +139,10 @@ a live agent screen: a moving voice wave and a sample call transcript.
 | 09  | About me            | Statement and three points (8 columns), "My path so far" timeline card (4 columns) |
 | 10  | Contact             | "Have a project or a role in mind? Let's talk.", reply time, based in (live IST), open to, resume link; card with WhatsApp, Email (opens a short form in place), LinkedIn, GitHub |
 
+Until sending is wired in phase 3, the email form says plainly that nothing was sent and points to
+WhatsApp or LinkedIn. At the bottom of Home the header marks Contact, because that section is too short
+to reach the middle of the screen.
+
 ## 8. Other public pages
 
 - **Projects (`projects.html`):** filter by kind with counts, search, 6 per page with pagination.

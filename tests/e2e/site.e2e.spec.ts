@@ -10,7 +10,31 @@ test.describe('Public site', () => {
   test('home sections are in the mock-up order', async ({ page }) => {
     await page.goto('/')
     const ids = await page.locator('main section[id]').evaluateAll((sections) => sections.map((s) => s.id))
-    expect(ids).toEqual(['hero', 'glance', 'work', 'flow', 'process'])
+    expect(ids).toEqual([
+      'hero',
+      'glance',
+      'work',
+      'flow',
+      'process',
+      'evals',
+      'stack',
+      'notes',
+      'about',
+      'talk',
+    ])
+  })
+
+  test('the email form opens, and says plainly that nothing was sent', async ({ page }) => {
+    await page.goto('/')
+    const email = page.getByRole('button', { name: /Email/ })
+    await email.click()
+    await expect(email).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByLabel('Your name')).toBeFocused()
+    await page.getByLabel('Your name').fill('Test Visitor')
+    await page.getByLabel('Your email').fill('visitor@example.test')
+    await page.getByLabel('Message').fill('Hello')
+    await page.getByRole('button', { name: 'Send message' }).click()
+    await expect(page.getByRole('status')).toContainText('nothing was sent')
   })
 
   test('each project card opens its case study', async ({ page }) => {

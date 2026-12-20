@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { cn } from '@/lib/cn'
 
 import type { Project, ProjectVisual } from '@/site/data/sample-data'
-import { cardClass } from '@/site/ui/Card'
-import { ArrowRightIcon } from '@/site/ui/icons'
+import { linkCardClass } from '@/site/ui/Card'
+import { NudgeArrow } from '@/site/ui/icons'
 import { TechTags } from '@/site/ui/Tag'
 import { VoiceWave } from '@/site/ui/VoiceWave'
 
@@ -19,16 +19,7 @@ export function ProjectCard({
   className?: string
 }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className={cardClass(
-        {},
-        cn(
-          'group flex flex-col transition duration-600 ease-calm hover:-translate-y-2 hover:border-accent',
-          className,
-        ),
-      )}
-    >
+    <Link href={`/projects/${project.slug}`} className={cn(linkCardClass, className)}>
       <div className="relative grid h-[164px] place-items-center overflow-hidden border-b border-line bg-preview p-4">
         <div className="flex w-full max-w-[260px] flex-col gap-2.5 rounded-[14px] border border-line bg-surface p-3.5 shadow-mini transition-transform duration-700 ease-calm group-hover:-translate-y-1.5 group-hover:scale-[1.04]">
           <Visual kind={project.visual} />
@@ -47,7 +38,7 @@ export function ProjectCard({
         <span className="mt-1.5 block font-mono text-[12px] text-muted">{project.metrics}</span>
         <span className="caps mt-auto inline-flex items-center gap-2.5 pt-2 whitespace-nowrap text-accent-2">
           Case study
-          <ArrowRightIcon className="transition-transform duration-400 ease-calm group-hover:translate-x-1.5" />
+          <NudgeArrow />
         </span>
       </div>
     </Link>

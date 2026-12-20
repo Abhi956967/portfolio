@@ -93,3 +93,8 @@ export const FlowIcon = ({ name, ...p }: IconProps & { name: FlowIconName }) => 
     {flowPaths[name]}
   </Icon>
 )
+
+/** An arrow that slides right when its parent `.group` (a card or link) is hovered. */
+export const NudgeArrow = () => (
+  <ArrowRightIcon className="transition-transform duration-400 ease-calm group-hover:translate-x-1.5" />
+)

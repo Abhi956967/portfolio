@@ -62,6 +62,7 @@
   --color-live: #25a55f;
   /* Recording red (live call dot, call button) and WhatsApp's own chat bubble colours. */
   --color-rec: #e5484d;
+  --color-fail: #c2410c;
   --color-wa-bubble: #d9fdd3;
   --color-wa-ink: #10241a;
 

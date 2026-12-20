@@ -1,0 +1,214 @@
+# Portfolio: project, plan and status
+
+Abhishek Maurya's portfolio at `abhishekmaurya.dev`: a public site that shows real AI/ML and Forward
+Deployed Engineer work, and Studio, an owner-only panel at `/studio` to write, upload and publish it.
+
+Read with:
+
+- [design.md](design.md): what it looks like (final design, no history).
+- [tech.md](tech.md): how it is built (stack, folders, data, API, security, testing).
+- [../CLAUDE.md](../CLAUDE.md): the working rules for every change.
+
+**Status (20 Dec 2026):** Phase 0 done. Next: phase 1 (design system in code). The content track runs
+in parallel from now.
+
+## 1. Direction (agreed 20 Dec 2026)
+
+1. **Real content is the product.** Recruiters judge the work, not the look. Content work (projects,
+   permissions, demos) runs in parallel from today, not at the end.
+2. **Ship in three releases.** v1 goes live as soon as the public site, a simple Studio and the
+   contact form work with real content. Video and custom Studio screens come in v2, the AI assistant in
+   v3.
+3. **Build and check everything locally first.** Paid services are bought only when a release is
+   ready. Each outside service sits behind an adapter with a local stand-in, so going online means
+   changing `.env`, not code.
+4. **The public-site mock-up is the contract; the Studio mock-up is an idea.** Public pages match
+   `design/mockups/index.html` and its pages. Studio is Payload's own admin with our colours and fonts;
+   a screen is customised only when it clearly earns the work.
+5. **No company project goes public without written permission** from the company, even with customer
+   data masked.
+6. **Stop and flag.** If a request conflicts with an agreed decision, grows the scope, adds cost or
+   risk, or looks wrong, Claude stops before writing code, explains why and gives options.
+
+| Mock-up (reference)                                           | Becomes (real app)                                                                        |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `http://localhost:4173/index.html` and the pages it links to | The public site (in development `http://localhost:3000`), matched at 1440, 768 and 375 px |
+| `http://localhost:4173/studio.html`                          | Studio at `/studio`: Payload admin with our theme. Flows to support, not pixels to copy   |
+
+## 2. Releases and phases
+
+Each phase ends with a gate the owner checks before the next one starts. Everything up to the "go
+live" phase of a release runs on `localhost`.
+
+### Phase 0: project setup (done 20 Dec 2026)
+
+Next.js 16 + Payload 3 app, Studio at `/studio`, local Postgres on port 5434, settings checked at
+startup, ESLint + Prettier, unit and integration tests, CI and CodeQL, public GitHub repo with branch
+protection and security features. Details in [tech.md](tech.md).
+
+### Content track (starts now, beside phases 1–5)
+
+Owner work, with Claude helping. It decides how good the site is.
+
+1. Pick the 3–5 best projects. For each: the problem, what you built, your role, the result with a
+   real number.
+2. For each company project: get written permission (email is enough) for what you may show. No
+   permission means describe it without names, or leave it out.
+3. Record one short demo per project (screen recording, 1–3 minutes). Mask any customer data.
+4. Write the About text and the real skills list, and update the resume PDF.
+5. Pick 2–3 writing pieces to publish first.
+
+**Gate (before v1 goes live):** at least 3 real projects with numbers, permissions in hand, the resume
+and the About text.
+
+### Release v1: the site goes live
+
+**Phase 1: design system in code**
+
+1. Move every colour, font size, spacing step, radius and shadow from the mock-up's `styles.css` into
+   `src/styles/tokens.css` for both themes. Self-host the fonts in `public/fonts`.
+2. Theme switch with no flash on load, saved in `localStorage`.
+3. Shared pieces: header, footer, buttons, pills, chips, cards, skip link, focus ring, phone menu.
+4. Reveal on scroll, with reduced-motion support.
+
+Gate: a `/dev/kit` page shows every piece in both themes and matches the mock-up side by side.
+
+**Phase 2: public pages**
+
+1. Home, section by section in the mock-up's order, then `/projects`, `/projects/[slug]`, `/writing`,
+   `/writing/[slug]`, `/resume`, `/privacy` and the 404 page.
+2. Ctrl K menu, WhatsApp button, phone menu. The Ask AI buttons stay hidden until v3.
+3. Demo video player with chapters. In v1 it plays a short MP4 uploaded in Studio as a normal file
+   (local folder, R2 when online).
+4. SEO basics: titles, descriptions, canonical, share images, sitemap, robots.
+
+Pages use typed sample data first, then switch to Payload in phase 3.
+
+Gate: each page matches its mock-up at 1440, 768 and 375 px in both themes; Lighthouse mobile 90+; no
+sideways scroll; keyboard works everywhere.
+
+**Phase 3: content model, publishing and Studio v1**
+
+1. Collections and globals for v1: `users`, `media`, `projects`, `writing`, `leads`, `messages`,
+   `site-settings`, `home`, `about`. The public reads published items only.
+2. Drafts, versions, autosave, scheduled publish, live preview.
+3. Studio theme: our colours, fonts and logo; `noindex`; login locks after 5 wrong tries.
+4. Public pages read from Payload; publish, unpublish and delete refresh the right pages.
+5. Seed script with the mock-up's sample content, replaced by real content as it arrives.
+
+Gate: in Studio, create a project and publish it; it shows on `/projects` and Home. Unpublish hides it,
+drafts never show publicly, and settings changes (badge, skills, contact facts) show on the site.
+
+**Phase 4: contact form**
+
+1. Validation, spam check (Turnstile test keys locally), rate limit, store the lead and the message.
+2. Emails to owner and visitor through the email adapter: Mailpit locally, Resend when online.
+3. Messages appear in Studio as a list.
+
+Gate: a message sent from the site shows in Studio and in Mailpit; repeated sends are blocked by the
+rate limit.
+
+**Phase 5: v1 hardening (still local)**
+
+1. Security headers, rate limits on public routes, dependency audit, OWASP checklist.
+2. `pnpm build && pnpm start` behaves like production; error pages; backup and restore tested against
+   the local database.
+3. Accessibility pass and final Lighthouse.
+
+Gate: v1 checklist ticked locally.
+
+**Phase 6: v1 goes live**
+
+1. Decide hosting first (see open questions).
+2. Free accounts first: Neon (database) and the host; a preview deploy checked end to end.
+3. Buy the domain; DNS; verify the domain for email (Resend); Turnstile live keys; R2 for images and v1
+   demo MP4s (each under about 50 MB).
+4. Real content in, final check on a phone, go live.
+
+Gate: the site is live on the domain with real content; the contact email arrives; Studio works online.
+
+### Release v2: video and a better Studio
+
+**Phase 7: video.** Move demo videos to Bunny Stream: direct upload with a signed URL, processing
+status, captions, poster, embed block, "used in" check before delete. Gate: a real demo uploaded from
+Studio plays smoothly on a phone.
+
+**Phase 8: Studio custom screens.** Only the screens that earn the work, each confirmed with the owner
+first: dashboard, two-pane inbox, passkey login with a 6-digit backup code (after a proof test), undo
+via trash (after a proof test), security page. Gate: each chosen screen works and the owner uses it.
+
+### Release v3: AI assistant
+
+**Phase 9: AI assistant**
+
+1. On publish: chunk, embed, store in pgvector; remove on unpublish.
+2. `POST /api/v1/chat`: answers only from published content with sources, refuses when it has none,
+   rate limit, daily budget, hard monthly cap at the provider.
+3. Site: Ask AI panel with source chips. Studio: test page, monthly limit, knowledge status.
+4. A 40-question test set, run before every change to the assistant.
+
+Gate: at least 37 of 40 test questions pass, off-topic and trick questions are refused, and spend stops
+at the cap. Only then is it switched on for visitors.
+
+## 3. Studio screens by release
+
+| Mock-up screen (`studio.html#/…`)                   | Release            | How it is built                                                                     |
+| ---------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Sign in                                              | v1                 | Payload login with our theme: email and long password, lock after 5 wrong tries     |
+| Shell: sidebar, top bar, light/dark                  | v1                 | Payload admin with our colours, fonts and logo                                      |
+| Projects and Writing lists                           | v1                 | Payload list views: search, filters, bulk publish and delete                        |
+| Editor (rich text, autosave, publish, schedule, SEO) | v1                 | Payload edit view with Lexical, drafts, autosave, scheduled publish, live preview   |
+| Settings (profile, availability, links, skills…)     | v1                 | Payload global `site-settings` with tabs                                            |
+| Images and resume PDF                                | v1                 | Payload uploads: local folder, R2 when online                                       |
+| Messages                                             | v1 basic, v2 custom | v1: Payload list of leads and messages, reply from the mail app. v2: two-pane inbox |
+| Dashboard                                            | v2                 | Drafts, recent edits, unread messages. Visitor numbers only after analytics is chosen |
+| Videos                                               | v2                 | Custom upload view on Bunny, chapters, captions, poster                             |
+| Undo after delete                                    | v2                 | Payload trash, if the proof test passes                                             |
+| Security                                             | v2                 | Passkeys, backup codes, sign-in history                                             |
+| AI assistant                                         | v3                 | Try a question, test set, monthly limit, knowledge status                           |
+| Ctrl K inside Studio                                 | Later              | Nice to have                                                                        |
+
+## 4. What the owner needs to do
+
+| When                | What                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| Now                 | Create your Studio account at `localhost:3000/studio`                                    |
+| Now (content track) | Pick projects, ask for written permission on company work, record demos, update the resume |
+| Before phase 6      | Decide whether the site is only for jobs or also for freelance work (decides hosting)    |
+| Phase 6             | Sign up for Neon and the host; buy the domain; verify email                              |
+| Phase 7             | Sign up for Bunny Stream and set a spend limit                                           |
+| Phase 9             | Add an LLM API key with a monthly cap                                                    |
+
+## 5. Open questions
+
+- **Hosting:** only a job portfolio (Vercel Hobby is fine) or also freelance and consulting (needs a
+  plan that allows commercial use)? Needed before phase 6.
+- **Analytics:** which cookie-free tool, if any? Needed before the v2 dashboard; v1 can launch without it.
+- **Company projects:** which ones can be shown, and how much, once permissions come back.
+- **Assistant model:** which LLM the v3 assistant uses.
+
+## 6. Decision log
+
+Newest first. Full history of each decision is in git.
+
+| Date        | Decision                                                                                                      | Why                                                                  |
+| ----------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| 20 Dec 2026 | Simpler structure: `src/` has `app`, `site`, `studio`, `server`, `lib`, `styles`; three docs plus `CLAUDE.md` | The old layout spread one feature over many folders and docs         |
+| 20 Dec 2026 | v1 demo player plays MP4 uploads; Bunny in v2                                                                 | v1 needs a working demo without a paid video service                 |
+| 20 Dec 2026 | Rate limits stored in Postgres in v1; Upstash only if traffic needs it                                        | No extra service, works locally and online                           |
+| 20 Dec 2026 | Three releases (v1 site, v2 video and Studio screens, v3 assistant); content track starts now                 | Ship real work sooner; the assistant needs content to answer from    |
+| 20 Dec 2026 | Local stand-ins for every outside service until a release goes live                                           | No spend before there is something to launch                         |
+| 20 Dec 2026 | Written permission before any company project goes public                                                     | Masking data is not enough                                           |
+| 20 Dec 2026 | Studio v1 is Payload's admin with our theme; custom screens in v2 only where they earn the work               | The Studio mock-up is an idea, not a contract                        |
+| 20 Dec 2026 | Passkey and 6-digit code login moved to v2, after a proof test                                                | Payload has no built-in second factor                                |
+| 20 Dec 2026 | Tests on real flows; screenshot tests for public pages only; no coverage target                               | Protect what matters without busywork                                |
+| 20 Dec 2026 | Domain bought with v1                                                                                         | Needed to verify the contact-form email                              |
+| 20 Dec 2026 | ESLint + Prettier instead of Biome                                                                            | Windows Application Control blocks Biome's program on the laptop     |
+| 20 Dec 2026 | Local Postgres on port 5434                                                                                   | Port 5433 belongs to another project                                 |
+| 20 Dec 2026 | Studio is not linked from the public site; opened from a bookmark                                             | Visitors don't need it; a link shows attackers the login page        |
+| 20 Dec 2026 | Design final: public mock-up and `studio.html` approved                                                       | Owner sign-off                                                       |
+| 19 Dec 2026 | Contact is direct contact only; the assistant opens from its own buttons                                      | Contact is for reaching the owner                                    |
+| 19 Dec 2026 | English-only site copy                                                                                        | Professional audience                                                |
+| 18 Dec 2026 | WhatsApp at launch is a button that opens WhatsApp with a prefilled message; no bot                           | The bot is a separate n8n project                                    |
+| 18 Dec 2026 | Stack: Next.js 16, Payload 3 in the same app, Postgres + pgvector, pnpm, one app (no monorepo)                | One codebase, one deploy                                             |
+| 18 Dec 2026 | Budget about ₹170–200 a month plus the domain                                                                 | Owner's limit                                                        |

@@ -1,4 +1,4 @@
-/* Phase 0 only. Phase 1 moves the real tokens from design/mockups/styles.css into src/styles. */
+/* Phase 0 only. Phase 1 adds tokens.css with the real colours, fonts and spacing from design/mockups/styles.css. */
 :root {
   color-scheme: light;
 }

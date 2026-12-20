@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { envSchema } from '@/config/env'
+import { envSchema } from '@/lib/env'
 
 const good = {
   DATABASE_URL: 'postgresql://u:p@127.0.0.1:5434/db',

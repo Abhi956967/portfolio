@@ -1,3 +1,5 @@
+<!-- Closes #  (link the issue) -->
+
 ## What changed
 
 ## How it was checked

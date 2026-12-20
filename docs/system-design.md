@@ -104,7 +104,7 @@ flowchart TB
   ST --> R2[(R2: images, files)]
   ST --> BUN[(Bunny Stream: video)]
   API --> LLM[LLM gateway]
-  API --> RL[(Redis: rate limits)]
+  API --> RL[(Rate limits: Postgres in v1)]
   API --> MAIL[Resend]
   WA[WhatsApp app] -. floating button link, no API .- V
 ```
@@ -356,7 +356,7 @@ Rules:
 
 ## 10. Rate limiting and abuse control
 
-Sliding-window limits in Redis (Upstash). Keys use a salted hash of the IP, never the raw IP. Limits live in `src/config/limits.ts`.
+Sliding-window limits stored in Postgres in v1 (one small table, works locally and online with no extra service); move to Redis (Upstash) only if traffic needs it. Keys use a salted hash of the IP, never the raw IP. Limits live in `src/config/limits.ts`.
 
 | Route | Key | Limit | On exceed |
 | --- | --- | --- | --- |
@@ -443,7 +443,7 @@ The rule: a bug fix starts with a failing test.
 | Framework | Next.js 16, React 19, TypeScript |
 | CMS | Payload 3 inside the same app |
 | Database | Postgres (Neon) with pgvector |
-| Files and video | Cloudflare R2, Bunny Stream |
+| Files and video | Cloudflare R2 (images, files, v1 demo MP4s), Bunny Stream from v2 |
 | Hosting | Open until before v1 goes live. Vercel Hobby only allows non-commercial use: fine for a job portfolio; if the site will bring freelance or consulting work, use Vercel Pro, Railway or similar (reviewed 20 Dec 2026) |
 | Budget | About ₹170–200 a month plus the domain, roughly ₹3,000–3,500 a year |
 | Cloudflare's role | Registrar, DNS, R2, Turnstile, Email Routing. No proxy, Workers or Pages |

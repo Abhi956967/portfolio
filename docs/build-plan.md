@@ -157,7 +157,8 @@ This is owner work with Claude helping. It decides how good the site is.
 
 1. Home, section by section in the mock-up's order, then `/projects`, `/projects/[slug]`, `/writing`, `/writing/[slug]`, `/resume`, `/privacy`, `not-found`.
 2. Ctrl K menu, WhatsApp button, phone menu. The Ask AI buttons are hidden until v3.
-3. SEO basics: titles, descriptions, canonical, share images, sitemap, robots.
+3. Demo video player with chapters (Home demo section and case studies). In v1 it plays a short MP4 uploaded in Studio as a normal file (local folder, R2 when online). Bunny streaming comes in v2.
+4. SEO basics: titles, descriptions, canonical, share images, sitemap, robots.
 
 Pages use typed sample data first, then switch to Payload in phase 3.
 
@@ -193,7 +194,7 @@ Pages use typed sample data first, then switch to Payload in phase 3.
 
 1. Decide hosting first (see open questions): Vercel Hobby is for non-commercial use; if the site will bring freelance or consulting work, use a plan that allows it.
 2. Free accounts first: Neon (database) and the host; a preview deploy, checked end to end.
-3. Buy `abhishekmaurya.dev`; DNS; verify the domain for email (Resend free tier); Turnstile live keys; R2 for images.
+3. Buy `abhishekmaurya.dev`; DNS; verify the domain for email (Resend free tier); Turnstile live keys; R2 for images and v1 demo MP4s (keep each under about 50 MB). Rate limits keep using Postgres.
 4. Real content in, final check on a phone, go live.
 
 **Gate:** the site is live on the domain with real content; contact form email arrives; Studio works online.
@@ -202,9 +203,9 @@ Pages use typed sample data first, then switch to Payload in phase 3.
 
 ### Phase 7: Video
 
-Direct upload to Bunny with a signed URL (local file and player in development), chapters, captions, poster, embed block, "used in" check before delete.
+Move demo videos from simple uploads to Bunny Stream (adaptive streaming, processing status), direct upload with a signed URL, captions, poster, embed block, "used in" check before delete.
 
-**Gate:** a real demo video uploaded from Studio plays on the site on a phone.
+**Gate:** a real demo video uploaded to Bunny from Studio plays smoothly on the site on a phone.
 
 ### Phase 8: Studio custom screens
 
@@ -240,7 +241,8 @@ Only the screens that earn the work, each confirmed with the owner first: dashbo
 | Resend (email) | Mailpit in Docker (a local inbox) | Phase 6 |
 | Cloudflare Turnstile | Cloudflare's public test keys | Phase 6 |
 | Hosting (Vercel or other) | `pnpm build && pnpm start` | Phase 6 |
-| Bunny Stream (video) | Local file + the site's own player | Phase 7 |
+| Bunny Stream (video) | v1: MP4 uploads (local folder, then R2) in the site's own player | Phase 7 |
+| Upstash Redis (rate limits) | A rate limiter backed by Postgres (works locally and online with no extra service) | Stays on Postgres in v1; Upstash only if traffic needs it |
 | LLM API | A real key with a small hard cap, only in phase 9 | Phase 9 |
 
 ## 6. What the owner needs to do

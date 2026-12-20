@@ -12,6 +12,6 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  // Pictures, and short MP4 demo clips for v1 (Bunny Stream takes over video in v2).
-  upload: { mimeTypes: ['image/*', 'video/mp4'] },
+  // Pictures, the resume PDF, and short MP4 demo clips for v1 (Bunny Stream takes over video in v2).
+  upload: { mimeTypes: ['image/*', 'application/pdf', 'video/mp4'] },
 }

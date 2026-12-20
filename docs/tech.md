@@ -113,7 +113,8 @@ src/
 │  ├─ globals/          SiteSettings, Home, About, Resume (v1); AgentSettings (v3)
 │  ├─ access/           is-owner.ts, published-only.ts
 │  ├─ fields/           slug.ts, seo.ts, options.ts (cover choices, draft settings)
-│  │                    (article body blocks live in collections/Writing.ts while they are three)
+│  │                    (article body blocks live in collections/Writing.ts while they are three),
+│  │                    stat.ts, global-access.ts
 │  ├─ hooks/            refresh-site.ts (v1); update-ai-knowledge.ts (v3)
 │  ├─ theme/            studio.scss, Logo.tsx, Icon.tsx
 │  ├─ views/            Custom screens, only when agreed: Dashboard, Inbox, VideoManager, Security (v2);
@@ -157,10 +158,22 @@ validate, call one function and shape the response.
 Projects and writing have drafts, versions (50 kept), autosave every 2 s and scheduled publish.
 Visitors read published items only; drafts and history are for the signed-in owner. The slug is made
 from the title when left empty; untitled autosave drafts keep no slug. `media` takes pictures and
-MP4 clips. Globals: `site-settings` (name, role line,
-photo, open-to-work badge and text, reply time, open to, contact links, WhatsApp number and message,
-resume PDF and on/off, skills groups, Home picks), `home` (hero, proof numbers, demo video, flow,
-process, evals), `about`, `resume` (experience, skills, education), and `agent-settings` in v3.
+MP4 clips and the resume PDF. A project's demo video has chapters (start second and title).
+
+Globals are read by anyone and changed only by the owner. They go live on save (no drafts), and the
+last 20 saves are kept so one can be restored:
+
+- `site-settings`: name, role, footer line, search description, photo; open-to-work badge and text,
+  reply time, open to; email, LinkedIn, GitHub, WhatsApp number (digits with country code) and
+  message; resume PDF; skill groups (Home and the resume).
+- `home`: hero (eyebrow, headline lines, lede, call screen label, sample call, badges, moving words),
+  at a glance numbers, the Home demo (a project, whose video, chapters and tags play), call flow
+  steps and badges, how I work steps, tested (score, questions, pass rate, bars, failed questions
+  counted from 1), and the proof numbers on top of All projects.
+- `about`: statement, gold highlight, three columns, career path.
+- `resume`: summary, experience (role, company, period, points), education. Skills and the PDF come
+  from `site-settings`.
+- `agent-settings` in v3.
 
 ### Database changes
 

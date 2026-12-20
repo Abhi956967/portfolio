@@ -9,6 +9,10 @@ import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
 import { Users } from './collections/Users'
 import { Writing } from './collections/Writing'
+import { About } from './globals/About'
+import { Home } from './globals/Home'
+import { Resume } from './globals/Resume'
+import { SiteSettings } from './globals/SiteSettings'
 import { env } from '../lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -31,6 +35,7 @@ export default buildConfig({
     },
   },
   collections: [Projects, Writing, Media, Users],
+  globals: [Home, About, Resume, SiteSettings],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,
   // GraphQL is off: nothing needs it and it widens the attack surface.

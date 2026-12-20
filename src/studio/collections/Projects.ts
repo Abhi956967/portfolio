@@ -70,6 +70,7 @@ export const Projects: CollectionConfig = {
     {
       name: 'featured',
       type: 'checkbox',
+      defaultValue: false,
       admin: { position: 'sidebar', description: 'Show on Home under Selected work.' },
     },
     {

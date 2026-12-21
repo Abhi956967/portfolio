@@ -4,8 +4,8 @@ import { ButtonLink } from '@/site/ui/Button'
 import { AgentScreen } from './AgentScreen'
 import { PointerLight } from './PointerLight'
 
-// Each headline line slides up a little after the one before it. The space after each line keeps
-// the heading readable as one sentence for screen readers and search engines.
+// Each headline line rises a little after the one before it, visible from the first paint. The space
+// after each line keeps the heading readable as one sentence for screen readers and search engines.
 const LINE_DELAYS = ['0s', '0.12s', '0.24s']
 
 export function Hero({ hero }: { hero: HomeData['hero'] }) {
@@ -20,20 +20,17 @@ export function Hero({ hero }: { hero: HomeData['hero'] }) {
           </p>
           <h1 className="mt-3 mb-3.5 font-serif text-display">
             {hero.lines.map((line, i) => (
-              <span
-                key={line}
-                className="-mb-[0.16em] block overflow-hidden pb-[0.16em] min-[901px]:whitespace-nowrap"
-              >
-                <span className="block animate-line-up" style={{ animationDelay: LINE_DELAYS[i] }}>
+              <span key={line} className="block min-[901px]:whitespace-nowrap">
+                <span className="block animate-lift" style={{ animationDelay: LINE_DELAYS[i] }}>
                   {i === last ? <em className="text-sheen animate-sheen not-italic">{line}</em> : line}
                 </span>{' '}
               </span>
             ))}
           </h1>
-          <p className="max-w-[640px] animate-rise-slow text-lede text-muted [animation-delay:0.45s]">
+          <p className="max-w-[640px] animate-lift text-lede text-muted [animation-delay:0.45s]">
             {hero.lede}
           </p>
-          <div className="flex animate-rise-slow flex-wrap items-center gap-4 [animation-delay:0.6s]">
+          <div className="flex animate-lift flex-wrap items-center gap-4 [animation-delay:0.6s]">
             <ButtonLink href="#work">View projects</ButtonLink>
             <ButtonLink href="#talk" variant="ghost">
               Contact me

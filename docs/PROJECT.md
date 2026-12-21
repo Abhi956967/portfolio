@@ -23,8 +23,11 @@ Home email form send for real (Turnstile, 5 an hour per IP) and showed messages 
 PR 3 emails the owner and sends the visitor a fixed note, through Mailpit locally, and checks the gate.
 Phase 5 (v1 hardening) runs in three PRs: PR 1 adds the security headers, a static-friendly CSP and the
 120-a-minute limit on /api; PR 2 adds error pages, hides X-Powered-By, and `pnpm db:backup` and
-`pnpm db:restore` (tested in CI); PR 3 the
-dependency audit, OWASP checklist, accessibility pass and final Lighthouse. The content track runs in
+`pnpm db:restore` (tested in CI); PR 3 adds the dependency audit to CI, an OWASP Top 10 checklist,
+heading fixes (accessibility 100 on every page) and a faster hero: its text shows from the first paint
+and the endless motion starts once the page has loaded. In a real browser Home's LCP is now about
+0.4 s, but Lighthouse's simulated mobile score stays 79–84 on Home (inner pages 85–92), because it
+counts all of the page's JavaScript before the first paint; deciding what to do about that is open. The content track runs in
 parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
@@ -250,6 +253,8 @@ Newest first. Full history of each decision is in git.
 | 21 Dec 2026 | Phase 5 in three PRs: security headers and limits; production run and backup; audit, accessibility and Lighthouse | Each PR stays small enough to check in one sitting |
 | 21 Dec 2026 | Static-friendly CSP: no nonce, inline scripts allowed; everything else closed (scripts and frames only from the site and Turnstile) | A nonce would make every public page render per request: slower and costlier, for little gain on a site with no user content |
 | 21 Dec 2026 | The 120-a-minute /api limit skips image files and never blocks the signed-in owner | A page asks for many images; Studio autosave and lists must never hit a wall |
+| 21 Dec 2026 | `pnpm audit --prod --audit-level=high` runs on every PR | A known high or critical problem in a shipped package stops the PR; Dependabot proposes the fix |
+| 21 Dec 2026 | The hero's text shows from the first paint (a small rise, no fade from invisible); endless motion starts after load, when the browser is idle | The hero text is Home's largest content, and motion competed with the first paint on slow phones |
 | 21 Dec 2026 | Backups run `pg_dump` from the database's own Docker image and keep the database and `media/` together; restore goes to a new database unless `--replace`, which backs up first; a CI test restores and compares row counts | Tools always match the server; a restore can never wipe data by mistake; a backup nobody has restored is not a backup |
 | 21 Dec 2026 | The error page reuses the 404 page's parts (no mock-up) | Same rule as the 404, resume and privacy pages |
 | 21 Dec 2026 | Contact emails go to the email in Site settings (Reply-To the visitor); none is sent when that field is empty. A failed email never fails the message, which is already in Studio | One place for the owner's address; a stored message is never lost to a mail problem |

@@ -126,8 +126,8 @@
   --animate-live: live-ping 2.4s ease-out infinite;
   --animate-rise: rise 0.3s var(--ease-calm) both;
   --animate-rise-in: rise 0.5s var(--ease-calm) both;
-  --animate-rise-slow: rise 1.1s var(--ease-calm) both;
-  --animate-line-up: line-up 1.2s var(--ease-calm) both;
+  /* Hero text: visible from the first paint (it is the page's largest content), only rising a little. */
+  --animate-lift: lift 1.1s var(--ease-calm) both;
   --animate-sheen: sheen 6s ease-in-out infinite alternate;
   --animate-blink: blink 1.2s steps(2) infinite;
   --animate-wave: wave 1.1s ease-in-out infinite alternate;
@@ -152,9 +152,9 @@
       transform: translateY(26px);
     }
   }
-  @keyframes line-up {
+  @keyframes lift {
     from {
-      transform: translateY(110%);
+      transform: translateY(18px);
     }
   }
   @keyframes sheen {
@@ -401,6 +401,22 @@
     border-radius: 8px;
   }
   /* Motion in a section that is off screen waits (src/site/layout/PauseOffscreenMotion.tsx). */
+  /* Endless motion waits until the page has loaded and the browser is idle (PauseOffscreenMotion sets
+     data-motion), so it does not compete with the first paint on slow phones. */
+  html:not([data-motion])
+    :is(
+      .animate-live,
+      .animate-sheen,
+      .animate-blink,
+      .animate-wave,
+      .animate-marquee,
+      .animate-ring,
+      .animate-ring-slow,
+      .animate-progress,
+      .animate-wire
+    ) {
+    animation-play-state: paused;
+  }
   [data-offscreen] *,
   [data-offscreen] *::before,
   [data-offscreen] *::after {

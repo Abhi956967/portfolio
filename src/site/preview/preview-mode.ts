@@ -3,8 +3,18 @@ import { redirect } from 'next/navigation'
 
 import { payload } from '@/site/data/payload'
 
-/** Only a path on this site, so the preview link can never send anyone elsewhere. */
-const sitePath = (path: string | null) => (path?.startsWith('/') && !path.startsWith('//') ? path : '/')
+const SELF = 'http://site.invalid'
+
+/**
+ * Only a path on this site, so the preview link can never send anyone elsewhere. The path is read
+ * the way a browser reads it (`/\evil.com` and `//evil.com` both mean another site), and anything
+ * that leaves this site becomes the home page.
+ */
+export function sitePath(path: string | null): string {
+  if (!path?.startsWith('/')) return '/'
+  const url = new URL(path, SELF)
+  return url.origin === SELF ? `${url.pathname}${url.search}${url.hash}` : '/'
+}
 
 /** GET /preview?path=…: for the signed-in owner, turns on draft mode and opens the page. */
 export async function enterPreview(request: Request) {

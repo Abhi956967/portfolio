@@ -16,6 +16,24 @@ export const stamp = () => new Date().toISOString().replace(/[:.]/g, '-').slice(
 type BackupOptions = { url?: string; root?: string; media?: string }
 
 /**
+ * A new, empty folder for one backup. Two backups in the same second get -2, -3 and so on, so a
+ * backup never writes over another (restore --replace takes one right before restoring).
+ */
+function newFolder(root: string): string {
+  mkdirSync(root, { recursive: true })
+  const base = path.join(root, stamp())
+  for (let n = 1; ; n++) {
+    const folder = n === 1 ? base : `${base}-${n}`
+    try {
+      mkdirSync(folder)
+      return folder
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
+    }
+  }
+}
+
+/**
  * `pnpm db:backup`: one folder under backups/ (git-ignored) with the database dump and a copy of the
  * uploaded files, which live in media/ until R2 takes over. Returns the folder.
  */
@@ -24,8 +42,7 @@ export async function backup({
   root = 'backups',
   media = MEDIA,
 }: BackupOptions = {}) {
-  const folder = path.join(root, stamp())
-  mkdirSync(folder, { recursive: true })
+  const folder = newFolder(root)
   await pgTool(url, ['pg_dump', '--format=custom', '--no-owner', '--no-privileges'], {
     output: path.join(folder, DUMP),
   })

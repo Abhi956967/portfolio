@@ -44,6 +44,16 @@ describe('pnpm db:backup and db:restore', { timeout: 120_000 }, () => {
     expect(counts).toEqual(await tableCounts(TEST_DATABASE_URL))
   })
 
+  it('gives each backup its own folder, even two in the same second', async () => {
+    const root = path.join(work, 'same-second')
+    const [first, second] = await Promise.all([
+      backup({ url: TEST_DATABASE_URL, root, media }),
+      backup({ url: TEST_DATABASE_URL, root, media }),
+    ])
+    expect(first).not.toBe(second)
+    expect(existsSync(path.join(first, DUMP)) && existsSync(path.join(second, DUMP))).toBe(true)
+  })
+
   it('restoring over a database saves what was there first, and puts the media files back', async () => {
     const folder = await backup({ url: TEST_DATABASE_URL, root: path.join(work, 'backups'), media })
     rmSync(media, { recursive: true })

@@ -19,7 +19,7 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.ts",
     "typecheck": "tsc --noEmit",
-    "db:up": "docker compose up -d db",
+    "db:up": "docker compose up -d db mail",
     "db:down": "docker compose stop db",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -29,6 +29,7 @@
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/email-nodemailer": "3.97.0",
     "@payloadcms/live-preview-react": "3.97.0",
     "@payloadcms/next": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",

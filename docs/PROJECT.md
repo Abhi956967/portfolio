@@ -17,10 +17,10 @@ page. Phase 3 (content model and Studio v1) is done: PR 1 added the `projects` a
 collections, PR 2 the `site-settings`, `home`, `about` and `resume` globals, PR 3 `pnpm seed`
 with the sample content, and PR 4a moved every public page onto Studio data, refreshed on publish.
 PR 4b added draft and live preview, and PR 5 gave Studio the site's colours, fonts and AM logo, locked the
-login after 5 wrong tries and checked the Phase 3 gate in the browser tests. Phase 4 (contact form) is under
-way in three PRs: PR 1 added the Postgres rate limiter, first used on the Studio login per IP; PR 2 makes
-the Home email form send for real (Turnstile, 5 an hour per IP) and shows messages in Studio under Inbox;
-PR 3 adds the emails. The content track runs in parallel.
+login after 5 wrong tries and checked the Phase 3 gate in the browser tests. Phase 4 (contact form) is done
+in three PRs: PR 1 added the Postgres rate limiter, first used on the Studio login per IP; PR 2 made the
+Home email form send for real (Turnstile, 5 an hour per IP) and showed messages in Studio under Inbox;
+PR 3 emails the owner and sends the visitor a fixed note, through Mailpit locally, and checks the gate. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -242,6 +242,7 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Demo chapters belong to the project; Home picks which project's demo it plays                                | Home and the case study show the same player and chapters            |
 | 20 Dec 2026 | `pnpm seed` fills only empty spots and never runs in production                                            | Safe to rerun; real content is never overwritten by samples          |
 | 21 Dec 2026 | Live preview reloads the real page on each save or autosave (server rendered), shown for projects, writing, Home and About; it opens with the Live Preview button | One way to render pages; no second copy of the page logic in the browser |
+| 21 Dec 2026 | Contact emails go to the email in Site settings (Reply-To the visitor); none is sent when that field is empty. A failed email never fails the message, which is already in Studio | One place for the owner's address; a stored message is never lost to a mail problem |
 | 21 Dec 2026 | Turnstile's public test keys are used everywhere until launch, browser tests included | Same code path as live; tests need the internet |
 | 21 Dec 2026 | Studio inbox: "Inbox › Contacts" (one row per person, with their messages) and "Inbox › Messages"; plain Payload lists | Flags (unread, lead, archived) sit on the person; the two-pane inbox is v2 |
 | 21 Dec 2026 | Phase 4 in three PRs: rate limiter (and the per-IP login limit); form, `leads`, `messages` and Turnstile; emails | Small PRs; the limiter comes first because both the form and the login need it |

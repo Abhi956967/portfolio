@@ -6,13 +6,15 @@ import { clientIp, hit, limits } from '@/server/rate-limit'
 import { isHuman } from '@/server/spam-check'
 
 import { contactSchema } from './contact-schema'
+import { sendContactEmails } from './notify'
 import { saveMessage } from './save-message'
 
 const MAX_BODY_BYTES = 64 * 1024
 
 /**
  * POST /api/v1/contact (docs/tech.md, "API"): read and validate the body, apply the per-IP limit,
- * check Turnstile, then store the message. Cheap checks run first; Cloudflare is asked last.
+ * check Turnstile, store the message, then email the owner and the visitor. Cheap checks run first;
+ * Cloudflare is asked last.
  */
 export async function postContact(request: Request): Promise<Response> {
   const requestId = newRequestId()
@@ -42,6 +44,8 @@ export async function postContact(request: Request): Promise<Response> {
     return fail('unavailable', 'The spam check is not answering. Please try again in a minute.')
   }
 
-  await saveMessage(payload, parsed.data)
+  // A retry of a stored message sends nothing again.
+  const leadId = await saveMessage(payload, parsed.data)
+  if (leadId !== null) await sendContactEmails(payload, parsed.data, leadId)
   return jsonResponse({ ok: true, requestId }, 201, requestId)
 }

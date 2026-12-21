@@ -95,7 +95,8 @@ src/
 │  │                    ArticlePage, ArticleBlockView (also used by Privacy), TableOfContents,
 │  │                    filter.ts (filter and time labels)
 │  ├─ contact/          contact-rules.ts (length caps), contact-schema.ts (zod), contact-route.ts
-│  │                    (POST /api/v1/contact), save-message.ts, Turnstile.tsx (the form is home/ContactList)
+│  │                    (POST /api/v1/contact), save-message.ts, notify.ts (the two emails), Turnstile.tsx
+│  │                    (the form is home/ContactList)
 │  ├─ extras/           Extras (holds them, Ctrl K), Modal, CommandMenu, menu-index.ts (entries,
 │  │                    ranked search), ResumeOverlay, WhatsAppButton, AskAiPanel (v3)
 │  ├─ resume/           ResumeDoc (the white page), ResumePage, DownloadPdf
@@ -126,8 +127,8 @@ src/
 │  ├─ preview.ts        Preview button and Live Preview: which public page shows each item
 │  └─ seed/             `pnpm seed`: content.ts (sample content in Studio's shape), lexical.ts
 │                       (rich text builders), seed.ts (fills only what is missing), run.ts
-├─ server/              Server-only code: email.ts, storage.ts, spam-check.ts, rate-limit.ts, http.ts,
-│                       logger.ts (v1); video.ts (v2); ai/ (v3)
+├─ server/              Server-only code: spam-check.ts, rate-limit.ts, http.ts (v1); storage.ts, video.ts (v2);
+│                       ai/ (v3). Email goes through Payload's email adapter (payload.config.ts)
 ├─ lib/                 Small helpers usable anywhere: env.ts, cn.ts (class names), paging.ts, count.ts,
 │                       dates.ts, slugify.ts
 └─ styles/              globals.css (Tailwind and the design theme, both colour modes), fonts.ts
@@ -233,7 +234,7 @@ database. Real content replaces the samples item by item.
 
 | Method and path              | Caller      | Auth                      | Release | Purpose                                  |
 | ---------------------------- | ----------- | ------------------------- | ------- | ---------------------------------------- |
-| `POST /api/v1/contact`       | Visitor     | Turnstile token           | v1      | Validate, limit, check Turnstile, store the lead and message (emails in PR 3) |
+| `POST /api/v1/contact`       | Visitor     | Turnstile token           | v1      | Validate, limit, check Turnstile, store the lead and message, email the owner (Reply-To the visitor) and send the visitor a fixed note |
 | `GET /api/v1/health`         | Uptime check | None                     | v1      | Liveness, no internals                   |
 | `POST /api/v1/uploads/sign`  | Studio      | Owner session             | v2      | Short-lived signed upload URL            |
 | `POST /api/v1/chat`          | Visitor     | Turnstile, then signed cookie | v3  | Answer with sources from published content |
@@ -328,7 +329,7 @@ Next.js `Image` with fixed sizes.
 | --------------------- | ------------------------------------------------- | ----------- |
 | Neon (Postgres)       | Docker Postgres + pgvector on port 5434           | Phase 6     |
 | Cloudflare R2 (files) | Local `media/` folder through Payload             | Phase 6     |
-| Resend (email)        | Mailpit in Docker                                 | Phase 6     |
+| Resend (email)        | Mailpit in Docker (`pnpm db:up`; inbox at http://localhost:8025), through `@payloadcms/email-nodemailer`; CI runs it as a service | Phase 6     |
 | Cloudflare Turnstile  | Cloudflare's public test keys                     | Phase 6     |
 | Hosting               | `pnpm build && pnpm start`                        | Phase 6     |
 | Bunny Stream (video)  | v1: MP4 uploads in the site's own player          | Phase 7     |

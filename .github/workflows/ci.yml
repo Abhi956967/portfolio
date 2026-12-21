@@ -25,6 +25,10 @@ jobs:
         ports: ['5434:5432']
         options: >-
           --health-cmd "pg_isready -U portfolio" --health-interval 5s --health-retries 10
+      # Catches the contact form's emails so tests can read them (http://127.0.0.1:8025/api/v1).
+      mail:
+        image: axllent/mailpit:v1.29
+        ports: ['1025:1025', '8025:8025']
     env:
       DATABASE_URL: postgresql://portfolio:portfolio@127.0.0.1:5434/portfolio
       PAYLOAD_SECRET: ci-only-secret-not-used-anywhere-else-000000

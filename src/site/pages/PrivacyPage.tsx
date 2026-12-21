@@ -14,7 +14,7 @@ const policy: ArticleBlock[] = [
   { type: 'h2', id: 'messages', text: 'Messages you send' },
   {
     type: 'p',
-    text: 'When you use the contact form, your name, email and message are stored so I can reply, and an email service sends me the message and you a copy. I use them only to answer you, and I never sell or share them.',
+    text: 'When you use the contact form, your name, email and message are stored so I can reply, and an email service sends me the message and you a short note that it arrived (the note does not repeat what you wrote). I use them only to answer you, and I never sell or share them.',
   },
   {
     type: 'p',

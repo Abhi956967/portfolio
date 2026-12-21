@@ -13,5 +13,8 @@ export default defineConfig({
     globalSetup: ['./tests/helpers/prepare-test-database.ts'],
     setupFiles: ['./vitest.setup.ts'],
     include: ['tests/unit/**/*.test.ts', 'tests/int/**/*.int.spec.ts'],
+    // One file at a time: database tests share the test database, and some change and restore the
+    // same Site settings, so running them side by side lets one undo another's change mid-test.
+    fileParallelism: false,
   },
 })

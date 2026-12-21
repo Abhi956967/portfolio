@@ -31,7 +31,8 @@ This file holds only the rules every change must follow. Update it when a rule c
 - Repo: github.com/Abhi956967/portfolio (public). This repo pushes as `Abhi956967` through a repo-only
   credential helper; never change the laptop's other GitHub accounts or the active `gh` account.
 - Node 24, pnpm 10. Commands from the repo root.
-- Local ports: app 3000, Postgres 5434 (`pnpm db:up`), mock-ups 4173. Port 5433 belongs to another project.
+- Local ports: app 3000, Postgres 5434 and Mailpit 1025/8025 (`pnpm db:up`), mock-ups 4173. Port 5433
+  belongs to another project.
 - **Flow:** issue → branch → PR → green CI → the owner says "merge" → squash merge.
   - `main` is protected: no direct push, PR and green CI required, review threads resolved.
   - Branch names: `feat/…`, `fix/…`, `chore/…`, `docs/…`.

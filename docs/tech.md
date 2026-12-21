@@ -130,7 +130,8 @@ src/
 ├─ server/              Server-only code: spam-check.ts, rate-limit.ts, http.ts (v1); storage.ts, video.ts (v2);
 │                       ai/ (v3). Email goes through Payload's email adapter (payload.config.ts)
 ├─ lib/                 Small helpers usable anywhere: env.ts, cn.ts (class names), paging.ts, count.ts,
-│                       dates.ts, slugify.ts
+│                       dates.ts, slugify.ts, security-headers.ts (headers and CSP, used by next.config.ts)
+├─ proxy.ts             Next.js proxy (the old middleware): the 120-a-minute limit on /api
 └─ styles/              globals.css (Tailwind and the design theme, both colour modes), fonts.ts
 ```
 
@@ -282,14 +283,18 @@ header itself (checked in phase 6). Calls from server code have no IP and are no
 | `POST /api/v1/contact` | 5 per hour per IP            |
 | Studio login         | 5 wrong tries per 15 minutes per IP (429), plus the account lock after 5 |
 | `POST /api/v1/chat` (v3) | 6 per minute, 20 per day, plus a daily site budget |
-| Everything else under `/api` | 120 per minute per IP  |
+| Everything else under `/api` | 120 per minute per IP (`src/proxy.ts`), except image files under `/api/media/file`. Over the limit, a signed-in owner still passes, so Studio autosave never trips it |
 
 Input caps: 4,000 characters per contact message, 64 KB per JSON body, 10 MB per image.
 
 Baseline:
 
-- Security headers: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`,
-  frame-ancestors none.
+- Security headers on every response (`src/lib/security-headers.ts`): CSP, HSTS, `X-Content-Type-Options`,
+  `Referrer-Policy`, `Permissions-Policy`. The CSP is static-friendly: no per-request nonce, so pages stay
+  static, and inline scripts are allowed (Next.js page data and the theme script). Scripts, frames and
+  connections only to the site and Cloudflare Turnstile; no plugins; forms post only here;
+  `frame-ancestors 'self'`, not none, because Studio's live preview frames the site. Studio has its own
+  CSP (it may frame the site, and the account picture comes from Gravatar). `unsafe-eval` only in dev.
 - Secrets only in `.env` (git-ignored) or the host's settings; `.env.example` lists names only, plus
   Cloudflare's public Turnstile test keys (always pass; replaced by real keys at launch).
 - Turnstile: the script loads only when the email form opens and stays invisible unless Cloudflare

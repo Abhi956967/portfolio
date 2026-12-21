@@ -1,4 +1,5 @@
 import { test, expect, Page } from '@playwright/test'
+import { watchCsp } from '../helpers/csp'
 import { login } from '../helpers/login'
 import { mailTo } from '../helpers/mailpit'
 import { freshIp } from '../helpers/test-ip'
@@ -174,6 +175,30 @@ test.describe('Studio', () => {
     expect(await blocked.text()).toContain('Too many sign-in attempts')
     expect((await signIn(testUser, '192.0.2.10')).status()).toBe(200)
     await api.dispose()
+  })
+
+  test('Studio and its live preview load with nothing blocked by the CSP', async () => {
+    const blocked = watchCsp(page)
+    await page.goto('/studio')
+    await page.goto('/studio/collections/projects')
+    await page.locator('table a[href*="/studio/collections/projects/"]').first().click()
+    await expect(page.locator('h1').first()).toBeVisible()
+    // Studio remembers whether live preview was open last time.
+    const openPreview = page.getByRole('button', { name: 'Live Preview', exact: true })
+    if (await openPreview.isVisible()) await openPreview.click()
+    await expect(page.frameLocator('iframe.iframe-loader__iframe').locator('h1')).toBeVisible({
+      timeout: 20_000,
+    })
+    expect(blocked).toEqual([])
+  })
+
+  test('the signed-in owner is never held back by the /api limit', async () => {
+    const headers = { 'x-forwarded-for': freshIp() }
+    const statuses = []
+    for (let i = 0; i < 125; i++) {
+      statuses.push((await page.request.get('/api/projects?limit=1&depth=0', { headers })).status())
+    }
+    expect(statuses.every((status) => status === 200)).toBe(true)
   })
 
   // Phase 4 gate: a message sent from the site shows in Studio and in Mailpit. (The 429 after five

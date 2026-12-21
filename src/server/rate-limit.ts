@@ -21,6 +21,8 @@ export const limits = {
   login: { name: 'login', limit: 5, windowMs: 15 * MINUTE },
   /** Contact form messages per IP. */
   contact: { name: 'contact', limit: 5, windowMs: 60 * MINUTE },
+  /** Any request under /api except image files; the signed-in owner is never held back. */
+  api: { name: 'api', limit: 120, windowMs: MINUTE },
 } satisfies Record<string, Rule>
 
 /** Rows older than this are deleted; it must be longer than two of the longest window. */

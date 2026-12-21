@@ -244,7 +244,7 @@ Newest first. Full history of each decision is in git.
 | 21 Dec 2026 | Phase 4 in three PRs: rate limiter (and the per-IP login limit); form, `leads`, `messages` and Turnstile; emails | Small PRs; the limiter comes first because both the form and the login need it |
 | 21 Dec 2026 | The visitor's email is a short fixed note that never repeats what they wrote | Anyone can type someone else's address; a note with no visitor text cannot carry spam |
 | 21 Dec 2026 | Turnstile loads only when the email form opens | Visitors who never write call no third party, and Home stays as fast |
-| 21 Dec 2026 | The per-IP login limit counts only failed sign-ins | The owner's own sign-ins never use it up; it still stops guessing across many emails |
+| 21 Dec 2026 | The per-IP login limit counts every try before the password check and gives correct sign-ins back | Parallel guesses cannot slip through; the owner's own sign-ins never use it up |
 | 21 Dec 2026 | The per-IP Studio login limit moves to phase 4 and uses the rate limiter built for the contact form; PR 5 ships the account lock (5 wrong tries, 15 minutes) and the 14-character password | Build the limiter once; the account lock already stops password guessing |
 | 21 Dec 2026 | Studio theme: Payload's grey scale is remixed from the site's colours (Ivory Gold light, Sapphire dark), headings in Marcellus, body in DM Sans, the AM monogram as logo | Studio and site look like one product with a small CSS file, no custom screens |
 | 21 Dec 2026 | Draft preview needs the Studio login and ends on sign out; a "Draft preview · Exit" bar shows while it is on | Drafts stay private even if the draft-mode cookie is left in a browser |

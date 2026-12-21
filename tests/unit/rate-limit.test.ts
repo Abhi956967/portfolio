@@ -12,11 +12,6 @@ describe('judge', () => {
     expect(judge({ current: 6, previous: 0 }, rule, at(0)).allowed).toBe(false)
   })
 
-  it('counts a request not yet stored when asked about one more', () => {
-    expect(judge({ current: 4, previous: 0 }, rule, at(0), 1)).toEqual({ allowed: true })
-    expect(judge({ current: 5, previous: 0 }, rule, at(0), 1).allowed).toBe(false)
-  })
-
   it('weighs the previous window by how much of it still overlaps', () => {
     // Half way through: 2 + 8 × 0.5 = 6, over 5.
     expect(judge({ current: 2, previous: 8 }, rule, at(30)).allowed).toBe(false)

@@ -8,7 +8,8 @@ import { env } from '../lib/env'
 /**
  * Sliding-window rate limits stored in Postgres (docs/tech.md, "Rate limits and security").
  * Each key keeps a count for the current window and the one before; the estimate weighs the old
- * count by how much of it still overlaps the last `windowMs`. One query reads and bumps.
+ * count by how much of it still overlaps the last `windowMs`. One query reads and bumps, so
+ * parallel requests are each counted before any is let through.
  */
 export type Rule = { name: string; limit: number; windowMs: number }
 export type Verdict = { allowed: true } | { allowed: false; retryAfterSeconds: number }
@@ -39,12 +40,12 @@ function windowsAt(rule: Rule, now: number) {
 }
 
 /**
- * Whether the counts so far, plus `extra` requests not yet counted, fit within the rule.
- * The previous window counts only for the part of it that still falls in the last `windowMs`.
+ * Whether the counts so far fit within the rule. The previous window counts only for the part of
+ * it that still falls in the last `windowMs`.
  */
-export function judge({ current, previous }: Counts, rule: Rule, now: number, extra = 0): Verdict {
+export function judge({ current, previous }: Counts, rule: Rule, now: number): Verdict {
   const { elapsed } = windowsAt(rule, now)
-  if (current + extra + previous * (1 - elapsed) <= rule.limit) return { allowed: true }
+  if (current + previous * (1 - elapsed) <= rule.limit) return { allowed: true }
   return { allowed: false, retryAfterSeconds: secondsUntilRoom({ current, previous }, rule, elapsed) }
 }
 
@@ -82,14 +83,14 @@ export async function hit(payload: Payload, rule: Rule, ip: string, now = Date.n
   return judge(toCounts(rows[0]), rule, now)
 }
 
-/** Says whether one more request would be allowed, without counting it. */
-export async function check(payload: Payload, rule: Rule, ip: string, now = Date.now()): Promise<Verdict> {
-  const key = keyFor(rule, ip)
-  const { start, previous } = windowsAt(rule, now)
-  const { rows } = await db(payload).execute(sql`
-    SELECT
-      SUM(count) FILTER (WHERE start = ${start}) AS current,
-      SUM(count) FILTER (WHERE start = ${previous}) AS previous
-    FROM rate_limits WHERE key = ${key} AND start IN (${start}, ${previous})`)
-  return judge(toCounts(rows[0]), rule, now, 1)
+/**
+ * Takes back one request counted by `hit` at time `at`, for a request that turned out fine
+ * (a correct sign-in). Counting first and refunding later keeps parallel requests from all
+ * slipping through before any of them is counted.
+ */
+export async function refund(payload: Payload, rule: Rule, ip: string, at: number): Promise<void> {
+  const { start } = windowsAt(rule, at)
+  await db(payload).execute(sql`
+    UPDATE rate_limits SET count = count - 1
+    WHERE key = ${keyFor(rule, ip)} AND start = ${start} AND count > 0`)
 }

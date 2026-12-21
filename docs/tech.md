@@ -271,8 +271,8 @@ the API.
 
 Sliding-window limits stored in Postgres (one small table); Upstash only if traffic needs it. Keys use
 a salted hash of the IP, never the raw IP. `src/server/rate-limit.ts`: `hit` counts a request and says
-whether it is allowed, `check` asks without counting; each is one query, and rows older than two days
-are deleted on the way. The IP is the first address in `X-Forwarded-For`, so the host must set that
+whether it is allowed in one query, so parallel requests are each counted before any is let through;
+`refund` gives one back (a correct sign-in). Rows older than two days are deleted on the way. The IP is the first address in `X-Forwarded-For`, so the host must set that
 header itself (checked in phase 6). Calls from server code have no IP and are not limited.
 
 | Route                | Limit                          |

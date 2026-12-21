@@ -1,6 +1,6 @@
 import {
   APIError,
-  type CollectionAfterErrorHook,
+  type CollectionAfterLoginHook,
   type CollectionBeforeOperationHook,
   type CollectionBeforeValidateHook,
   type CollectionConfig,
@@ -8,7 +8,7 @@ import {
 } from 'payload'
 
 import { env } from '../../lib/env'
-import { check, clientIp, hit, limits } from '../../server/rate-limit'
+import { clientIp, hit, limits, refund } from '../../server/rate-limit'
 import { isOwner } from '../access/is-owner'
 
 /** docs/tech.md, "Login and access". */
@@ -29,26 +29,30 @@ const longPassword: CollectionBeforeValidateHook = ({ data, collection, req }) =
   return data
 }
 
+type LoginTry = { ip: string; at: number }
+
 /**
  * Per-IP limit on wrong sign-ins (docs/tech.md, "Rate limits"), on top of the account lock: it also
- * stops guessing across many email addresses. Only failed tries count, so the owner's own sign-ins
- * never use it up. Calls from server code (no IP) are not limited.
+ * stops guessing across many email addresses. Every try is counted before the password is checked,
+ * so parallel tries cannot slip through; a correct sign-in is refunded (below), so the owner's own
+ * sign-ins never use it up. Calls from server code (no IP) are not limited.
  */
 const loginIpLimit: CollectionBeforeOperationHook = async ({ operation, req }) => {
   if (operation !== 'login') return
   const ip = clientIp(req.headers)
   if (!ip) return
-  const verdict = await check(req.payload, limits.login, ip)
+  const at = Date.now()
+  const verdict = await hit(req.payload, limits.login, ip, at)
   if (!verdict.allowed) {
     const wait = Math.ceil(verdict.retryAfterSeconds / 60)
     throw new APIError(`Too many sign-in attempts. Try again in ${wait} minutes.`, 429, undefined, true)
   }
-  req.context.loginIp = ip
+  req.context.loginTry = { ip, at } satisfies LoginTry
 }
 
-/** A sign-in that got past the limit and then failed counts against that IP. */
-const countFailedLogin: CollectionAfterErrorHook = async ({ context, req }) => {
-  if (typeof context.loginIp === 'string') await hit(req.payload, limits.login, context.loginIp)
+const refundGoodLogin: CollectionAfterLoginHook = async ({ context, req }) => {
+  const loginTry = context.loginTry as LoginTry | undefined
+  if (loginTry) await refund(req.payload, limits.login, loginTry.ip, loginTry.at)
 }
 
 /**
@@ -71,7 +75,7 @@ export const Users: CollectionConfig = {
   hooks: {
     beforeValidate: [longPassword],
     beforeOperation: [loginIpLimit],
-    afterError: [countFailedLogin],
+    afterLogin: [refundGoodLogin],
   },
   fields: [],
 }

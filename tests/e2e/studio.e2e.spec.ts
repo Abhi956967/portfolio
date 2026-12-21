@@ -160,6 +160,8 @@ test.describe('Studio', () => {
     const signIn = (data: object, from: string) =>
       api.post('/api/users/login', { data, headers: { 'x-forwarded-for': from } })
 
+    // Correct sign-ins are given back, so they never use up the limit.
+    for (let i = 0; i < 3; i++) expect((await signIn(testUser, ip)).status()).toBe(200)
     for (let i = 0; i < 5; i++) {
       expect(
         (await signIn({ email: 'nobody@example.test', password: 'not-the-password' }, ip)).status(),

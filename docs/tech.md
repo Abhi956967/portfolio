@@ -119,7 +119,7 @@ src/
 │  │                    (article body blocks live in collections/Writing.ts while they are three),
 │  │                    stat.ts, global-defaults.ts
 │  ├─ hooks/            refresh-site.ts (refreshes the public site after a change, v1); update-ai-knowledge.ts (v3)
-│  ├─ theme/            studio.scss, Logo.tsx, Icon.tsx
+│  ├─ theme/            studio.scss (colours, fonts), StudioTheme.tsx (loads them), Logo.tsx, Icon.tsx
 │  ├─ views/            Custom screens, only when agreed: Dashboard, Inbox, VideoManager, Security (v2);
 │  │                    Assistant (v3)
 │  ├─ preview.ts        Preview button and Live Preview: which public page shows each item
@@ -251,7 +251,7 @@ items), 413 `payload_too_large`, 422 `validation_failed`, 429 `rate_limited` (wi
 - **One owner account.** Sign-up is disabled in config. The owner creates the account and the password
   themself.
 - **v1 login:** email and a long password (at least 14 characters), locked for 15 minutes after 5
-  wrong tries, plus an IP rate limit. **v2:** passkey with a 6-digit backup code, after a proof test.
+  wrong tries (`collections/Users.ts`), plus an IP rate limit (phase 4, with the shared limiter). **v2:** passkey with a 6-digit backup code, after a proof test.
 - **Session:** Payload's HTTP-only, `Secure`, `SameSite=Lax` cookie; nothing in `localStorage`.
 - **Studio** is `noindex`, blocked in `robots.txt` and not linked from the site.
 

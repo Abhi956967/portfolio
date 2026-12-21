@@ -16,3 +16,10 @@ const mono = JetBrains_Mono({
 })
 
 export const fontVariables = [serif, sans, mono].map((font) => font.variable).join(' ')
+
+/** The font family names, for Studio's theme, which sets its own CSS variables. */
+export const fontFamilies = {
+  serif: serif.style.fontFamily,
+  sans: sans.style.fontFamily,
+  mono: mono.style.fontFamily,
+}

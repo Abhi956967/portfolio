@@ -94,7 +94,8 @@ src/
 │  ├─ writing/          NoteCard, WritingPage, WritingList (search, filters, pages), WritingRow,
 │  │                    ArticlePage, ArticleBlockView (also used by Privacy), TableOfContents,
 │  │                    filter.ts (filter and time labels)
-│  ├─ contact/          ContactForm, IstClock, contact-schema.ts
+│  ├─ contact/          contact-rules.ts (length caps), contact-schema.ts (zod), contact-route.ts
+│  │                    (POST /api/v1/contact), save-message.ts, Turnstile.tsx (the form is home/ContactList)
 │  ├─ extras/           Extras (holds them, Ctrl K), Modal, CommandMenu, menu-index.ts (entries,
 │  │                    ranked search), ResumeOverlay, WhatsAppButton, AskAiPanel (v3)
 │  ├─ resume/           ResumeDoc (the white page), ResumePage, DownloadPdf
@@ -153,8 +154,8 @@ validate, call one function and shape the response.
 | `media`     | file, alt text, width, height, kind                                                                         | v1      |
 | `projects`  | title, slug (unique), summary, kind, year, cover, tags, demo video, featured (with visual and metrics line for Home), SEO, case study (lede, facts, problem and points, how it works steps, what broke, results and note), status | v1 |
 | `writing`   | title, slug (unique), summary, kind (article, note, video), topic, cover, tags, read minutes, body (Lexical with callout, code and video clip blocks), related case study, date, featured, SEO, status | v1 |
-| `leads`     | name, contact, source, is lead, archived, unread, last message at                                           | v1 (phase 4) |
-| `messages`  | lead, direction (in, out), body, sent at                                                                    | v1 (phase 4) |
+| `leads`     | Studio "Inbox › Contacts": name, contact (email, lower case, unique), source, unread, is lead, archived, last message at, messages (join) | v1 (phase 4) |
+| `messages`  | Studio "Inbox › Messages": lead, direction (in, out), body, sent at, idempotency key (unique; a retry is stored once) | v1 (phase 4) |
 | `rate-limits` | key (rule and keyed hash of the IP), window start, count; unique on key and start; hidden in Studio, closed to the API | v1 (phase 4) |
 | `videos`    | Bunny id, title, duration, poster, chapters, captions, status                                               | v2      |
 | `passkeys`, `sign-ins` | credential, device, last used; method, result, at                                                | v2      |
@@ -232,7 +233,7 @@ database. Real content replaces the samples item by item.
 
 | Method and path              | Caller      | Auth                      | Release | Purpose                                  |
 | ---------------------------- | ----------- | ------------------------- | ------- | ---------------------------------------- |
-| `POST /api/v1/contact`       | Visitor     | Turnstile token           | v1      | Validate, store the lead, email both sides |
+| `POST /api/v1/contact`       | Visitor     | Turnstile token           | v1      | Validate, limit, check Turnstile, store the lead and message (emails in PR 3) |
 | `GET /api/v1/health`         | Uptime check | None                     | v1      | Liveness, no internals                   |
 | `POST /api/v1/uploads/sign`  | Studio      | Owner session             | v2      | Short-lived signed upload URL            |
 | `POST /api/v1/chat`          | Visitor     | Turnstile, then signed cookie | v3  | Answer with sources from published content |
@@ -288,7 +289,11 @@ Baseline:
 
 - Security headers: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`,
   frame-ancestors none.
-- Secrets only in `.env` (git-ignored) or the host's settings; `.env.example` lists names only.
+- Secrets only in `.env` (git-ignored) or the host's settings; `.env.example` lists names only, plus
+  Cloudflare's public Turnstile test keys (always pass; replaced by real keys at launch).
+- Turnstile: the script loads only when the email form opens and stays invisible unless Cloudflare
+  needs a click. The server asks Cloudflare (10 s timeout); if Cloudflare does not answer, the message
+  is refused with 503, never stored unchecked. Tests use the test keys too, so they need the internet.
 - Input validated with zod on the server; rich text rendered from blocks, never raw HTML.
 - No message bodies, tokens or emails in logs.
 - The v3 assistant treats retrieved text as untrusted and has read-only tools.

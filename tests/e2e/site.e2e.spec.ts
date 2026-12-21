@@ -25,17 +25,16 @@ test.describe('Public site', () => {
     ])
   })
 
-  test('the email form opens, and says plainly that nothing was sent', async ({ page }) => {
+  // Sending is checked in studio.e2e.spec.ts, where the message is then found in Studio.
+  test('the email form opens, and only then loads the spam check', async ({ page }) => {
+    const cloudflare = page.locator('script[src*="challenges.cloudflare.com"]')
     await page.goto('/')
+    await expect(cloudflare).toHaveCount(0)
     const email = page.getByRole('button', { name: /Email/ })
     await email.click()
     await expect(email).toHaveAttribute('aria-expanded', 'true')
     await expect(page.getByLabel('Your name')).toBeFocused()
-    await page.getByLabel('Your name').fill('Test Visitor')
-    await page.getByLabel('Your email').fill('visitor@example.test')
-    await page.getByLabel('Message').fill('Hello')
-    await page.getByRole('button', { name: 'Send message' }).click()
-    await expect(page.getByRole('status')).toContainText('nothing was sent')
+    await expect(cloudflare).toHaveCount(1)
   })
 
   test('the demo player waits for a recording', async ({ page }) => {

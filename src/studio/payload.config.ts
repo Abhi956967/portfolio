@@ -5,7 +5,9 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
+import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
+import { Messages } from './collections/Messages'
 import { Projects } from './collections/Projects'
 import { RateLimits } from './collections/RateLimits'
 import { Users } from './collections/Users'
@@ -42,7 +44,7 @@ export default buildConfig({
       providers: ['/theme/StudioTheme#StudioTheme'],
     },
   },
-  collections: [Projects, Writing, Media, Users, RateLimits],
+  collections: [Projects, Writing, Media, Leads, Messages, Users, RateLimits],
   globals: [Home, About, Resume, SiteSettings],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,

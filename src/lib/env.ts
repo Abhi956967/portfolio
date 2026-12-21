@@ -10,6 +10,9 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().url().startsWith('postgres'),
   PAYLOAD_SECRET: z.string().min(32, 'PAYLOAD_SECRET must be at least 32 characters'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default('http://localhost:3000'),
+  /** Cloudflare Turnstile, the contact form's spam check. Public test keys until launch. */
+  TURNSTILE_SITE_KEY: z.string().min(1),
+  TURNSTILE_SECRET_KEY: z.string().min(1),
   /** Set by Next.js itself; 'phase-production-build' while `next build` runs. */
   NEXT_PHASE: z.string().optional(),
   /** Set by Next.js inside its server ('nodejs' or 'edge'); empty in scripts and tests. */

@@ -18,7 +18,7 @@ const policy: ArticleBlock[] = [
   },
   {
     type: 'p',
-    text: 'To stop spam, the form uses Cloudflare Turnstile, which checks that a person is sending it. Ask me any time and I will delete your message.',
+    text: 'To stop spam, the form uses Cloudflare Turnstile, which checks that a person is sending it. It loads only when you open the form. Ask me any time and I will delete your message.',
   },
   { type: 'h2', id: 'links', text: 'WhatsApp, email and LinkedIn' },
   {

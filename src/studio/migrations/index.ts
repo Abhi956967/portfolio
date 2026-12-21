@@ -4,6 +4,7 @@ import * as migration_20261220_175156_content_globals from './20261220_175156_co
 import * as migration_20261220_181228_featured_default from './20261220_181228_featured_default';
 import * as migration_20261220_183251_demo_length from './20261220_183251_demo_length';
 import * as migration_20261221_121230_rate_limits from './20261221_121230_rate_limits';
+import * as migration_20261221_132716_contact_inbox from './20261221_132716_contact_inbox';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261221_121230_rate_limits.up,
     down: migration_20261221_121230_rate_limits.down,
-    name: '20261221_121230_rate_limits'
+    name: '20261221_121230_rate_limits',
+  },
+  {
+    up: migration_20261221_132716_contact_inbox.up,
+    down: migration_20261221_132716_contact_inbox.down,
+    name: '20261221_132716_contact_inbox'
   },
 ];

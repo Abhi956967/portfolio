@@ -21,6 +21,8 @@
     "typecheck": "tsc --noEmit",
     "db:up": "docker compose up -d db mail",
     "db:down": "docker compose stop db",
+    "db:backup": "tsx --env-file-if-exists=.env scripts/backup.ts",
+    "db:restore": "tsx --env-file-if-exists=.env scripts/restore.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:unit": "vitest run tests/unit",

@@ -13,11 +13,13 @@ Read with:
 part 2, demo player, projects, writing, extras, and SEO with accessibility. One gate item is open:
 Lighthouse mobile performance is 90–94 on inner pages but 61–85 on Home, held back by the hero's
 endless motion (voice bars and gold shine). Accessibility, Best Practices and SEO score 100 on every
-page. Phase 3 (content model and Studio v1) is under way: PR 1 added the `projects` and `writing`
+page. Phase 3 (content model and Studio v1) is done: PR 1 added the `projects` and `writing`
 collections, PR 2 the `site-settings`, `home`, `about` and `resume` globals, PR 3 `pnpm seed`
 with the sample content, and PR 4a moved every public page onto Studio data, refreshed on publish.
-PR 4b added draft and live preview, and PR 5 gives Studio the site's colours, fonts and AM logo, locks the
-login after 5 wrong tries and checks the Phase 3 gate in the browser tests. The content track runs in parallel.
+PR 4b added draft and live preview, and PR 5 gave Studio the site's colours, fonts and AM logo, locked the
+login after 5 wrong tries and checked the Phase 3 gate in the browser tests. Phase 4 (contact form) is under
+way in three PRs: PR 1 adds the Postgres rate limiter, first used on the Studio login per IP; PR 2 the
+form, `leads` and `messages`; PR 3 the emails. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -113,7 +115,8 @@ drafts never show publicly, and settings changes (badge, skills, contact facts) 
 
 1. `leads` and `messages` collections. Validation, spam check (Turnstile test keys locally), rate
    limit, store the lead and the message. The same rate limiter also guards the Studio login per IP.
-2. Emails to owner and visitor through the email adapter: Mailpit locally, Resend when online.
+2. Emails to owner and visitor through the email adapter: Mailpit locally, Resend when online. The
+   visitor gets a short fixed note that never repeats their text.
 3. Messages appear in Studio as a list.
 
 Gate: a message sent from the site shows in Studio and in Mailpit; repeated sends are blocked by the
@@ -238,6 +241,10 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Demo chapters belong to the project; Home picks which project's demo it plays                                | Home and the case study show the same player and chapters            |
 | 20 Dec 2026 | `pnpm seed` fills only empty spots and never runs in production                                            | Safe to rerun; real content is never overwritten by samples          |
 | 21 Dec 2026 | Live preview reloads the real page on each save or autosave (server rendered), shown for projects, writing, Home and About; it opens with the Live Preview button | One way to render pages; no second copy of the page logic in the browser |
+| 21 Dec 2026 | Phase 4 in three PRs: rate limiter (and the per-IP login limit); form, `leads`, `messages` and Turnstile; emails | Small PRs; the limiter comes first because both the form and the login need it |
+| 21 Dec 2026 | The visitor's email is a short fixed note that never repeats what they wrote | Anyone can type someone else's address; a note with no visitor text cannot carry spam |
+| 21 Dec 2026 | Turnstile loads only when the email form opens | Visitors who never write call no third party, and Home stays as fast |
+| 21 Dec 2026 | The per-IP login limit counts only failed sign-ins | The owner's own sign-ins never use it up; it still stops guessing across many emails |
 | 21 Dec 2026 | The per-IP Studio login limit moves to phase 4 and uses the rate limiter built for the contact form; PR 5 ships the account lock (5 wrong tries, 15 minutes) and the 14-character password | Build the limiter once; the account lock already stops password guessing |
 | 21 Dec 2026 | Studio theme: Payload's grey scale is remixed from the site's colours (Ivory Gold light, Sapphire dark), headings in Marcellus, body in DM Sans, the AM monogram as logo | Studio and site look like one product with a small CSS file, no custom screens |
 | 21 Dec 2026 | Draft preview needs the Studio login and ends on sign out; a "Draft preview · Exit" bar shows while it is on | Drafts stay private even if the draft-mode cookie is left in a browser |

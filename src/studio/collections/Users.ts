@@ -1,6 +1,14 @@
-import { type CollectionBeforeValidateHook, type CollectionConfig, ValidationError } from 'payload'
+import {
+  APIError,
+  type CollectionAfterErrorHook,
+  type CollectionBeforeOperationHook,
+  type CollectionBeforeValidateHook,
+  type CollectionConfig,
+  ValidationError,
+} from 'payload'
 
 import { env } from '../../lib/env'
+import { check, clientIp, hit, limits } from '../../server/rate-limit'
 import { isOwner } from '../access/is-owner'
 
 /** docs/tech.md, "Login and access". */
@@ -22,6 +30,28 @@ const longPassword: CollectionBeforeValidateHook = ({ data, collection, req }) =
 }
 
 /**
+ * Per-IP limit on wrong sign-ins (docs/tech.md, "Rate limits"), on top of the account lock: it also
+ * stops guessing across many email addresses. Only failed tries count, so the owner's own sign-ins
+ * never use it up. Calls from server code (no IP) are not limited.
+ */
+const loginIpLimit: CollectionBeforeOperationHook = async ({ operation, req }) => {
+  if (operation !== 'login') return
+  const ip = clientIp(req.headers)
+  if (!ip) return
+  const verdict = await check(req.payload, limits.login, ip)
+  if (!verdict.allowed) {
+    const wait = Math.ceil(verdict.retryAfterSeconds / 60)
+    throw new APIError(`Too many sign-in attempts. Try again in ${wait} minutes.`, 429, undefined, true)
+  }
+  req.context.loginIp = ip
+}
+
+/** A sign-in that got past the limit and then failed counts against that IP. */
+const countFailedLogin: CollectionAfterErrorHook = async ({ context, req }) => {
+  if (typeof context.loginIp === 'string') await hit(req.payload, limits.login, context.loginIp)
+}
+
+/**
  * The owner's account. There is no sign-up: Studio's "create first user" screen works only while
  * there are no users, and after that only a signed-in owner can add one.
  */
@@ -38,6 +68,10 @@ export const Users: CollectionConfig = {
       secure: new URL(env.NEXT_PUBLIC_SITE_URL).protocol === 'https:',
     },
   },
-  hooks: { beforeValidate: [longPassword] },
+  hooks: {
+    beforeValidate: [longPassword],
+    beforeOperation: [loginIpLimit],
+    afterError: [countFailedLogin],
+  },
   fields: [],
 }

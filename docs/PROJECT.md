@@ -16,7 +16,7 @@ endless motion (voice bars and gold shine). Accessibility, Best Practices and SE
 page. Phase 3 (content model and Studio v1) is under way: PR 1 added the `projects` and `writing`
 collections, PR 2 the `site-settings`, `home`, `about` and `resume` globals, PR 3 `pnpm seed`
 with the sample content, and PR 4a moved every public page onto Studio data, refreshed on publish.
-PR 4b (draft and live preview) is next. The content track runs in parallel.
+PR 4b adds draft and live preview; PR 5 (Studio theme, login lock, gate check) is next. The content track runs in parallel.
 
 ## 1. Direction (agreed 20 Dec 2026)
 
@@ -235,6 +235,8 @@ Newest first. Full history of each decision is in git.
 | 20 Dec 2026 | Globals save straight to the live site, with the last 20 saves kept; no drafts                              | Settings changes should show at once; history allows an undo         |
 | 20 Dec 2026 | Demo chapters belong to the project; Home picks which project's demo it plays                                | Home and the case study show the same player and chapters            |
 | 20 Dec 2026 | `pnpm seed` fills only empty spots and never runs in production                                            | Safe to rerun; real content is never overwritten by samples          |
+| 21 Dec 2026 | Live preview reloads the real page on each save or autosave (server rendered), shown for projects, writing, Home and About; it opens with the Live Preview button | One way to render pages; no second copy of the page logic in the browser |
+| 21 Dec 2026 | Draft preview needs the Studio login and ends on sign out; a "Draft preview · Exit" bar shows while it is on | Drafts stay private even if the draft-mode cookie is left in a browser |
 | 21 Dec 2026 | Phase 3 PR 4 split: 4a pages read Studio and refresh on publish; 4b draft and live preview (`@payloadcms/live-preview-react`) | Smaller PRs to review; owner choice |
 | 21 Dec 2026 | A publish, unpublish, delete or settings save refreshes the whole public site, not single tags | Every page carries the quick menu (all titles) and settings, so almost any change touches every page; the site is small |
 | 21 Dec 2026 | Case study sections left empty in Studio are hidden; the demo shows when a project has a video or planned chapters (new field: planned demo length) | Real write-ups can start small; no empty headings |

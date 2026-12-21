@@ -32,6 +32,7 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: false,
     timeout: 240_000,
-    env: { DATABASE_URL: TEST_DATABASE_URL, NODE_ENV: 'production' },
+    // The site address matches the test server, so Studio's live preview frame opens this build.
+    env: { DATABASE_URL: TEST_DATABASE_URL, NODE_ENV: 'production', NEXT_PUBLIC_SITE_URL: baseURL },
   },
 })

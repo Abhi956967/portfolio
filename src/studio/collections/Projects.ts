@@ -6,6 +6,7 @@ import { coverOptions, draftVersions } from '../fields/options'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { refreshOnChange, refreshOnDelete } from '../hooks/refresh-site'
+import { previewButton } from '../preview'
 import { statFields } from '../fields/stat'
 
 /**
@@ -18,6 +19,7 @@ export const Projects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'kind', 'year', 'featured', '_status', 'updatedAt'],
     group: 'Content',
+    preview: previewButton('projects'),
   },
   defaultSort: '-year',
   access: { read: publishedOnly, create: isOwner, update: isOwner, delete: isOwner, readVersions: isOwner },

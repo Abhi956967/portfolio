@@ -44,7 +44,7 @@ Rules that hold everywhere:
 | Language        | TypeScript 6 strict everywhere, including config files. JavaScript only where a tool generates it |
 | Framework       | Next.js 16.4 (Turbopack), React 19.3                                   |
 | Styling         | Tailwind CSS v4 on the public site; design colours as a Tailwind theme in `src/styles/globals.css` |
-| CMS             | Payload 3 in the same app, Studio at `/studio`, Lexical editor, GraphQL off |
+| CMS             | Payload 3 in the same app, Studio at `/studio`, Lexical editor, live preview (`@payloadcms/live-preview-react`), GraphQL off |
 | Database        | Postgres 17 + pgvector (Docker locally, Neon online)                   |
 | Settings        | Checked with zod at startup in `src/lib/env.ts`                        |
 | Lint and format | ESLint 9 (Next.js rules, config in TypeScript) and Prettier            |
@@ -104,6 +104,7 @@ src/
 │  │                    (and Section), SeeAll, TextLink, Crumbs, PageHero, Pager, CopyButton,
 │  │                    Stats, StepList, PointColumns, Cover, Monogram, ThemeToggle, VoiceWave,
 │  │                    IstClock, icons, useMotionTicker (looping timers that pause off screen)
+│  ├─ preview/          preview-mode.ts (enter and exit draft preview), PreviewBar
 │  └─ data/             Studio reads: payload.ts (client, visitor access, rows and file helpers),
 │                       content.ts (shapes and helpers safe in the browser), get-settings.ts,
 │                       get-site-info.ts, get-projects.ts, get-writing.ts, get-home.ts
@@ -121,6 +122,7 @@ src/
 │  ├─ theme/            studio.scss, Logo.tsx, Icon.tsx
 │  ├─ views/            Custom screens, only when agreed: Dashboard, Inbox, VideoManager, Security (v2);
 │  │                    Assistant (v3)
+│  ├─ preview.ts        Preview button and Live Preview: which public page shows each item
 │  └─ seed/             `pnpm seed`: content.ts (sample content in Studio's shape), lexical.ts
 │                       (rich text builders), seed.ts (fills only what is missing), run.ts
 ├─ server/              Server-only code: email.ts, storage.ts, spam-check.ts, rate-limit.ts, http.ts,
@@ -211,6 +213,12 @@ database. Real content replaces the samples item by item.
   Autosaved drafts refresh nothing. Outside the Next.js server (seed, tests) the hook does nothing.
 - Client components receive data as props or through `SiteContext` (settings, resume, quick menu
   entries); they import only types and helpers from `content.ts`, never the Payload client.
+- **Preview.** Studio's Preview button and Live Preview panel open `/preview?path=…`. It checks the
+  Studio login (401 without it), turns on Next.js draft mode and goes to the page. While draft mode
+  is on and the login is still valid, the getters read the latest drafts; signing out ends it. A
+  "Draft preview · Exit" bar shows on every page, and inside Live Preview the page reloads its data
+  after each save or autosave (`RefreshRouteOnSave`). Globals have no drafts, so their preview shows
+  the last save. Lists leave out untitled drafts (no slug yet).
 - `next build` reads the database: locally the development one, in CI and the browser tests the
   test database after migrations and the seed.
 

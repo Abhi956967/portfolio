@@ -17,7 +17,10 @@ export async function loadBrandFont(text: string): Promise<ArrayBuffer | null> {
   }
 }
 
-/** The font list for ImageResponse: Marcellus when it loaded, otherwise none. */
+/**
+ * The font list for ImageResponse: Marcellus when it loaded. Otherwise undefined, not [], because
+ * an empty list replaces the tool's own font and the image fails with "No fonts are loaded".
+ */
 export function brandFonts(data: ArrayBuffer | null) {
-  return data ? [{ name: 'Marcellus', data, style: 'normal' as const, weight: 400 as const }] : []
+  return data ? [{ name: 'Marcellus', data, style: 'normal' as const, weight: 400 as const }] : undefined
 }

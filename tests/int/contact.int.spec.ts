@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { postContact } from '@/site/contact/contact-route'
 
 import { mailTo } from '../helpers/mailpit'
+import { freshIp } from '../helpers/test-ip'
 
 // Uses Cloudflare's always-pass Turnstile test keys from .env, so it needs the internet, and
 // reads the emails from Mailpit (pnpm db:up; a service in CI).
@@ -14,7 +15,7 @@ const email = `priya@${domain}`
 const owner = `owner@${domain}`
 let ownerBefore: string | null | undefined
 // A fresh address per run: the 5-an-hour limit remembers earlier runs.
-const runIp = `203.0.113.${Date.now() % 250}`
+const runIp = freshIp()
 
 function send(body: unknown, ip = runIp) {
   return postContact(
@@ -107,7 +108,7 @@ describe('POST /api/v1/contact', { timeout: 20_000 }, () => {
   })
 
   it('allows 5 messages an hour from one address, then answers 429 with Retry-After', async () => {
-    const ip = `198.51.100.${(Date.now() + 1) % 250}`
+    const ip = freshIp()
     for (let i = 0; i < 5; i++) expect((await send(message(`Limit ${i}`), ip)).status).toBe(201)
     const blocked = await send(message('One too many'), ip)
     expect(blocked.status).toBe(429)

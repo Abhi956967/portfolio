@@ -7,6 +7,7 @@ import { coverOptions, draftVersions } from '../fields/options'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { refreshOnChange, refreshOnDelete } from '../hooks/refresh-site'
+import { previewButton } from '../preview'
 
 /** The three extra pieces an article page shows besides normal text. */
 const bodyBlocks: Block[] = [
@@ -48,6 +49,7 @@ export const Writing: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'kind', 'topic', 'publishedAt', '_status'],
     group: 'Content',
+    preview: previewButton('writing'),
   },
   defaultSort: '-publishedAt',
   access: { read: publishedOnly, create: isOwner, update: isOwner, delete: isOwner, readVersions: isOwner },

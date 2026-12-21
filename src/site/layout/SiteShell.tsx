@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react'
 
+import { env } from '@/lib/env'
+
 import { getProjects } from '@/site/data/get-projects'
 import { getSiteInfo } from '@/site/data/get-site-info'
 import { getWriting } from '@/site/data/get-writing'
+import { isPreview } from '@/site/data/payload'
 import { Extras } from '@/site/extras/Extras'
 import { buildMenu } from '@/site/extras/menu-index'
+import { PreviewBar } from '@/site/preview/PreviewBar'
 
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -14,7 +18,12 @@ import { SiteProvider } from './SiteContext'
 
 /** Every public page: skip link, paper grain, header, the page itself, footer, and the extras (quick menu, resume preview, WhatsApp). */
 export async function SiteShell({ children }: { children: ReactNode }) {
-  const [info, projects, writing] = await Promise.all([getSiteInfo(), getProjects(), getWriting()])
+  const [info, projects, writing, preview] = await Promise.all([
+    getSiteInfo(),
+    getProjects(),
+    getWriting(),
+    isPreview(),
+  ])
   return (
     <SiteProvider value={{ ...info, menu: buildMenu(projects, writing) }}>
       <Extras>
@@ -30,6 +39,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         <Footer info={info} />
         <RevealOnScroll />
         <PauseOffscreenMotion />
+        {preview && <PreviewBar serverURL={env.NEXT_PUBLIC_SITE_URL} />}
       </Extras>
     </SiteProvider>
   )

@@ -13,6 +13,7 @@ import { About } from './globals/About'
 import { Home } from './globals/Home'
 import { Resume } from './globals/Resume'
 import { SiteSettings } from './globals/SiteSettings'
+import { livePreview } from './preview'
 import { env } from '../lib/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -33,6 +34,7 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    livePreview,
   },
   collections: [Projects, Writing, Media, Users],
   globals: [Home, About, Resume, SiteSettings],

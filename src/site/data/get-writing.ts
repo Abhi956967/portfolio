@@ -4,7 +4,7 @@ import { cache } from 'react'
 import type { Writing as WritingDoc } from '@/studio/payload-types'
 
 import type { Writing } from './content'
-import { asVisitor, payload } from './payload'
+import { hasSlug, payload, readAs } from './payload'
 
 /** A Studio writing document in the shape the site uses (exported for tests). */
 export function toWriting(doc: WritingDoc): Writing {
@@ -32,10 +32,11 @@ export const getWriting = cache(async (): Promise<Writing[]> => {
   const { docs } = await client.find({
     collection: 'writing',
     sort: '-publishedAt',
+    where: hasSlug,
     pagination: false,
     depth: 1,
     select: { body: false },
-    ...asVisitor,
+    ...(await readAs()),
   })
   return docs.map((doc) => toWriting(doc as WritingDoc))
 })
@@ -48,7 +49,7 @@ export const getWritingItem = cache(async (slug: string): Promise<Writing | unde
     where: { slug: { equals: slug } },
     limit: 1,
     depth: 1,
-    ...asVisitor,
+    ...(await readAs()),
   })
   return docs[0] && toWriting(docs[0])
 })

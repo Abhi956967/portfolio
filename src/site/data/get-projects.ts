@@ -3,7 +3,7 @@ import { cache } from 'react'
 import type { Project as ProjectDoc } from '@/studio/payload-types'
 
 import type { CaseStudy, Demo, Project } from './content'
-import { asVisitor, fileUrl, payload, rowsOf } from './payload'
+import { fileUrl, hasSlug, payload, readAs, rowsOf } from './payload'
 
 /** Fallback length when chapters are planned but no length was given. */
 const DEFAULT_DEMO_LENGTH = 120
@@ -51,9 +51,10 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   const { docs } = await client.find({
     collection: 'projects',
     sort: ['-year', 'createdAt'],
+    where: hasSlug,
     pagination: false,
     depth: 1,
-    ...asVisitor,
+    ...(await readAs()),
   })
   return docs.map(toProject)
 })

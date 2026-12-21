@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -47,6 +48,14 @@ export default buildConfig({
   collections: [Projects, Writing, Media, Leads, Messages, Users, RateLimits],
   globals: [Home, About, Resume, SiteSettings],
   editor: lexicalEditor(),
+  // Contact form emails. SMTP to Mailpit on this laptop and in CI; Resend replaces it at launch.
+  // skipVerify: the app and builds start even when Mailpit is not running.
+  email: nodemailerAdapter({
+    defaultFromAddress: env.EMAIL_FROM,
+    defaultFromName: 'Abhishek Maurya',
+    skipVerify: true,
+    transportOptions: { host: env.SMTP_HOST, port: env.SMTP_PORT, secure: false },
+  }),
   secret: env.PAYLOAD_SECRET,
   // GraphQL is off: nothing needs it and it widens the attack surface.
   graphQL: {

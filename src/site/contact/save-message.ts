@@ -26,10 +26,10 @@ async function upsertLead(payload: Payload, { name, email }: ContactInput, now: 
 
 /**
  * Stores a contact form message under its sender. Safe to call twice with the same key: the second
- * call stores nothing. Returns whether this call stored it.
+ * call stores nothing. Returns the sender's id when this call stored it, otherwise null.
  */
-export async function saveMessage(payload: Payload, input: ContactInput): Promise<boolean> {
-  if (await alreadySaved(payload, input.key)) return false
+export async function saveMessage(payload: Payload, input: ContactInput): Promise<number | null> {
+  if (await alreadySaved(payload, input.key)) return null
   const now = new Date().toISOString()
   const lead = await upsertLead(payload, input, now)
   try {
@@ -37,10 +37,10 @@ export async function saveMessage(payload: Payload, input: ContactInput): Promis
       collection: 'messages',
       data: { lead: lead.id, direction: 'in', body: input.message, sentAt: now, idempotencyKey: input.key },
     })
-    return true
+    return lead.id
   } catch (error) {
     // Two copies at the same moment: the unique key let one in, and that is the one we wanted.
-    if (await alreadySaved(payload, input.key)) return false
+    if (await alreadySaved(payload, input.key)) return null
     throw error
   }
 }

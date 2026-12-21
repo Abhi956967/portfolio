@@ -1,4 +1,4 @@
-# Local development database: Postgres 17 with pgvector (for the AI assistant).
+# Local development database: Postgres 17 with pgvector (for the AI assistant), and Mailpit.
 # Start: docker compose up -d db    Stop: docker compose stop db
 services:
   db:
@@ -16,5 +16,13 @@ services:
       test: ['CMD-SHELL', 'pg_isready -U portfolio']
       interval: 5s
       retries: 10
+  # Local inbox for the contact form's emails (docs/tech.md, "Local stand-ins"). Nothing leaves
+  # the laptop. Read them at http://localhost:8025. Start: docker compose up -d mail
+  mail:
+    image: axllent/mailpit:v1.29
+    restart: unless-stopped
+    ports:
+      - '1025:1025'
+      - '8025:8025'
 volumes:
   pgdata:

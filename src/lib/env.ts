@@ -13,6 +13,10 @@ export const envSchema = z.object({
   /** Cloudflare Turnstile, the contact form's spam check. Public test keys until launch. */
   TURNSTILE_SITE_KEY: z.string().min(1),
   TURNSTILE_SECRET_KEY: z.string().min(1),
+  /** Outgoing email. Locally Mailpit (docker compose); Resend takes over at launch (phase 6). */
+  SMTP_HOST: z.string().default('127.0.0.1'),
+  SMTP_PORT: z.coerce.number().int().positive().default(1025),
+  EMAIL_FROM: z.email().default('no-reply@abhishekmaurya.dev'),
   /** Set by Next.js itself; 'phase-production-build' while `next build` runs. */
   NEXT_PHASE: z.string().optional(),
   /** Set by Next.js inside its server ('nodejs' or 'edge'); empty in scripts and tests. */

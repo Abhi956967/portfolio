@@ -4,10 +4,15 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { postContact } from '@/site/contact/contact-route'
 
-// Uses Cloudflare's always-pass Turnstile test keys from .env, so it needs the internet.
+import { mailTo } from '../helpers/mailpit'
+
+// Uses Cloudflare's always-pass Turnstile test keys from .env, so it needs the internet, and
+// reads the emails from Mailpit (pnpm db:up; a service in CI).
 let payload: Payload
 const domain = `${Date.now().toString(36)}.contact-test.example`
 const email = `priya@${domain}`
+const owner = `owner@${domain}`
+let ownerBefore: string | null | undefined
 // A fresh address per run: the 5-an-hour limit remembers earlier runs.
 const runIp = `203.0.113.${Date.now() % 250}`
 
@@ -37,12 +42,16 @@ const messagesHere = async () => {
   })
 }
 
-describe('POST /api/v1/contact', () => {
+// Cloudflare's first answer can take several seconds, so each test may take up to 20.
+describe('POST /api/v1/contact', { timeout: 20_000 }, () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
+    ownerBefore = (await payload.findGlobal({ slug: 'site-settings' })).email
+    await payload.updateGlobal({ slug: 'site-settings', data: { email: owner } })
   })
 
   afterAll(async () => {
+    await payload.updateGlobal({ slug: 'site-settings', data: { email: ownerBefore ?? null } })
     const { docs } = await leadsHere()
     const ids = docs.map((d) => d.id)
     await payload.delete({ collection: 'messages', where: { lead: { in: ids } } })
@@ -67,6 +76,26 @@ describe('POST /api/v1/contact', () => {
       'Can we talk this week?',
       'Sent twice by a double click.',
     ])
+  })
+
+  it('emails the owner the message, and the visitor a fixed note that repeats nothing they typed', async () => {
+    const toOwner = (await mailTo(owner)).find((mail) => mail.text.includes('Can we talk this week?'))
+    expect(toOwner).toMatchObject({ subject: 'New message from Priya S.', replyTo: [email] })
+
+    const toVisitor = await mailTo(email)
+    expect(toVisitor[0]?.subject).toBe('Thanks for your message')
+    for (const mail of toVisitor) {
+      expect(mail.text).not.toContain('Priya')
+      expect(mail.text).not.toContain('Can we talk')
+    }
+  })
+
+  it('sends nothing again for a retry with the same key', async () => {
+    const before = (await mailTo(email)).length
+    const retry = message('A retry must not email twice.')
+    await send(retry)
+    await send(retry)
+    expect(await mailTo(email)).toHaveLength(before + 1)
   })
 
   it('answers bad input with the shared error shape', async () => {

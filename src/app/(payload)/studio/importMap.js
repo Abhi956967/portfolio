@@ -22,6 +22,9 @@ import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b99
 import { UploadFeatureClient as UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { Icon as Icon_d5fc23fecd354f96e83e1ba00ef5fe24 } from '../../../studio/theme/Icon'
+import { Logo as Logo_951cffcaf4024ad061653c5fb0bb2009 } from '../../../studio/theme/Logo'
+import { StudioTheme as StudioTheme_83bd28d4cd683d11c520471d88fd5166 } from '../../../studio/theme/StudioTheme'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -50,5 +53,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#UploadFeatureClient": UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "/theme/Icon#Icon": Icon_d5fc23fecd354f96e83e1ba00ef5fe24,
+  "/theme/Logo#Logo": Logo_951cffcaf4024ad061653c5fb0bb2009,
+  "/theme/StudioTheme#StudioTheme": StudioTheme_83bd28d4cd683d11c520471d88fd5166,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

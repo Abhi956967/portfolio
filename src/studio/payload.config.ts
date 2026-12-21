@@ -35,6 +35,11 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     livePreview,
+    // Our colours, fonts and logo (src/studio/theme). Paths are read by the import map.
+    components: {
+      graphics: { Logo: '/theme/Logo#Logo', Icon: '/theme/Icon#Icon' },
+      providers: ['/theme/StudioTheme#StudioTheme'],
+    },
   },
   collections: [Projects, Writing, Media, Users],
   globals: [Home, About, Resume, SiteSettings],

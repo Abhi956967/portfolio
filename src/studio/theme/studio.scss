@@ -1,0 +1,120 @@
+// Studio in the site's colours (docs/design.md, "Studio look"). Payload draws everything from one
+// grey scale, --color-base-0 (lightest) to --color-base-1000 (darkest); light mode uses it as is and
+// dark mode reads it backwards. So each theme gets its own scale, mixed from the site's colours in
+// src/styles/globals.css (keep the values in step). Plain CSS here wins over Payload's own layer.
+
+// A scale from `$from` at 0 to `$to` at `$at`, then on towards `$end` up to 1000.
+@mixin scale($from, $to, $at, $end) {
+  @for $i from 0 through 20 {
+    $n: $i * 50;
+    @if $n <= $at {
+      --color-base-#{$n}: color-mix(in srgb, #{$to} #{calc($n / $at * 100%)}, #{$from});
+    } @else {
+      --color-base-#{$n}: color-mix(in srgb, #{$end} #{calc(($n - $at) / (1000 - $at) * 100%)}, #{$to});
+    }
+  }
+}
+
+:root {
+  // Ivory Gold: ivory paper to navy ink (text is step 800).
+  @include scale(#faf7f0, #101b33, 800, #04070e);
+  --studio-accent: #8c6a2a;
+  --font-body: var(--studio-sans);
+  --font-serif: var(--studio-serif);
+  --font-mono: var(--studio-mono);
+  --accessibility-outline: 2px solid var(--studio-accent);
+}
+
+html[data-theme='dark'] {
+  // Sapphire: night blue at step 900 (the page) to cool white at 0 (the text).
+  @include scale(#eef1f8, #060a14, 900, #020408);
+  --studio-accent: #cdaf74;
+}
+
+// Headings in Marcellus, as on the site.
+h1,
+h2,
+.doc-header__title,
+.collection-list__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+// Links and the current nav item pick up the gold.
+a:hover,
+.nav__link--active,
+.nav-group__toggle:hover {
+  color: var(--studio-accent);
+}
+
+// The AM monogram, the same gold ring as the site's.
+.studio-monogram {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font: 14px var(--font-serif);
+  color: var(--theme-text);
+  background: radial-gradient(
+    circle at 30% 25%,
+    color-mix(in srgb, var(--studio-accent) 16%, transparent),
+    transparent 70%
+  );
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 1px;
+    background: conic-gradient(
+      from 210deg,
+      var(--studio-accent),
+      var(--theme-text),
+      var(--studio-accent),
+      color-mix(in srgb, var(--studio-accent) 30%, transparent),
+      var(--studio-accent)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+.studio-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  strong {
+    display: block;
+    font: 26px/1.1 var(--font-serif);
+    font-weight: 400;
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--theme-elevation-500);
+  }
+}
+
+// The small logo in the top bar: Payload leaves an 18 px slot, too small for the two letters.
+.step-nav__home {
+  width: 28px;
+  height: 28px;
+}
+
+.studio-monogram--small {
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+}

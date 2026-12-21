@@ -106,4 +106,51 @@ test.describe('Studio', () => {
     await expect.poll(async () => (await page.request.get(caseStudy)).status()).toBe(404)
     await expect.poll(listed).toBe(false)
   })
+  // Phase 3 gate (docs/PROJECT.md): changes made in Studio reach the site, and only while published.
+  test('a featured project shows on Home and All projects, and unpublishing hides it', async () => {
+    const shows = async (path: string) =>
+      (await (await page.request.get(path)).text()).includes('E2E featured gate')
+    const created = await page.request.post('/api/projects', {
+      data: {
+        title: 'E2E featured gate',
+        summary: 'Made by the gate test.',
+        kind: 'RAG',
+        year: 2026,
+        cover: 'grid',
+        tags: 'Test',
+        featured: true,
+        visual: 'doc',
+        metrics: 'Test metrics',
+        _status: 'published',
+      },
+    })
+    expect(created.ok()).toBe(true)
+    const { doc } = (await created.json()) as { doc: { id: number } }
+    await expect.poll(() => shows('/')).toBe(true)
+    await expect.poll(() => shows('/projects')).toBe(true)
+
+    expect((await page.request.patch(`/api/projects/${doc.id}`, { data: { _status: 'draft' } })).ok()).toBe(
+      true,
+    )
+    await expect.poll(() => shows('/')).toBe(false)
+    await expect.poll(() => shows('/projects')).toBe(false)
+    expect((await page.request.delete(`/api/projects/${doc.id}`)).ok()).toBe(true)
+  })
+
+  test('site settings changes show on the site at once', async () => {
+    const settings = '/api/globals/site-settings'
+    const before = (await (await page.request.get(settings)).json()) as {
+      statusText: string
+      replyTime: string
+    }
+    const change = { statusText: 'E2E badge text', replyTime: 'E2E reply time' }
+    expect((await page.request.post(settings, { data: change })).ok()).toBe(true)
+    const home = async () => (await page.request.get('/')).text()
+    await expect.poll(home).toContain(change.statusText)
+    expect(await home()).toContain(change.replyTime)
+
+    const restore = { statusText: before.statusText, replyTime: before.replyTime }
+    expect((await page.request.post(settings, { data: restore })).ok()).toBe(true)
+    await expect.poll(home).not.toContain(change.statusText)
+  })
 })

@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   headers: async () => securityHeaders,
+  // No "X-Powered-By: Next.js, Payload": it tells an attacker which stack to try. Payload honours this too.
+  poweredByHeader: false,
   turbopack: {
     root: path.resolve(dirname),
   },

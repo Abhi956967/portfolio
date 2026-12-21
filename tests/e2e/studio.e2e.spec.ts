@@ -1,6 +1,7 @@
 import { test, expect, Page } from '@playwright/test'
 import { login } from '../helpers/login'
 import { mailTo } from '../helpers/mailpit'
+import { freshIp } from '../helpers/test-ip'
 import { seedTestUser, cleanupTestUser, testUser } from '../helpers/seedUser'
 
 test.describe('Studio', () => {
@@ -156,7 +157,7 @@ test.describe('Studio', () => {
   })
   test('Studio sign-in answers 429 after 5 wrong tries from one address', async ({ playwright }) => {
     // A fresh made-up address per run; wrong tries use an unknown email so no account gets locked.
-    const ip = `198.51.100.${Date.now() % 250}`
+    const ip = freshIp()
     const api = await playwright.request.newContext({ baseURL: page.url() })
     const signIn = (data: object, from: string) =>
       api.post('/api/users/login', { data, headers: { 'x-forwarded-for': from } })
@@ -191,7 +192,7 @@ test.describe('Studio', () => {
       // A made-up address per run, so the 5-an-hour limit never trips on repeated runs.
       const visitor = await browser.newContext({
         baseURL: testInfo.project.use.baseURL,
-        extraHTTPHeaders: { 'x-forwarded-for': `198.51.100.${Date.now() % 250}` },
+        extraHTTPHeaders: { 'x-forwarded-for': freshIp() },
       })
       const home = await visitor.newPage()
       await home.goto('/#talk')

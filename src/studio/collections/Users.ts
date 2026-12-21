@@ -1,6 +1,14 @@
-import { type CollectionBeforeValidateHook, type CollectionConfig, ValidationError } from 'payload'
+import {
+  APIError,
+  type CollectionAfterLoginHook,
+  type CollectionBeforeOperationHook,
+  type CollectionBeforeValidateHook,
+  type CollectionConfig,
+  ValidationError,
+} from 'payload'
 
 import { env } from '../../lib/env'
+import { clientIp, hit, limits, refund } from '../../server/rate-limit'
 import { isOwner } from '../access/is-owner'
 
 /** docs/tech.md, "Login and access". */
@@ -21,6 +29,32 @@ const longPassword: CollectionBeforeValidateHook = ({ data, collection, req }) =
   return data
 }
 
+type LoginTry = { ip: string; at: number }
+
+/**
+ * Per-IP limit on wrong sign-ins (docs/tech.md, "Rate limits"), on top of the account lock: it also
+ * stops guessing across many email addresses. Every try is counted before the password is checked,
+ * so parallel tries cannot slip through; a correct sign-in is refunded (below), so the owner's own
+ * sign-ins never use it up. Calls from server code (no IP) are not limited.
+ */
+const loginIpLimit: CollectionBeforeOperationHook = async ({ operation, req }) => {
+  if (operation !== 'login') return
+  const ip = clientIp(req.headers)
+  if (!ip) return
+  const at = Date.now()
+  const verdict = await hit(req.payload, limits.login, ip, at)
+  if (!verdict.allowed) {
+    const wait = Math.ceil(verdict.retryAfterSeconds / 60)
+    throw new APIError(`Too many sign-in attempts. Try again in ${wait} minutes.`, 429, undefined, true)
+  }
+  req.context.loginTry = { ip, at } satisfies LoginTry
+}
+
+const refundGoodLogin: CollectionAfterLoginHook = async ({ context, req }) => {
+  const loginTry = context.loginTry as LoginTry | undefined
+  if (loginTry) await refund(req.payload, limits.login, loginTry.ip, loginTry.at)
+}
+
 /**
  * The owner's account. There is no sign-up: Studio's "create first user" screen works only while
  * there are no users, and after that only a signed-in owner can add one.
@@ -38,6 +72,10 @@ export const Users: CollectionConfig = {
       secure: new URL(env.NEXT_PUBLIC_SITE_URL).protocol === 'https:',
     },
   },
-  hooks: { beforeValidate: [longPassword] },
+  hooks: {
+    beforeValidate: [longPassword],
+    beforeOperation: [loginIpLimit],
+    afterLogin: [refundGoodLogin],
+  },
   fields: [],
 }

@@ -153,4 +153,24 @@ test.describe('Studio', () => {
     expect((await page.request.post(settings, { data: restore })).ok()).toBe(true)
     await expect.poll(home).not.toContain(change.statusText)
   })
+  test('Studio sign-in answers 429 after 5 wrong tries from one address', async ({ playwright }) => {
+    // A fresh made-up address per run; wrong tries use an unknown email so no account gets locked.
+    const ip = `198.51.100.${Date.now() % 250}`
+    const api = await playwright.request.newContext({ baseURL: page.url() })
+    const signIn = (data: object, from: string) =>
+      api.post('/api/users/login', { data, headers: { 'x-forwarded-for': from } })
+
+    // Correct sign-ins are given back, so they never use up the limit.
+    for (let i = 0; i < 3; i++) expect((await signIn(testUser, ip)).status()).toBe(200)
+    for (let i = 0; i < 5; i++) {
+      expect(
+        (await signIn({ email: 'nobody@example.test', password: 'not-the-password' }, ip)).status(),
+      ).toBe(401)
+    }
+    const blocked = await signIn(testUser, ip)
+    expect(blocked.status()).toBe(429)
+    expect(await blocked.text()).toContain('Too many sign-in attempts')
+    expect((await signIn(testUser, '192.0.2.10')).status()).toBe(200)
+    await api.dispose()
+  })
 })

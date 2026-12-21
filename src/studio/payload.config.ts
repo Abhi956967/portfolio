@@ -7,6 +7,7 @@ import sharp from 'sharp'
 
 import { Media } from './collections/Media'
 import { Projects } from './collections/Projects'
+import { RateLimits } from './collections/RateLimits'
 import { Users } from './collections/Users'
 import { Writing } from './collections/Writing'
 import { About } from './globals/About'
@@ -41,7 +42,7 @@ export default buildConfig({
       providers: ['/theme/StudioTheme#StudioTheme'],
     },
   },
-  collections: [Projects, Writing, Media, Users],
+  collections: [Projects, Writing, Media, Users, RateLimits],
   globals: [Home, About, Resume, SiteSettings],
   editor: lexicalEditor(),
   secret: env.PAYLOAD_SECRET,

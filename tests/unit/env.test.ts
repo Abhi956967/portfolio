@@ -5,6 +5,8 @@ import { envSchema } from '@/lib/env'
 const good = {
   DATABASE_URL: 'postgresql://u:p@127.0.0.1:5434/db',
   PAYLOAD_SECRET: 'x'.repeat(32),
+  TURNSTILE_SITE_KEY: 'site-key',
+  TURNSTILE_SECRET_KEY: 'secret-key',
 }
 
 describe('env', () => {

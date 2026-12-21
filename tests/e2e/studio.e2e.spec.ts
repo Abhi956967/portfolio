@@ -173,4 +173,34 @@ test.describe('Studio', () => {
     expect((await signIn(testUser, '192.0.2.10')).status()).toBe(200)
     await api.dispose()
   })
+  // Phase 4 gate, first half: a message sent from the site shows in Studio (emails come in PR 3).
+  test('a message sent from the Home form shows in Studio under Inbox', async ({ browser }, testInfo) => {
+    const name = `E2E Visitor ${Date.now()}`
+    // A made-up address per run, so the 5-an-hour limit never trips on repeated runs.
+    const visitor = await browser.newContext({
+      baseURL: testInfo.project.use.baseURL,
+      extraHTTPHeaders: { 'x-forwarded-for': `198.51.100.${Date.now() % 250}` },
+    })
+    const home = await visitor.newPage()
+    await home.goto('/#talk')
+    await home.getByRole('button', { name: /Write a message/ }).click()
+    await home.getByLabel('Your name').fill(name)
+    await home.getByLabel('Your email').fill(`e2e-${Date.now()}@example.test`)
+    await home.getByLabel('Message').fill('Sent by the browser test.')
+    const sendButton = home.getByRole('button', { name: 'Send message' })
+    await expect(sendButton).toBeEnabled({ timeout: 15_000 }) // Turnstile's token has arrived
+    await sendButton.click()
+    await expect(home.getByRole('status')).toContainText('Message sent', { timeout: 20_000 })
+    await visitor.close()
+
+    await page.goto('/studio/collections/leads')
+    await expect(page.getByRole('link', { name })).toBeVisible()
+    await page.goto('/studio/collections/messages')
+    await expect(page.getByText('Sent by the browser test.').first()).toBeVisible()
+
+    const leads = await page.request.get(`/api/leads?where[name][equals]=${encodeURIComponent(name)}&depth=0`)
+    const { docs } = (await leads.json()) as { docs: { id: number }[] }
+    await page.request.delete(`/api/messages?where[lead][equals]=${docs[0]?.id}`)
+    await page.request.delete(`/api/leads/${docs[0]?.id}`)
+  })
 })

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+import { env } from '@/lib/env'
+
 import type { HomeData } from '@/site/data/get-home'
 import { site } from '@/site/site-config'
 import { Card } from '@/site/ui/Card'
@@ -42,6 +44,8 @@ export function Contact({ contact }: { contact: HomeData['contact'] }) {
               { label: 'LinkedIn', action: 'View profile', href: contact.links.linkedIn },
               { label: 'GitHub', action: 'View code', href: contact.links.gitHub },
             ]}
+            replyTime={contact.replyTime}
+            turnstileSiteKey={env.TURNSTILE_SITE_KEY}
           />
         </Card>
       </div>

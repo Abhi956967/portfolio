@@ -19,6 +19,8 @@ const MINUTE = 60_000
 export const limits = {
   /** Wrong Studio sign-ins per IP (the account itself also locks after 5). */
   login: { name: 'login', limit: 5, windowMs: 15 * MINUTE },
+  /** Contact form messages per IP. */
+  contact: { name: 'contact', limit: 5, windowMs: 60 * MINUTE },
 } satisfies Record<string, Rule>
 
 /** Rows older than this are deleted; it must be longer than two of the longest window. */

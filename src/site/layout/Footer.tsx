@@ -30,9 +30,10 @@ export function Footer({ info }: { info: SiteInfo }) {
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title} className="flex flex-col items-start">
-            <h3 className="caps flex h-[34px] items-center text-[11px] font-medium text-accent">
+            {/* h2: on pages with only a title (404, error) an h3 here would skip a level. */}
+            <h2 className="caps flex h-[34px] items-center text-[11px] font-medium text-accent">
               {column.title}
-            </h3>
+            </h2>
             {column.links.map((link) => (
               <Link
                 key={link.label}

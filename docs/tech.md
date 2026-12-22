@@ -318,6 +318,23 @@ Baseline:
 - No message bodies, tokens or emails in logs.
 - The v3 assistant treats retrieved text as untrusted and has read-only tools.
 
+### OWASP Top 10 (2025) checklist
+
+Checked for v1 on 21 Dec 2026. "Open" items are done at launch (phase 6) or in a later release.
+
+| Risk | How v1 handles it | Open |
+| ---- | ----------------- | ---- |
+| A01 Broken access control | Every Studio collection and global allows writes only to the signed-in owner (`isOwner`); the public reads published items only; drafts and preview need a Studio login; `leads`, `messages` and `rate-limits` are not public | — |
+| A02 Security misconfiguration | Security headers and CSP; no `X-Powered-By`; GraphQL off; Studio `noindex`; `/dev/kit` is a 404 in production; secrets only in `.env` or the host | Check the headers again on the live domain |
+| A03 Software supply chain failures | Frozen lockfile in CI; `pnpm audit --prod --audit-level=high` on every PR; Dependabot; CodeQL | — |
+| A04 Cryptographic failures | HTTPS with HSTS on the host; `PAYLOAD_SECRET` of 32+ characters; Payload hashes passwords; IPs stored only as a keyed hash | — |
+| A05 Injection | zod checks every input on the server; database calls are parameterised (Payload, `sql` tags); rich text is rendered from Lexical blocks, never raw HTML; emails are plain text | — |
+| A06 Insecure design | Rate limits (contact, login, /api); idempotent contact sends; the visitor's note repeats nothing they typed; Turnstile fails closed (503, nothing stored unchecked) | — |
+| A07 Authentication failures | One owner account; 14+ character password; lock after 5 wrong tries plus a per-IP limit; `SameSite=Lax`, `Secure` cookies on https | Passkey with a backup code (v2) |
+| A08 Software or data integrity failures | Migration files only for the test and online databases; tested backup and restore | The Turnstile script has no SRI (Cloudflare changes it); allowed only by the CSP |
+| A09 Logging and alerting failures | Errors log a request id, never message bodies, tokens or emails | Error alerts and log retention on the host (phase 6) |
+| A10 Mishandling of exceptional conditions | One error shape for the API; error pages that show no internals; a failed email never loses a stored message | — |
+
 ## 8. Performance and data structures
 
 The site is small, so most speed comes from doing work once (at build or publish time) and from the

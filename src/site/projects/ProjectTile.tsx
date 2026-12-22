@@ -26,7 +26,8 @@ export function ProjectTile({ project }: { project: Project }) {
         <TechTags>
           {project.kind} · {project.year}
         </TechTags>
-        <h3 className="font-serif text-h3">{project.title}</h3>
+        {/* h2: the tiles sit right under the page title, so h3 would skip a level. */}
+        <h2 className="font-serif text-h3">{project.title}</h2>
         <p className="text-note text-muted">{project.summary}</p>
         <TechTags>{project.tags}</TechTags>
         <span className="caps mt-auto inline-flex items-center gap-2.5 pt-2 text-accent-2">
